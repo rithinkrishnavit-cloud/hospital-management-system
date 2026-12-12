@@ -14,6 +14,9 @@ class CustomUserAdmin(UserAdmin):
     # Filters shown on the user list page
     list_filter = ("role", "is_staff", "is_superuser", "is_active")
 
+    # "Edit user" page: Django's default sections + our section
+    fieldsets = UserAdmin.fieldsets + (additional_info,)
+
     # "Add user" page: Django's default sections + our section
     add_fieldsets = UserAdmin.add_fieldsets + (additional_info,)
 
