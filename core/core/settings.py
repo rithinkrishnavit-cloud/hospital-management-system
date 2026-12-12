@@ -30,6 +30,9 @@ INSTALLED_APPS = [
     "reports",
 ]
 
+# Custom user model
+AUTH_USER_MODEL = "accounts.User"
+
 # Middleware processes requests/responses (order matters)
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
