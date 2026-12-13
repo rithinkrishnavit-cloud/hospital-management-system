@@ -1,46 +1,92 @@
-from typing import cast
-
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from accounts.models import User
 from django.contrib.auth import authenticate, login, logout
-from accounts.forms import PatientRegistrationForm
+from django.views.decorators.http import require_POST
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+
+from accounts.models import User
+from typing import cast
 
 
 # Patient Registration
 def register_patient(request):
+
     if request.method == "POST":
 
-        # send data into form
-        form = PatientRegistrationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Registration successful! Please log in.")
-            return redirect("login")
-    else:
-        form = PatientRegistrationForm()
-    return render(request, "accounts/register.html", {"form": form})
+        # Get data from HTML form
+        first_name = request.POST.get("first_name", "").strip()
+        last_name = request.POST.get("last_name", "").strip()
+        email = request.POST.get("email", "").strip()
+        password = request.POST.get("password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+
+        # Check empty fields
+        if (
+            not first_name
+            or not last_name
+            or not email
+            or not password
+            or not confirm_password
+        ):
+            messages.error(request, "Please fill all fields.")
+            return render(request, "accounts/register.html")
+
+        # Check email format
+        try:
+            validate_email(email)
+        except ValidationError:
+            messages.error(request, "Enter a valid email address.")
+            return render(request, "accounts/register.html")
+
+        # Check duplicate email
+        if User.objects.filter(email__iexact=email).exists():
+            messages.error(request, "Email already exists.")
+            return render(request, "accounts/register.html")
+
+        # Check password match
+        if password != confirm_password:
+            messages.error(request, "Passwords do not match.")
+            return render(request, "accounts/register.html")
+
+        # Create patient account
+        User.objects.create_user(
+            username=email,
+            first_name=first_name,
+            last_name=last_name,
+            email=email,
+            password=password,
+            role=User.Role.PATIENT,
+        )
+
+        messages.success(request, "Registration successful! Please log in.")
+        return redirect("login")
+
+    return render(request, "accounts/register.html")
 
 
 # User Login
 def login_user(request):
 
     if request.method == "POST":
-        email = request.POST.get("email")
-        password = request.POST.get("password")
 
-        user = cast(User | None, authenticate(request, username=email, password=password))
+        email = request.POST.get("email", "").strip()
+        password = request.POST.get("password", "")
+
+        user = cast(
+            User | None, authenticate(request, username=email, password=password)
+        )
 
         if user is not None:
+
             login(request, user)
 
-            # check if user is admin
             if user.role == User.Role.ADMIN:
                 return redirect("/admin/")
-            # check if user is doctor
+
             elif user.role == User.Role.DOCTOR:
                 return redirect("doctor_dashboard")
-            # check if user is patient
+
             else:
                 return redirect("patient_dashboard")
 
@@ -51,7 +97,11 @@ def login_user(request):
 
 
 # User Logout
+@require_POST
 def logout_user(request):
+
     logout(request)
+
     messages.success(request, "You have been logged out.")
+
     return redirect("login")
