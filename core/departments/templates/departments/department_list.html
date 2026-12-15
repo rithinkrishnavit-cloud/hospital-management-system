@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Departments</title>
+</head>
+
+<body>
+
+    <h1>Hospital Departments</h1>
+
+    {% if departments %}
+
+    <ul>
+        {% for department in departments %}
+        <li>
+            <h3>{{ department.name }}</h3>
+            <p>{{ department.description }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% else %}
+
+    <p>No departments available.</p>
+
+    {% endif %}
+
+</body>
+
+</html>
