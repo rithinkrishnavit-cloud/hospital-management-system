@@ -7,10 +7,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-c_zegrldoivtgy&y59ht$5b@2$!(%h@w%qa*ys79z)%)=8xc_z"
 
 # Debug mode - shows detailed errors (disable in production)
-DEBUG = True
+DEBUG = False
 
 # Hosts allowed to serve this site
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 # All Django apps used in this project
 INSTALLED_APPS = [
