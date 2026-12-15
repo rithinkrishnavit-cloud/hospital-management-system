@@ -8,6 +8,32 @@ from django.core.validators import validate_email
 from accounts.models import User
 from typing import cast
 
+from functools import wraps
+from django.http import HttpResponseForbidden
+
+
+# Check user login and role
+def role_required(role):
+
+    def decorator(view_func):
+
+        @wraps(view_func)
+        def wrapper(request, *args, **kwargs):
+
+            # Check user login
+            if not request.user.is_authenticated:
+                return redirect("login")
+
+            # Check user role
+            if request.user.role != role:
+                return HttpResponseForbidden("Access Denied")
+
+            return view_func(request, *args, **kwargs)
+
+        return wrapper
+
+    return decorator
+
 
 # Patient Registration
 def register_patient(request):
