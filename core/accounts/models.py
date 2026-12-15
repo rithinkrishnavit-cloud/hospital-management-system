@@ -13,7 +13,6 @@ class User(AbstractUser):
         choices=Role.choices,
         default=Role.PATIENT
     )
-    phone = models.CharField(max_length=15, blank=True, null=True)
 
     def __str__(self):
         return self.username

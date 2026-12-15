@@ -4,13 +4,12 @@ from django.contrib.auth.admin import UserAdmin
 from accounts.models import User
 
 # Extra section for our own fields: ("Section title", {"fields": (...)})
-additional_info = ("Additional Info", {"fields": ("role", "phone")})
+additional_info = ("Additional Info", {"fields": ("role",)})
 
 
 class CustomUserAdmin(UserAdmin):
     # Columns shown on the user list page
-    list_display = ("username", "email", "role", "phone", "is_staff")
-
+    list_display = ("username", "email", "role", "is_staff")
     # Filters shown on the user list page
     list_filter = ("role", "is_staff", "is_superuser", "is_active")
 
