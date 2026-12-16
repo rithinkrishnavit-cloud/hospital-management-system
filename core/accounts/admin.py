@@ -1,24 +1,76 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.forms import UserCreationForm
 
-from accounts.models import User
+from .models import User
 
-# Extra section for our own fields: ("Section title", {"fields": (...)})
-additional_info = ("Additional Info", {"fields": ("role",)})
+# Custom Admin User Creation Form
+
+
+class CustomUserCreationForm(UserCreationForm):
+
+    username = forms.CharField(required=False, widget=forms.HiddenInput())
+
+    email = forms.EmailField(required=True)
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = (
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "role",
+        )
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        # Automatically set username as email
+        email = cleaned_data.get("email")
+
+        if email:
+            cleaned_data["username"] = email
+
+        return cleaned_data
 
 
 class CustomUserAdmin(UserAdmin):
-    # Columns shown on the user list page
+
+    add_form = CustomUserCreationForm
+
     list_display = ("username", "email", "role", "is_staff")
-    # Filters shown on the user list page
     list_filter = ("role", "is_staff", "is_superuser", "is_active")
 
-    # "Edit user" page: Django's default sections + our section
-    fieldsets = UserAdmin.fieldsets + (additional_info,)
+    # Existing user edit page
+    fieldsets = UserAdmin.fieldsets + (("Additional Info", {"fields": ("role",)}),)
 
-    # "Add user" page: Django's default sections + our section
-    add_fieldsets = UserAdmin.add_fieldsets + (additional_info,)
+    # New user creation page
+    add_fieldsets = (
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": (
+                    "username",
+                    "password1",
+                    "password2",
+                ),
+            },
+        ),
+        (
+            "Additional Info",
+            {
+                "fields": (
+                    "first_name",
+                    "last_name",
+                    "email",
+                    "role",
+                ),
+            },
+        ),
+    )
 
 
-# Connect the User model with its admin class
 admin.site.register(User, CustomUserAdmin)

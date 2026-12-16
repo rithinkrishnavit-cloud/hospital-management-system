@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Doctor List</title>
+</head>
+
+<body>
+
+    <h1>Doctor List</h1>
+
+    {% for doctor in doctors %}
+
+    <h3>{{ doctor.user.first_name }} {{ doctor.user.last_name }}</h3>
+
+    <p>Email: {{ doctor.user.email }}</p>
+
+    <p>Department: {{ doctor.department }}</p>
+
+    <p>Qualification: {{ doctor.qualification }}</p>
+
+    <p>Specialization: {{ doctor.specialization }}</p>
+
+    <p>Experience: {{ doctor.experience }} Years</p>
+
+    <hr>
+
+    {% empty %}
+
+    <p>No doctors available.</p>
+
+    {% endfor %}
+
+</body>
+
+</html>
