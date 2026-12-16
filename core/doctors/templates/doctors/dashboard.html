@@ -7,7 +7,20 @@
 
 <body>
 
-    <h1>Welcome to Doctor Dashboard</h1>
+    <h1>Welcome, Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}</h1>
+
+    <h2>My Profile</h2>
+
+    <p>Email: {{ doctor.user.email }}</p>
+
+    <p>Department: {{ doctor.department }}</p>
+
+    <p>Qualification: {{ doctor.qualification }}</p>
+
+    <p>Specialization: {{ doctor.specialization }}</p>
+
+    <p>Experience: {{ doctor.experience }} Years</p>
+
 
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
