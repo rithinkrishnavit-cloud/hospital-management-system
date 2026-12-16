@@ -11,6 +11,8 @@ from typing import cast
 from functools import wraps
 from django.http import HttpResponseForbidden
 
+from patients.models import Patient
+
 
 # Check user login and role
 def role_required(role):
@@ -76,7 +78,8 @@ def register_patient(request):
             return render(request, "accounts/register.html")
 
         # Create patient account
-        User.objects.create_user(
+        # Create patient account
+        user = User.objects.create_user(
             username=email,
             first_name=first_name,
             last_name=last_name,
@@ -84,6 +87,9 @@ def register_patient(request):
             password=password,
             role=User.Role.PATIENT,
         )
+
+        # Create patient profile
+        Patient.objects.create(user=user)
 
         messages.success(request, "Registration successful! Please log in.")
         return redirect("login")

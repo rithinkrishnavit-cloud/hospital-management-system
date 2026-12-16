@@ -1,17 +1,45 @@
-<!DOCTYPE html>
-<html>
+<h1>
+    Welcome, {{ patient.user.first_name }}
+    {{ patient.user.last_name }}
+</h1>
 
-<head>
-    <title>Patient Dashboard</title>
-</head>
+<!-- Dashboard Overview Cards -->
+<div class="dashboard-cards">
 
-<body>
-    <h1>Welcome to Patient Dashboard</h1>
-    
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
-</body>
+    <div class="card">
+        <h3>Total Appointments</h3>
+        <p>0</p>
+    </div>
 
-</html>
+    <div class="card">
+        <h3>Pending Appointments</h3>
+        <p>0</p>
+    </div>
+
+    <div class="card">
+        <h3>Completed Appointments</h3>
+        <p>0</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Prescriptions</h3>
+        <p>0</p>
+    </div>
+
+</div>
+
+<!-- Patient Profile -->
+<h2>My Profile</h2>
+
+<p>Email: {{ patient.user.email }}</p>
+<p>Date of Birth: {{ patient.date_of_birth }}</p>
+<p>Gender: {{ patient.gender }}</p>
+<p>Phone: {{ patient.phone }}</p>
+<p>Address: {{ patient.address }}</p>
+<p>Blood Group: {{ patient.blood_group }}</p>
+
+<!-- Logout -->
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button class="logout-btn" type="submit">Logout</button>
+</form>
