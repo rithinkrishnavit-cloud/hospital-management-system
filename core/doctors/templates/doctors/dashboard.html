@@ -3,28 +3,99 @@
 
 <head>
     <title>Doctor Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: #555;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .logout-btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Welcome, Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}</h1>
+    <h1>
+        Welcome, Dr. {{ doctor.user.first_name }}
+        {{ doctor.user.last_name }}
+    </h1>
 
+    <!-- Dashboard Overview Cards -->
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Appointments</h3>
+            <p>0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Appointments</h3>
+            <p>0</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed Appointments</h3>
+            <p>0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Patients</h3>
+            <p>0</p>
+        </div>
+
+    </div>
+
+    <!-- Doctor Profile -->
     <h2>My Profile</h2>
 
     <p>Email: {{ doctor.user.email }}</p>
-
     <p>Department: {{ doctor.department }}</p>
-
     <p>Qualification: {{ doctor.qualification }}</p>
-
     <p>Specialization: {{ doctor.specialization }}</p>
-
     <p>Experience: {{ doctor.experience }} Years</p>
 
-
+    <!-- Logout -->
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
-        <button type="submit">Logout</button>
+        <button class="logout-btn" type="submit">Logout</button>
     </form>
 
 </body>
