@@ -1,45 +1,61 @@
-<h1>
-    Welcome, {{ patient.user.first_name }}
-    {{ patient.user.last_name }}
-</h1>
+<!DOCTYPE html>
+<html lang="en">
 
-<!-- Dashboard Overview Cards -->
-<div class="dashboard-cards">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
 
-    <div class="card">
-        <h3>Total Appointments</h3>
-        <p>0</p>
+<body>
+    <h2>Patient Dashboard</h2>
+
+    <h1>
+        Welcome, {{ patient.user.first_name }}
+        {{ patient.user.last_name }}
+    </h1>
+
+    <!-- Dashboard Overview Cards -->
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Appointments</h3>
+            <p>0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Appointments</h3>
+            <p>0</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed Appointments</h3>
+            <p>0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Prescriptions</h3>
+            <p>0</p>
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Pending Appointments</h3>
-        <p>0</p>
-    </div>
+    <!-- Patient Profile -->
+    <h2>My Profile</h2>
 
-    <div class="card">
-        <h3>Completed Appointments</h3>
-        <p>0</p>
-    </div>
+    <p>Email: {{ patient.user.email }}</p>
+    <p>Date of Birth: {{ patient.date_of_birth }}</p>
+    <p>Gender: {{ patient.gender }}</p>
+    <p>Phone: {{ patient.phone }}</p>
+    <p>Address: {{ patient.address }}</p>
+    <p>Blood Group: {{ patient.blood_group }}</p>
 
-    <div class="card">
-        <h3>Total Prescriptions</h3>
-        <p>0</p>
-    </div>
+    <!-- Logout -->
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="logout-btn" type="submit">Logout</button>
+    </form>
 
-</div>
+</body>
 
-<!-- Patient Profile -->
-<h2>My Profile</h2>
-
-<p>Email: {{ patient.user.email }}</p>
-<p>Date of Birth: {{ patient.date_of_birth }}</p>
-<p>Gender: {{ patient.gender }}</p>
-<p>Phone: {{ patient.phone }}</p>
-<p>Address: {{ patient.address }}</p>
-<p>Blood Group: {{ patient.blood_group }}</p>
-
-<!-- Logout -->
-<form method="POST" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button class="logout-btn" type="submit">Logout</button>
-</form>
+</html>
