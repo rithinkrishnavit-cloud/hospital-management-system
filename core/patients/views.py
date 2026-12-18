@@ -3,10 +3,27 @@ from accounts.views import role_required
 from django.shortcuts import render
 from .models import Patient
 
+from appointments.models import Appointment
+from patients.models import Patient
+from appointments.models import Appointment
+
 
 @role_required("PATIENT")
 def patient_dashboard(request):
 
     patient = Patient.objects.get(user=request.user)
 
-    return render(request, "patients/dashboard.html", {"patient": patient})
+    appointments = (
+        Appointment.objects.filter(patient=patient)
+        .select_related("doctor__user", "doctor__department")
+        .order_by("-appointment_date", "-appointment_time")
+    )
+
+    return render(
+        request,
+        "patients/dashboard.html",
+        {
+            "patient": patient,
+            "appointments": appointments,
+        },
+    )
