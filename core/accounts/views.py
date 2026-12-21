@@ -13,6 +13,11 @@ from django.http import HttpResponseForbidden
 
 from patients.models import Patient
 
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
+
+# from .decorators import role_required
+
 
 # Check user login and role
 def role_required(role):
@@ -113,8 +118,8 @@ def login_user(request):
 
             login(request, user)
 
-            if user.role == User.Role.ADMIN:
-                return redirect("/admin/")
+            if user.role == "ADMIN":
+                return redirect("admin_dashboard")
 
             elif user.role == User.Role.DOCTOR:
                 return redirect("doctor_dashboard")
@@ -137,3 +142,9 @@ def logout_user(request):
     messages.success(request, "You have been logged out.")
 
     return redirect("login")
+
+
+@login_required
+@role_required("ADMIN")
+def admin_dashboard(request):
+    return render(request, "admin/dashboard.html")
