@@ -10,7 +10,59 @@
 <body>
     <h2>Admin Dashboard</h2>
 
-    <p>Welcome, {{ request.user.first_name }}</p>
+    <p>Welcome, {{ request.user.username }}</p>
+
+    <hr>
+
+    <h3>Hospital Overview</h3>
+
+    <div>
+        <h4>Total Patients</h4>
+        <p>{{ total_patients }}</p>
+    </div>
+
+    <div>
+        <h4>Total Doctors</h4>
+        <p>{{ total_doctors }}</p>
+    </div>
+
+    <div>
+        <h4>Total Departments</h4>
+        <p>{{ total_departments }}</p>
+    </div>
+
+    <div>
+        <h4>Total Appointments</h4>
+        <p>{{ total_appointments }}</p>
+    </div>
+
+    <hr>
+    <h3>Patients List</h3>
+    {% for patient in patients %}
+    <p>{{ patient.user.first_name }} {{ patient.user.last_name }}</p>
+    {% empty %}
+    <p>No patients found.</p>
+    {% endfor %}
+
+    <hr>
+    <h3>Doctors List</h3>
+    {% for doctor in doctors %}
+    <p>
+        Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+        - {{ doctor.department.name }}
+    </p>
+    {% empty %}
+    <p>No doctors found.</p>
+    {% endfor %}
+
+    <hr>
+    <h3>Departments List</h3>
+    {% for department in departments %}
+    <p>{{ department.name }}</p>
+    {% empty %}
+    <p>No departments found.</p>
+    {% endfor %}
+
 </body>
 
 </html>

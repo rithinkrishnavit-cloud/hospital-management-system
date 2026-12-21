@@ -16,7 +16,10 @@ from patients.models import Patient
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
-# from .decorators import role_required
+from patients.models import Patient
+from doctors.models import Doctor
+from departments.models import Department
+from appointments.models import Appointment
 
 
 # Check user login and role
@@ -147,4 +150,25 @@ def logout_user(request):
 @login_required
 @role_required("ADMIN")
 def admin_dashboard(request):
-    return render(request, "admin/dashboard.html")
+
+    total_patients = Patient.objects.count()
+    total_doctors = Doctor.objects.count()
+    total_departments = Department.objects.count()
+    total_appointments = Appointment.objects.count()
+
+    # Get existing records
+    patients = Patient.objects.select_related("user").all()
+    doctors = Doctor.objects.select_related("user", "department").all()
+    departments = Department.objects.all()
+
+    context = {
+        "total_patients": total_patients,
+        "total_doctors": total_doctors,
+        "total_departments": total_departments,
+        "total_appointments": total_appointments,
+        "patients": patients,
+        "doctors": doctors,
+        "departments": departments,
+    }
+
+    return render(request, "admin/dashboard.html", context)
