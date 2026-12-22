@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from accounts.views import role_required
 from .models import Patient
 from appointments.models import Appointment
@@ -32,3 +32,23 @@ def patient_dashboard(request):
             "completed_appointments": completed_appointments,
         },
     )
+
+
+@role_required("PATIENT")
+def edit_profile(request):
+
+    patient = Patient.objects.get(user=request.user)
+
+    if request.method == "POST":
+
+        patient.date_of_birth = request.POST.get("date_of_birth") or None
+        patient.gender = request.POST.get("gender")
+        patient.phone = request.POST.get("phone")
+        patient.address = request.POST.get("address")
+        patient.blood_group = request.POST.get("blood_group")
+
+        patient.save()
+
+        return redirect("patient_dashboard")
+
+    return render(request, "patients/edit_profile.html", {"patient": patient})
