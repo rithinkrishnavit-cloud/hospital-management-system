@@ -64,22 +64,25 @@
 
         <div class="card">
             <h3>Total Appointments</h3>
-            <p>0</p>
+            <p>{{ total_appointments }}
+            </p>
         </div>
 
         <div class="card">
             <h3>Pending Appointments</h3>
-            <p>0</p>
+            <p>{{ pending_appointments }}
+            </p>
         </div>
 
         <div class="card">
             <h3>Completed Appointments</h3>
-            <p>0</p>
+            <p>{{ completed_appointments }}
+            </p>
         </div>
 
         <div class="card">
             <h3>Total Patients</h3>
-            <p>0</p>
+            <p>{{ total_patients }}</p>
         </div>
 
     </div>
@@ -92,6 +95,10 @@
     <p>Qualification: {{ doctor.qualification }}</p>
     <p>Specialization: {{ doctor.specialization }}</p>
     <p>Experience: {{ doctor.experience }} Years</p>
+
+    <a href="{% url 'doctor_appointments' %}">
+        My Appointments
+    </a>
 
     <!-- Logout -->
     <form method="POST" action="{% url 'logout' %}">
