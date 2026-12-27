@@ -63,6 +63,10 @@
     <p>No departments found.</p>
     {% endfor %}
 
+    <a href="{% url 'admin_appointments' %}">
+        Manage Appointments
+    </a>
+
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
         <button class="logout-btn" type="submit">Logout</button>

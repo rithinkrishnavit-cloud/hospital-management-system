@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Appointments</title>
+</head>
+
+<body>
+
+    <h1>All Appointments</h1>
+
+    <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    {% if appointments %}
+
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Department</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+
+        {% for appointment in appointments %}
+
+        <tr>
+
+            <td>
+                {{ appointment.patient.user.first_name }}
+                {{ appointment.patient.user.last_name }}
+            </td>
+
+            <td>
+                {{ appointment.doctor.user.first_name }}
+                {{ appointment.doctor.user.last_name }}
+            </td>
+
+            <td>
+                {{ appointment.doctor.department.name }}
+            </td>
+
+            <td>
+                {{ appointment.appointment_date }}
+            </td>
+
+            <td>
+                {{ appointment.appointment_time }}
+            </td>
+
+            <td>
+                {{ appointment.reason }}
+            </td>
+
+            <td>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+
+                    <select name="status">
+
+                        <option value="PENDING" {% if appointment.status == "PENDING" %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="CONFIRMED" {% if appointment.status == "CONFIRMED" %}selected{% endif %}>
+                            Confirmed
+                        </option>
+
+                        <option value="REJECTED" {% if appointment.status == "REJECTED" %}selected{% endif %}>
+                            Rejected
+                        </option>
+
+                        <option value="COMPLETED" {% if appointment.status == "COMPLETED" %}selected{% endif %}>
+                            Completed
+                        </option>
+
+                        <option value="CANCELLED" {% if appointment.status == "CANCELLED" %}selected{% endif %}>
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                    <button type="submit">Update</button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No appointments found.</p>
+
+    {% endif %}
+
+</body>
+
+</html>

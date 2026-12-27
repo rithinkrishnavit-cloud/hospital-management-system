@@ -172,3 +172,36 @@ def admin_dashboard(request):
     }
 
     return render(request, "admin/dashboard.html", context)
+
+
+# Ivide entha nadakkunnathu?
+# - Admin status change cheythu submit cheyyumbol POST request varum.
+# - Appointment ID use cheythu appointment kandupidikkum.
+# - Puthiya status save cheyyum.
+# - Pinne appointments page-lekku redirect cheyyum.
+@login_required
+@role_required("ADMIN")
+def admin_appointments(request):
+
+    if request.method == "POST":
+
+        appointment_id = request.POST.get("appointment_id")
+        status = request.POST.get("status")
+
+        appointment = Appointment.objects.get(id=appointment_id)
+
+        if status in Appointment.Status.values:
+            appointment.status = status
+            appointment.save()
+
+        return redirect("admin_appointments")
+
+    appointments = Appointment.objects.select_related(
+        "patient__user", "doctor__user", "doctor__department"
+    ).order_by("-appointment_date", "-appointment_time")
+
+    context = {
+        "appointments": appointments,
+    }
+
+    return render(request, "admin/appointments.html", context)
