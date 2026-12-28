@@ -108,6 +108,10 @@
         Add Medical Record
     </a>
 
+    <a href="{% url 'create_prescription' %}">
+        Create Prescription
+    </a>
+
     <!-- Logout -->
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}

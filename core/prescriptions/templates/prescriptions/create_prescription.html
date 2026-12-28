@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Prescription</title>
+</head>
+
+<body>
+
+    <h1>Create Prescription</h1>
+
+    <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Patient:</label>
+
+        <select name="patient" required>
+            <option value="">Select Patient</option>
+
+            {% for patient in patients %}
+            <option value="{{ patient.id }}">
+                {{ patient.user.first_name }}
+                {{ patient.user.last_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <hr>
+
+        <h3>Medicine Details</h3>
+
+        <div id="medicine-container">
+
+            <div class="medicine-item">
+
+                <label>Medicine Name:</label>
+                <input type="text" name="medicine_name" required>
+
+                <label>Dosage:</label>
+                <input type="text" name="dosage" required>
+
+                <label>Frequency:</label>
+                <input type="text" name="frequency" required>
+
+                <label>Duration:</label>
+                <input type="text" name="duration" required>
+
+                <hr>
+
+            </div>
+
+        </div>
+
+        <button type="button" onclick="addMedicine()">
+            Add Another Medicine
+        </button>
+
+        <br><br>
+
+        <button type="submit">Save Prescription</button>
+
+    </form>
+
+    <script>
+        function addMedicine() {
+
+            const container = document.getElementById("medicine-container");
+
+            const medicine = document.createElement("div");
+
+            medicine.className = "medicine-item";
+
+            medicine.innerHTML = `
+                <label>Medicine Name:</label>
+                <input type="text" name="medicine_name" required>
+
+                <label>Dosage:</label>
+                <input type="text" name="dosage" required>
+
+                <label>Frequency:</label>
+                <input type="text" name="frequency" required>
+
+                <label>Duration:</label>
+                <input type="text" name="duration" required>
+
+                <button type="button" onclick="this.parentElement.remove()">
+                    Remove Medicine
+                </button>
+
+                <hr>
+            `;
+
+            container.appendChild(medicine);
+        }
+    </script>
+
+</body>
+
+</html>
