@@ -97,6 +97,10 @@
         </tbody>
     </table>
 
+    <a href="{% url 'patient_medical_history' %}">
+        My Medical History
+    </a>
+
     <!-- Logout -->
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}

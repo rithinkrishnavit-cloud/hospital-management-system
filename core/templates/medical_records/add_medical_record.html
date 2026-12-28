@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Medical Record</title>
+</head>
+
+<body>
+
+    <h1>Add Medical Record</h1>
+
+    {% if messages %}
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Select Patient:</label>
+        <select name="patient" required>
+            <option value="">Select Patient</option>
+
+            {% for patient in patients %}
+            <option value="{{ patient.id }}">
+                {{ patient.user.first_name }} {{ patient.user.last_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Symptoms:</label><br>
+        <textarea name="symptoms" required></textarea>
+
+        <br><br>
+
+        <label>Diagnosis:</label><br>
+        <textarea name="diagnosis" required></textarea>
+
+        <br><br>
+
+        <label>Treatment:</label><br>
+        <textarea name="treatment" required></textarea>
+
+        <br><br>
+
+        <label>Medical Report:</label>
+        <input type="file" name="medical_report">
+
+        <br><br>
+
+        <button type="submit">Save Medical Record</button>
+
+    </form>
+
+</body>
+
+</html>

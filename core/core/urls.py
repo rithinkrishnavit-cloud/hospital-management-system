@@ -8,4 +8,5 @@ urlpatterns = [
     path("doctor/", include("doctors.urls")),
     path("departments/", include("departments.urls")),
     path("appointments/", include("appointments.urls")),
+    path("medical-records/", include("medical_records.urls")),
 ]

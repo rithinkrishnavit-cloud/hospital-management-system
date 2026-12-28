@@ -100,6 +100,14 @@
         My Appointments
     </a>
 
+    <a href="{% url 'doctor_medical_records' %}">
+        My Medical Records
+    </a>
+
+    <a href="{% url 'add_medical_record' %}">
+        Add Medical Record
+    </a>
+
     <!-- Logout -->
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
