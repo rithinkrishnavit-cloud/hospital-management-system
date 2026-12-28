@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Medical Records</title>
+</head>
+
+<body>
+
+    <h1>All Medical Records</h1>
+
+    <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    <!-- Search and Date Filter -->
+    <form method="GET">
+
+        <input type="text" name="search" placeholder="Search diagnosis, patient or doctor" value="{{ search_query }}">
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date" value="{{ start_date }}">
+
+        <label>End Date:</label>
+        <input type="date" name="end_date" value="{{ end_date }}">
+
+        <button type="submit">Search / Filter</button>
+
+        <a href="{% url 'admin_medical_records' %}">Clear</a>
+
+    </form>
+
+    <hr>
+
+    <!-- Medical Records Table -->
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Symptoms</th>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for record in records %}
+
+            <tr>
+                <td>{{ record.id }}</td>
+
+                <td>
+                    {{ record.patient.user.first_name }}
+                    {{ record.patient.user.last_name }}
+                </td>
+
+                <td>
+                    Dr. {{ record.doctor.user.first_name }}
+                    {{ record.doctor.user.last_name }}
+                </td>
+
+                <td>{{ record.doctor.department.name }}</td>
+
+                <td>{{ record.symptoms }}</td>
+
+                <td>{{ record.diagnosis }}</td>
+
+                <td>{{ record.treatment }}</td>
+
+                <td>{{ record.created_at|date:"d-m-Y" }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8">No medical records found.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>

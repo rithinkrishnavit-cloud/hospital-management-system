@@ -21,6 +21,12 @@ from doctors.models import Doctor
 from departments.models import Department
 from appointments.models import Appointment
 
+from medical_records.models import MedicalRecord
+
+# Ithu multiple search conditions combine cheyyan use cheyyunnathaanu.
+# Admin search box-il oru name type cheythal Patient name, Doctor name, Diagnosis ennivayil match undo ennu check cheyyum.
+from django.db.models import Q
+
 
 # Check user login and role
 def role_required(role):
@@ -161,6 +167,10 @@ def admin_dashboard(request):
     doctors = Doctor.objects.select_related("user", "department").all()
     departments = Department.objects.all()
 
+    medical_records = MedicalRecord.objects.select_related(
+        "patient__user", "doctor__user"
+    ).order_by("-created_at")[:5]
+
     context = {
         "total_patients": total_patients,
         "total_doctors": total_doctors,
@@ -169,6 +179,7 @@ def admin_dashboard(request):
         "patients": patients,
         "doctors": doctors,
         "departments": departments,
+        "medical_records": medical_records,
     }
 
     return render(request, "admin/dashboard.html", context)
@@ -205,3 +216,42 @@ def admin_appointments(request):
     }
 
     return render(request, "admin/appointments.html", context)
+
+
+@login_required
+@role_required("ADMIN")
+def admin_medical_records(request):
+
+    search_query = request.GET.get("search", "").strip()
+    start_date = request.GET.get("start_date", "")
+    end_date = request.GET.get("end_date", "")
+
+    records = MedicalRecord.objects.select_related(
+        "patient__user", "doctor__user", "doctor__department"
+    ).order_by("-created_at")
+
+    # Search by diagnosis, patient name or doctor name
+    if search_query:
+        records = records.filter(
+            Q(diagnosis__icontains=search_query)
+            | Q(patient__user__first_name__icontains=search_query)
+            | Q(patient__user__last_name__icontains=search_query)
+            | Q(doctor__user__first_name__icontains=search_query)
+            | Q(doctor__user__last_name__icontains=search_query)
+        )
+
+    # Filter by created date
+    if start_date:
+        records = records.filter(created_at__date__gte=start_date)
+
+    if end_date:
+        records = records.filter(created_at__date__lte=end_date)
+
+    context = {
+        "records": records,
+        "search_query": search_query,
+        "start_date": start_date,
+        "end_date": end_date,
+    }
+
+    return render(request, "admin/medical_records.html", context)
