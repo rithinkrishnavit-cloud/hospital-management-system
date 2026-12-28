@@ -10,6 +10,7 @@ from appointments.models import Appointment
 from .models import Prescription, PrescriptionItem
 
 
+# create in doctor
 @login_required
 @role_required("DOCTOR")
 def create_prescription(request):
@@ -71,4 +72,25 @@ def create_prescription(request):
 
     return render(
         request, "prescriptions/create_prescription.html", {"patients": patients}
+    )
+
+
+# show own prescription in patient
+@login_required
+@role_required("PATIENT")
+def patient_prescriptions(request):
+
+    patient = get_object_or_404(Patient, user=request.user)
+
+    prescriptions = (
+        Prescription.objects.filter(patient=patient)
+        .select_related("doctor__user")
+        .prefetch_related("items")
+        .order_by("-created_at")
+    )
+
+    return render(
+        request,
+        "prescriptions/patient_prescriptions.html",
+        {"prescriptions": prescriptions},
     )
