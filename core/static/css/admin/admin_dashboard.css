@@ -389,3 +389,72 @@ tr:last-child td {
 .stat:nth-child(4) h2 {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
+
+/* remaining cards: light blue glow with frosted white edges */
+.card {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 30px;
+  padding: 18px 20px;
+  background:
+    radial-gradient(circle at 65% 25%, #c6e4fa, transparent 70%), #ddeffc;
+  box-shadow:
+    inset 0 0 10px 2px rgba(255, 255, 255, 0.75),
+    inset 0 0 34px 6px rgba(255, 255, 255, 0.5),
+    0 10px 24px -16px rgba(30, 80, 130, 0.4);
+}
+.card li,
+.card th,
+.card td {
+  border-bottom-color: rgba(40, 90, 140, 0.14);
+}
+.card th {
+  background: #ddeffc;
+  color: #3f5870;
+}
+
+/* remaining cards: light gray with visible borders */
+:root {
+  --page: #fafaf9;
+  --line: #d9d9d6;
+}
+.card {
+  background: #ececea;
+  border: 1px solid #d4d4d0;
+}
+.card th {
+  background: #ececea;
+}
+.stat:nth-child(3) {
+  background: #e6e6e3;
+}
+.sidebar {
+  border-right: 1px solid #d4d4d0;
+}
+
+/* more solid: stronger colours, darker borders */
+:root {
+  --line: #c4c4c0;
+  --muted: #48484c;
+}
+.card,
+.card th {
+  background: #e4e4e1;
+}
+.card {
+  border: 1.5px solid #b4b4af;
+}
+.sidebar {
+  border-right: 1.5px solid #b4b4af;
+}
+.stat:nth-child(1),
+.stat:nth-child(2) {
+  background: linear-gradient(160deg, #2f8a3c, #175222);
+}
+.stat:nth-child(3) {
+  background: #d9d9d5;
+  border-color: #b4b4af;
+  box-shadow: inset 0 0 14px 3px rgba(255, 255, 255, 0.75);
+}
+.stat:nth-child(4) {
+  background: linear-gradient(160deg, #d92f6b, #9c1546);
+}

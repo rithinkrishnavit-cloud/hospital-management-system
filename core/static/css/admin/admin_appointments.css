@@ -17,7 +17,6 @@
 
 body {
   margin: 0;
-  padding: clamp(14px, 2.5vw, 30px);
   background: var(--page);
   color: var(--ink);
   font:
@@ -25,47 +24,70 @@ body {
     system-ui,
     sans-serif;
 }
-body > hr {
-  display: none;
+
+/* Sidebar: a top bar on small screens */
+.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--card);
+}
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sidebar a:focus-visible {
+  outline: 3px solid #4a63c9;
+  outline-offset: 2px;
+}
+.sidebar a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .sidebar a:hover {
+    background: var(--lime);
+  }
 }
 
+main {
+  padding: clamp(14px, 2.5vw, 30px);
+}
 h1 {
-  margin: 0 0 16px;
+  margin: 0 0 20px;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
 
-body > a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 18px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-body > table {
+table {
   width: 100%;
-  border: 0;
   border-collapse: separate;
   border-spacing: 0;
   padding: 8px 14px 14px;
-  background: var(--card);
   border-radius: 22px;
+  background: var(--card);
 }
 th,
 td {
-  border: 0;
+  padding: 13px 7px;
   border-bottom: 1px solid var(--line);
-  padding: 14px 8px;
   text-align: left;
-  vertical-align: middle;
+  vertical-align: top;
   overflow-wrap: anywhere;
 }
 th {
@@ -73,14 +95,130 @@ th {
   font-size: 0.8rem;
   font-weight: 500;
 }
-tr:last-child td {
+tbody tr:last-child td {
   border-bottom: 0;
+}
+td:nth-child(2) {
+  font-weight: 700;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #dde4fd;
+  font-size: 0.82rem;
+}
+.empty {
+  padding: 40px 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-left: 236px;
+  }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 236px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 28px;
+    padding: 26px 14px;
+    border-right: 1px solid var(--line);
+  }
+  .brand {
+    padding: 0 8px;
+  }
+}
+
+/* Below 1280px each record becomes a card */
+@media (max-width: 1279px) {
+  thead {
+    display: none;
+  }
+  table {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 14px;
+  }
+  tr {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 22px;
+    background: var(--card);
+  }
+  td {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+  }
+  tbody tr:last-child td {
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr td:last-child {
+    border-bottom: 0;
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  td.empty {
+    display: block;
+  }
+  tr:has(.empty) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* solid cards, same as dashboard */
+:root {
+  --page: #fafaf9;
+  --card: #e4e4e1;
+  --line: #c4c4c0;
+  --muted: #48484c;
+}
+.sidebar {
+  border-right: 1.5px solid #b4b4af;
+}
+.sidebar a {
+  background: #fafaf9;
+}
+table,
+.empty,
+.message {
+  border: 1.5px solid #b4b4af;
+}
+.message {
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: #e9f9a8;
+}
+.empty {
+  padding: 44px 20px;
+  border-radius: 22px;
+  background: var(--card);
+}
+td {
+  vertical-align: middle;
 }
 td:first-child {
   font-weight: 700;
 }
-
-/* Status form */
+td:nth-child(2) {
+  font-weight: 500;
+}
 td form {
   display: flex;
   gap: 8px;
@@ -88,7 +226,7 @@ td form {
 }
 select,
 button {
-  min-height: 40px;
+  min-height: 44px;
   border-radius: 999px;
   font:
     600 0.85rem "Inter Tight",
@@ -98,150 +236,49 @@ button {
 }
 select {
   flex: 1;
-  min-width: 124px;
+  min-width: 122px;
   padding: 0 12px;
-  border: 1px solid var(--line);
-  background: var(--page);
+  border: 1.5px solid #8f8f8a;
+  background: #fff;
   color: var(--ink);
 }
 button {
-  padding: 0 18px;
+  padding: 0 16px;
   border: 0;
   background: var(--ink);
   color: #fff;
 }
-
-/* Colour shows the saved status */
 select:has(option[value="PENDING"][selected]) {
-  background: #fdf0b8;
+  background: #fbe58a;
 }
 select:has(option[value="CONFIRMED"][selected]) {
-  background: #dde4fd;
+  background: #c5d0fb;
 }
 select:has(option[value="COMPLETED"][selected]) {
-  background: #e9f9a8;
+  background: #d9f55c;
 }
 select:has(option[value="REJECTED"][selected]) {
-  background: #ffdcd6;
+  background: #ffc2b8;
 }
 select:has(option[value="CANCELLED"][selected]) {
-  background: #e6e6e4;
+  background: #c9c9c6;
 }
-
-a:focus-visible,
-button:focus-visible,
-select:focus-visible {
+select:focus-visible,
+button:focus-visible {
   outline: 3px solid #4a63c9;
   outline-offset: 2px;
 }
-button:active,
-body > a:active {
+button:active {
   transform: scale(0.97);
 }
-@media (hover: hover) {
-  body > a:hover {
-    background: var(--lime);
-  }
-  button:hover {
-    background: #3a3a3a;
-  }
-  tr:has(td):hover td {
-    background: #fafaf8;
-  }
-}
-
-body > p {
-  padding: 40px 20px;
-  border-radius: 22px;
-  background: var(--card);
-  text-align: center;
-  color: var(--muted);
-}
-
-/* Sidebar, same as dashboard */
-@media (min-width: 1200px) {
-  body {
-    margin-left: 236px;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: 236px;
-    background: var(--card);
-    border-right: 1px solid var(--line);
-  }
-  body > a {
-    position: fixed;
-    top: 26px;
-    left: 14px;
-    width: 208px;
-    background: var(--page);
-  }
-}
-
-/* Below 1200px each appointment becomes a card */
-@media (max-width: 1199px) {
-  body > table,
-  body > table tbody {
-    display: block;
-    padding: 0;
-    background: none;
-  }
-  body > table tbody {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: 14px;
-  }
-  tr:first-child {
-    display: none;
+@media (max-width: 1279px) {
+  table {
+    border: 0;
   }
   tr {
-    display: block;
-    padding: 10px 16px 14px;
-    background: var(--card);
-    border-radius: 22px;
+    border: 1.5px solid #b4b4af;
   }
-  td {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 10px;
-    align-items: center;
-    padding: 9px 0;
-  }
-  tr:last-child td {
-    border-bottom: 1px solid var(--line);
-  }
-  tr td:last-child {
-    border-bottom: 0;
-  }
-  td::before {
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 500;
-  }
-  td:nth-child(1)::before {
-    content: "Patient";
-  }
-  td:nth-child(2)::before {
-    content: "Doctor";
-  }
-  td:nth-child(3)::before {
-    content: "Department";
-  }
-  td:nth-child(4)::before {
-    content: "Date";
-  }
-  td:nth-child(5)::before {
-    content: "Time";
-  }
-  td:nth-child(6)::before {
-    content: "Reason";
-  }
-  td:nth-child(7)::before {
-    content: "Status";
-  }
-  td:nth-child(7) {
+  td[data-label="Status"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
