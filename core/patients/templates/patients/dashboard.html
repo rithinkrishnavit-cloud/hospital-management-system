@@ -27,10 +27,35 @@
     </aside>
 
     <main>
-        <header class="page-header">
+        <header class="page-header dashboard-header">
             <div>
                 <h1>Welcome, {{ patient.user.first_name }} {{ patient.user.last_name }}</h1>
                 <p class="subtitle">Patient Dashboard</p>
+            </div>
+
+            <!-- Profile Icon Dropdown (Top-Right) -->
+            <div class="profile-menu" id="profileMenu">
+                <button
+                    type="button"
+                    class="profile-trigger"
+                    id="profileTrigger"
+                    aria-label="My Profile Menu"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                >
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>
+                    </svg>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+                    <a href="{% url 'edit_profile' %}" class="dropdown-item" role="menuitem">Edit Profile</a>
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dropdown-item dropdown-logout" role="menuitem">Logout</button>
+                    </form>
+                </div>
             </div>
         </header>
 
@@ -50,46 +75,24 @@
             </div>
             <div class="stat">
                 <h3>Total Prescriptions</h3>
-                <p>0</p>
+                <p>{{ total_prescriptions }}</p>
             </div>
         </section>
 
-        <!-- Patient Profile -->
-        <section class="card">
-            <h2>My Profile</h2>
-            <dl class="profile-grid">
-                <div class="profile-item">
-                    <dt>Email</dt>
-                    <dd>{{ patient.user.email }}</dd>
-                </div>
-                <div class="profile-item">
-                    <dt>Date of Birth</dt>
-                    <dd>{{ patient.date_of_birth }}</dd>
-                </div>
-                <div class="profile-item">
-                    <dt>Gender</dt>
-                    <dd>{{ patient.gender }}</dd>
-                </div>
-                <div class="profile-item">
-                    <dt>Phone</dt>
-                    <dd>{{ patient.phone }}</dd>
-                </div>
-                <div class="profile-item">
-                    <dt>Address</dt>
-                    <dd>{{ patient.address }}</dd>
-                </div>
-                <div class="profile-item">
-                    <dt>Blood Group</dt>
-                    <dd>{{ patient.blood_group }}</dd>
-                </div>
-            </dl>
-        </section>
+        <!-- Recent Appointments -->
+        <section class="card section-card" id="appointments">
+            <div class="section-head">
+                <h2>{% if show_all_appointments %}All Appointments{% else %}Recent Appointments{% endif %}</h2>
+                {% if show_all_appointments %}
+                <a class="btn btn-secondary btn-sm" href="{% url 'patient_dashboard' %}#appointments">Show Latest 5</a>
+                {% else %}
+                <a class="btn btn-secondary btn-sm" href="?view=all_appointments#appointments">View All Appointments</a>
+                {% endif %}
+            </div>
 
-        <!-- My Appointments -->
-        <section class="section-card">
-            <h2>My Appointments</h2>
+            {% if recent_appointments %}
             <div class="table-wrap">
-                <table class="responsive">
+                <table class="inner-table responsive">
                     <thead>
                         <tr>
                             <th>Doctor Name</th>
@@ -100,9 +103,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {% for appointment in appointments %}
+                        {% for appointment in recent_appointments %}
                         <tr>
-                            <td data-label="Doctor">
+                            <td data-label="Doctor Name">
                                 <strong>
                                     Dr. {{ appointment.doctor.user.first_name }}
                                     {{ appointment.doctor.user.last_name }}
@@ -111,22 +114,148 @@
                             <td data-label="Department">
                                 <span class="tag">{{ appointment.doctor.department }}</span>
                             </td>
-                            <td data-label="Date">{{ appointment.appointment_date }}</td>
-                            <td data-label="Time">{{ appointment.appointment_time }}</td>
+                            <td data-label="Appointment Date">{{ appointment.appointment_date|date:"d-m-Y" }}</td>
+                            <td data-label="Appointment Time">{{ appointment.appointment_time }}</td>
                             <td data-label="Status">
-                                <span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span>
+                                <span class="status-badge status-{{ appointment.status }}">{{ appointment.get_status_display }}</span>
                             </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td class="empty-cell" colspan="5">No appointments found.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
+            {% else %}
+            <p class="empty-inline">No appointments found.</p>
+            {% endif %}
         </section>
+
+        <div class="dashboard-sections">
+            <!-- Recent Prescriptions -->
+            <section class="card section-card">
+                <div class="section-head">
+                    <h2>Recent Prescriptions</h2>
+                    <a class="btn btn-secondary btn-sm" href="{% url 'patient_prescriptions' %}">View All Prescriptions</a>
+                </div>
+
+                {% if recent_prescriptions %}
+                <div class="rx-list">
+                    {% for prescription in recent_prescriptions %}
+                    <article class="rx-mini-card">
+                        <div class="rx-mini-head">
+                            <strong>
+                                Dr. {{ prescription.doctor.user.first_name }}
+                                {{ prescription.doctor.user.last_name }}
+                            </strong>
+                            <span class="date-pill">{{ prescription.created_at|date:"d-m-Y" }}</span>
+                        </div>
+
+                        {% if prescription.items.all %}
+                        <div class="table-wrap">
+                            <table class="inner-table responsive">
+                                <thead>
+                                    <tr>
+                                        <th>Medicine Name</th>
+                                        <th>Dosage</th>
+                                        <th>Frequency</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in prescription.items.all %}
+                                    <tr>
+                                        <td data-label="Medicine Name"><strong>{{ item.medicine_name }}</strong></td>
+                                        <td data-label="Dosage">{{ item.dosage }}</td>
+                                        <td data-label="Frequency">{{ item.frequency }}</td>
+                                        <td data-label="Duration">{{ item.duration }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="empty-inline">No medicines added.</p>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-inline">No prescriptions found.</p>
+                {% endif %}
+            </section>
+
+            <!-- Recent Medical Records -->
+            <section class="card section-card">
+                <div class="section-head">
+                    <h2>Recent Medical Records</h2>
+                    <a class="btn btn-secondary btn-sm" href="{% url 'patient_medical_history' %}">View All Medical Records</a>
+                </div>
+
+                {% if recent_medical_records %}
+                <div class="table-wrap">
+                    <table class="inner-table responsive">
+                        <thead>
+                            <tr>
+                                <th>Doctor Name</th>
+                                <th>Symptoms</th>
+                                <th>Diagnosis</th>
+                                <th>Treatment</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in recent_medical_records %}
+                            <tr>
+                                <td data-label="Doctor Name">
+                                    <strong>
+                                        Dr. {{ record.doctor.user.first_name }}
+                                        {{ record.doctor.user.last_name }}
+                                    </strong>
+                                </td>
+                                <td data-label="Symptoms">{{ record.symptoms }}</td>
+                                <td data-label="Diagnosis">{{ record.diagnosis }}</td>
+                                <td data-label="Treatment">{{ record.treatment }}</td>
+                                <td data-label="Created Date">{{ record.created_at|date:"d-m-Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="empty-inline">No medical records found.</p>
+                {% endif %}
+            </section>
+        </div>
     </main>
+
+    <script>
+        const profileMenu = document.getElementById("profileMenu");
+        const profileTrigger = document.getElementById("profileTrigger");
+        const profileDropdown = document.getElementById("profileDropdown");
+
+        function closeProfileMenu() {
+            profileDropdown.hidden = true;
+            profileTrigger.setAttribute("aria-expanded", "false");
+        }
+
+        profileTrigger.addEventListener("click", function (event) {
+            event.stopPropagation();
+            const isOpen = !profileDropdown.hidden;
+            profileDropdown.hidden = isOpen;
+            profileTrigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!profileMenu.contains(event.target)) {
+                closeProfileMenu();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeProfileMenu();
+            }
+        });
+    </script>
 
 </body>
 

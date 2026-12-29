@@ -1,4 +1,98 @@
 /* patients/dashboard.css : matches the admin dashboard bento theme */
+.dashboard-header {
+  align-items: center;
+}
+
+/* Profile icon dropdown (top-right) */
+.profile-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.profile-trigger:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .profile-trigger:hover {
+    background: var(--lime);
+    border-color: #8fa62c;
+  }
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  min-width: 190px;
+  padding: 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.25);
+}
+
+.profile-dropdown[hidden] {
+  display: none;
+}
+
+.profile-dropdown form {
+  margin: 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font:
+    600 0.9rem "Inter Tight",
+    system-ui,
+    sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-dropdown .dropdown-logout {
+  justify-content: flex-start;
+  margin-top: 4px;
+  background: transparent;
+  color: var(--danger-ink);
+}
+
+@media (hover: hover) {
+  .dropdown-item:hover {
+    background: var(--lime);
+    color: var(--ink);
+  }
+  .profile-dropdown .dropdown-logout:hover {
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+  }
+}
+
+/* Stat cards */
 .stats,
 .dashboard-cards {
   display: grid;
@@ -76,33 +170,85 @@
   background: linear-gradient(160deg, #d92f6b, #9c1546);
 }
 
-.profile-grid {
+/* Dashboard sections */
+.section-card {
+  margin-top: 18px;
+}
+
+.dashboard-sections {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.dashboard-sections .section-card {
+  margin-top: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.section-head h2 {
   margin: 0;
 }
 
-.profile-item {
-  padding: 12px 14px;
+.btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.84rem;
+}
+
+.inner-table {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.inner-table th {
+  background: transparent;
+}
+
+/* Recent Prescriptions cards */
+.rx-list {
+  display: grid;
+  gap: 14px;
+}
+
+.rx-mini-card {
+  padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: #fff;
 }
 
-.profile-item dt {
-  font-size: 0.78rem;
+.rx-mini-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffbd8a, #ffa6bd);
+}
+
+.empty-inline {
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--page);
+  text-align: center;
   color: var(--muted);
-  font-weight: 600;
-}
-
-.profile-item dd {
-  margin: 3px 0 0;
-  font-weight: 600;
-}
-
-.section-card {
-  margin-top: 18px;
 }
 
 .logout-btn {
