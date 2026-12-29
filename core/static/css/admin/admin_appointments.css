@@ -1,0 +1,247 @@
+/* admin_appointments.css : matches the admin dashboard theme */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
+
+:root {
+  --page: #f3f3f1;
+  --card: #fff;
+  --ink: #141414;
+  --muted: #66666a;
+  --line: #ececea;
+  --lime: #d9f55c;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 30px);
+  background: var(--page);
+  color: var(--ink);
+  font:
+    500 0.93rem/1.45 "Inter Tight",
+    system-ui,
+    sans-serif;
+}
+body > hr {
+  display: none;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+body > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 18px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body > table {
+  width: 100%;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  padding: 8px 14px 14px;
+  background: var(--card);
+  border-radius: 22px;
+}
+th,
+td {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 8px;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+td:first-child {
+  font-weight: 700;
+}
+
+/* Status form */
+td form {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+select,
+button {
+  min-height: 40px;
+  border-radius: 999px;
+  font:
+    600 0.85rem "Inter Tight",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+select {
+  flex: 1;
+  min-width: 124px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  color: var(--ink);
+}
+button {
+  padding: 0 18px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Colour shows the saved status */
+select:has(option[value="PENDING"][selected]) {
+  background: #fdf0b8;
+}
+select:has(option[value="CONFIRMED"][selected]) {
+  background: #dde4fd;
+}
+select:has(option[value="COMPLETED"][selected]) {
+  background: #e9f9a8;
+}
+select:has(option[value="REJECTED"][selected]) {
+  background: #ffdcd6;
+}
+select:has(option[value="CANCELLED"][selected]) {
+  background: #e6e6e4;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #4a63c9;
+  outline-offset: 2px;
+}
+button:active,
+body > a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  body > a:hover {
+    background: var(--lime);
+  }
+  button:hover {
+    background: #3a3a3a;
+  }
+  tr:has(td):hover td {
+    background: #fafaf8;
+  }
+}
+
+body > p {
+  padding: 40px 20px;
+  border-radius: 22px;
+  background: var(--card);
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Sidebar, same as dashboard */
+@media (min-width: 1200px) {
+  body {
+    margin-left: 236px;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 236px;
+    background: var(--card);
+    border-right: 1px solid var(--line);
+  }
+  body > a {
+    position: fixed;
+    top: 26px;
+    left: 14px;
+    width: 208px;
+    background: var(--page);
+  }
+}
+
+/* Below 1200px each appointment becomes a card */
+@media (max-width: 1199px) {
+  body > table,
+  body > table tbody {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  body > table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 14px;
+  }
+  tr:first-child {
+    display: none;
+  }
+  tr {
+    display: block;
+    padding: 10px 16px 14px;
+    background: var(--card);
+    border-radius: 22px;
+  }
+  td {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 9px 0;
+  }
+  tr:last-child td {
+    border-bottom: 1px solid var(--line);
+  }
+  tr td:last-child {
+    border-bottom: 0;
+  }
+  td::before {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  td:nth-child(1)::before {
+    content: "Patient";
+  }
+  td:nth-child(2)::before {
+    content: "Doctor";
+  }
+  td:nth-child(3)::before {
+    content: "Department";
+  }
+  td:nth-child(4)::before {
+    content: "Date";
+  }
+  td:nth-child(5)::before {
+    content: "Time";
+  }
+  td:nth-child(6)::before {
+    content: "Reason";
+  }
+  td:nth-child(7)::before {
+    content: "Status";
+  }
+  td:nth-child(7) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

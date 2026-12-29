@@ -1,92 +1,79 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medical Records</title>
+    <link rel="stylesheet" href="{% static 'css/admin/admin_medical_records.css' %}">
 </head>
 
 <body>
 
-    <h1>All Medical Records</h1>
+    <aside class="sidebar">
+        <span class="brand">Admin Panel</span>
+        <nav>
+            <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+        </nav>
+    </aside>
 
-    <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+    <main>
+        <h1>All Medical Records</h1>
 
-    <hr>
+        <form class="filters" method="GET">
+            <label class="search">
+                Search
+                <input type="search" name="search" placeholder="Search diagnosis, patient or doctor"
+                    value="{{ search_query|default_if_none:'' }}">
+            </label>
+            <label>
+                Start date
+                <input type="date" name="start_date" value="{{ start_date|default_if_none:'' }}">
+            </label>
+            <label>
+                End date
+                <input type="date" name="end_date" value="{{ end_date|default_if_none:'' }}">
+            </label>
+            <button type="submit">Search / Filter</button>
+            <a class="clear" href="{% url 'admin_medical_records' %}">Clear</a>
+        </form>
 
-    <!-- Search and Date Filter -->
-    <form method="GET">
-
-        <input type="text" name="search" placeholder="Search diagnosis, patient or doctor" value="{{ search_query }}">
-
-        <label>Start Date:</label>
-        <input type="date" name="start_date" value="{{ start_date }}">
-
-        <label>End Date:</label>
-        <input type="date" name="end_date" value="{{ end_date }}">
-
-        <button type="submit">Search / Filter</button>
-
-        <a href="{% url 'admin_medical_records' %}">Clear</a>
-
-    </form>
-
-    <hr>
-
-    <!-- Medical Records Table -->
-    <table border="1" cellpadding="10">
-
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Patient</th>
-                <th>Doctor</th>
-                <th>Department</th>
-                <th>Symptoms</th>
-                <th>Diagnosis</th>
-                <th>Treatment</th>
-                <th>Created Date</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            {% for record in records %}
-
-            <tr>
-                <td>{{ record.id }}</td>
-
-                <td>
-                    {{ record.patient.user.first_name }}
-                    {{ record.patient.user.last_name }}
-                </td>
-
-                <td>
-                    Dr. {{ record.doctor.user.first_name }}
-                    {{ record.doctor.user.last_name }}
-                </td>
-
-                <td>{{ record.doctor.department.name }}</td>
-
-                <td>{{ record.symptoms }}</td>
-
-                <td>{{ record.diagnosis }}</td>
-
-                <td>{{ record.treatment }}</td>
-
-                <td>{{ record.created_at|date:"d-m-Y" }}</td>
-            </tr>
-
-            {% empty %}
-
-            <tr>
-                <td colspan="8">No medical records found.</td>
-            </tr>
-
-            {% endfor %}
-
-        </tbody>
-
-    </table>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Patient</th>
+                    <th scope="col">Doctor</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Symptoms</th>
+                    <th scope="col">Diagnosis</th>
+                    <th scope="col">Treatment</th>
+                    <th scope="col">Created Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td data-label="ID">#{{ record.id }}</td>
+                    <td data-label="Patient">{{ record.patient.user.first_name }} {{ record.patient.user.last_name }}
+                    </td>
+                    <td data-label="Doctor">Dr. {{ record.doctor.user.first_name }} {{ record.doctor.user.last_name }}
+                    </td>
+                    <td data-label="Department"><span class="tag">{{ record.doctor.department.name }}</span></td>
+                    <td data-label="Symptoms">{{ record.symptoms }}</td>
+                    <td data-label="Diagnosis">{{ record.diagnosis }}</td>
+                    <td data-label="Treatment">{{ record.treatment }}</td>
+                    <td data-label="Created">{{ record.created_at|date:"d-m-Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td class="empty" colspan="8">No medical records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
 
 </body>
 
