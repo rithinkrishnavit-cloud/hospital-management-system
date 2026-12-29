@@ -27,59 +27,147 @@
     </aside>
 
     <main>
-        <header class="page-header">
-            <div>
-                <h1>Welcome, Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}</h1>
-                <p class="subtitle">Doctors Dashboard</p>
-            </div>
-        </header>
+        <div class="dashboard-top">
+            <div class="dashboard-main-top">
+                <header class="page-header">
+                    <div>
+                        <h1>Welcome, Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}</h1>
+                        <p class="subtitle">Doctors Dashboard</p>
+                    </div>
+                </header>
 
-        <!-- Dashboard Overview Cards -->
-        <section class="dashboard-cards" aria-label="Doctor Overview">
-            <div class="stat">
-                <h3>Total Appointments</h3>
-                <p>{{ total_appointments }}</p>
+                <!-- Dashboard Overview Cards -->
+                <section class="dashboard-cards" aria-label="Doctor Overview">
+                    <div class="stat">
+                        <h3>Total Appointments</h3>
+                        <p>{{ total_appointments }}</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Pending Appointments</h3>
+                        <p>{{ pending_appointments }}</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Completed Appointments</h3>
+                        <p>{{ completed_appointments }}</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Total Patients</h3>
+                        <p>{{ total_patients }}</p>
+                    </div>
+                </section>
             </div>
-            <div class="stat">
-                <h3>Pending Appointments</h3>
-                <p>{{ pending_appointments }}</p>
-            </div>
-            <div class="stat">
-                <h3>Completed Appointments</h3>
-                <p>{{ completed_appointments }}</p>
-            </div>
-            <div class="stat">
-                <h3>Total Patients</h3>
-                <p>{{ total_patients }}</p>
-            </div>
-        </section>
 
-        <!-- Doctor Profile -->
-        <section class="card">
-            <h2>My Profile</h2>
-            <dl class="profile-grid">
-                <div class="profile-item">
-                    <dt>Email</dt>
-                    <dd>{{ doctor.user.email }}</dd>
+            <!-- Doctor Profile (Top-Right) -->
+            <aside class="card profile-panel" aria-label="My Profile">
+                <h2>My Profile</h2>
+                <dl class="profile-list">
+                    <div class="profile-item">
+                        <dt>Email</dt>
+                        <dd>{{ doctor.user.email }}</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Department</dt>
+                        <dd><span class="tag">{{ doctor.department }}</span></dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Qualification</dt>
+                        <dd>{{ doctor.qualification }}</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Specialization</dt>
+                        <dd>{{ doctor.specialization }}</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Experience</dt>
+                        <dd>{{ doctor.experience }} Years</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+
+        <div class="dashboard-sections">
+            <!-- Recent Appointments -->
+            <section class="card section-card">
+                <div class="section-head">
+                    <h2>Recent Appointments</h2>
+                    <a class="btn btn-secondary btn-sm" href="{% url 'doctor_appointments' %}">View All Appointments</a>
                 </div>
-                <div class="profile-item">
-                    <dt>Department</dt>
-                    <dd>{{ doctor.department }}</dd>
+
+                {% if recent_appointments %}
+                <div class="table-wrap">
+                    <table class="inner-table responsive">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Appointment Date</th>
+                                <th>Appointment Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appointment in recent_appointments %}
+                            <tr>
+                                <td data-label="Patient">
+                                    <strong>
+                                        {{ appointment.patient.user.first_name }}
+                                        {{ appointment.patient.user.last_name }}
+                                    </strong>
+                                </td>
+                                <td data-label="Date">{{ appointment.appointment_date|date:"d-m-Y" }}</td>
+                                <td data-label="Time">{{ appointment.appointment_time }}</td>
+                                <td data-label="Status">
+                                    <span class="status-badge status-{{ appointment.status }}">{{ appointment.get_status_display }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
-                <div class="profile-item">
-                    <dt>Qualification</dt>
-                    <dd>{{ doctor.qualification }}</dd>
+                {% else %}
+                <p class="empty-inline">No recent appointments found.</p>
+                {% endif %}
+            </section>
+
+            <!-- Recent Medical Records -->
+            <section class="card section-card">
+                <div class="section-head">
+                    <h2>Recent Medical Records</h2>
+                    <a class="btn btn-secondary btn-sm" href="{% url 'doctor_medical_records' %}">View All Medical Records</a>
                 </div>
-                <div class="profile-item">
-                    <dt>Specialization</dt>
-                    <dd>{{ doctor.specialization }}</dd>
+
+                {% if recent_medical_records %}
+                <div class="table-wrap">
+                    <table class="inner-table responsive">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Diagnosis</th>
+                                <th>Treatment</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in recent_medical_records %}
+                            <tr>
+                                <td data-label="Patient">
+                                    <strong>
+                                        {{ record.patient.user.first_name }}
+                                        {{ record.patient.user.last_name }}
+                                    </strong>
+                                </td>
+                                <td data-label="Diagnosis">{{ record.diagnosis }}</td>
+                                <td data-label="Treatment">{{ record.treatment }}</td>
+                                <td data-label="Created Date">{{ record.created_at|date:"d-m-Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
-                <div class="profile-item">
-                    <dt>Experience</dt>
-                    <dd>{{ doctor.experience }} Years</dd>
-                </div>
-            </dl>
-        </section>
+                {% else %}
+                <p class="empty-inline">No recent medical records found.</p>
+                {% endif %}
+            </section>
+        </div>
     </main>
 
 </body>

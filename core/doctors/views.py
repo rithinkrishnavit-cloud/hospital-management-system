@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from accounts.views import role_required
 from .models import Doctor
 from appointments.models import Appointment
+from medical_records.models import MedicalRecord
 
 
 @role_required("DOCTOR")
@@ -19,12 +20,24 @@ def doctor_dashboard(request):
 
     total_patients = appointments.values("patient").distinct().count()
 
+    recent_appointments = appointments.select_related("patient__user").order_by(
+        "-appointment_date", "-appointment_time", "-created_at"
+    )[:5]
+
+    recent_medical_records = (
+        MedicalRecord.objects.filter(doctor=doctor)
+        .select_related("patient__user")
+        .order_by("-created_at")[:5]
+    )
+
     context = {
         "doctor": doctor,
         "total_appointments": total_appointments,
         "pending_appointments": pending_appointments,
         "completed_appointments": completed_appointments,
         "total_patients": total_patients,
+        "recent_appointments": recent_appointments,
+        "recent_medical_records": recent_medical_records,
     }
 
     return render(request, "doctors/dashboard.html", context)

@@ -1,13 +1,41 @@
 /* doctors/dashboard.css : matches the admin dashboard bento theme */
+.dashboard-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.dashboard-main-top {
+  min-width: 0;
+}
+
 .stats,
 .dashboard-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 18px;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 720px) {
+  .stats,
+  .dashboard-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .dashboard-top {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .stats,
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1420px) {
   .stats,
   .dashboard-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -22,7 +50,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: 6px;
-  min-height: 170px;
+  min-height: 165px;
   padding: 18px 20px;
   border-radius: 30px;
   border: 2px solid rgba(255, 255, 255, 0.75);
@@ -76,22 +104,36 @@
   background: linear-gradient(160deg, #d92f6b, #9c1546);
 }
 
-.profile-grid {
+/* Visually separate top-right profile panel */
+.profile-panel {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  padding: 20px;
+}
+
+.profile-panel h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line);
+  font-size: 1.15rem;
+}
+
+.profile-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+  gap: 10px;
   margin: 0;
 }
 
 .profile-item {
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: #fff;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
 }
 
 .profile-item dt {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--muted);
   font-weight: 600;
 }
@@ -99,6 +141,68 @@
 .profile-item dd {
   margin: 3px 0 0;
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Recent Appointments & Recent Medical Records */
+.dashboard-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+@media (min-width: 1200px) {
+  .dashboard-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.section-card {
+  margin-top: 0;
+}
+
+.section-card + .section-card {
+  margin-top: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.84rem;
+}
+
+.inner-table {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.inner-table th {
+  background: transparent;
+}
+
+.empty-inline {
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--page);
+  text-align: center;
+  color: var(--muted);
 }
 
 .logout-btn {
