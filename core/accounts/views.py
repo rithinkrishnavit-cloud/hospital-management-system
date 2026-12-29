@@ -27,6 +27,8 @@ from medical_records.models import MedicalRecord
 # Admin search box-il oru name type cheythal Patient name, Doctor name, Diagnosis ennivayil match undo ennu check cheyyum.
 from django.db.models import Q
 
+from prescriptions.models import Prescription
+
 
 # Check user login and role
 def role_required(role):
@@ -255,3 +257,20 @@ def admin_medical_records(request):
     }
 
     return render(request, "admin/medical_records.html", context)
+
+
+@login_required
+@role_required("ADMIN")
+def admin_prescriptions(request):
+
+    prescriptions = (
+        Prescription.objects.select_related("patient__user", "doctor__user")
+        .prefetch_related("items")
+        .order_by("-created_at")
+    )
+
+    context = {
+        "prescriptions": prescriptions,
+    }
+
+    return render(request, "admin/prescriptions.html", context)

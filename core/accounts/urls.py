@@ -6,6 +6,7 @@ from accounts.views import (
     admin_dashboard,
     admin_appointments,
     admin_medical_records,
+    admin_prescriptions,
 )
 
 urlpatterns = [
@@ -15,4 +16,5 @@ urlpatterns = [
     path("admin/dashboard/", admin_dashboard, name="admin_dashboard"),
     path("admin/appointments/", admin_appointments, name="admin_appointments"),
     path("admin/medical-records/", admin_medical_records, name="admin_medical_records"),
+    path("admin/prescriptions/", admin_prescriptions, name="admin_prescriptions"),
 ]

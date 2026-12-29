@@ -1,0 +1,73 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>All Prescriptions</title>
+</head>
+
+<body>
+
+    <h1>All Prescriptions</h1>
+
+    <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+
+    <hr>
+
+    {% for prescription in prescriptions %}
+
+    <h3>Prescription #{{ prescription.id }}</h3>
+
+    <p>
+        <strong>Patient:</strong>
+        {{ prescription.patient.user.first_name }}
+        {{ prescription.patient.user.last_name }}
+    </p>
+
+    <p>
+        <strong>Doctor:</strong>
+        Dr. {{ prescription.doctor.user.first_name }}
+        {{ prescription.doctor.user.last_name }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ prescription.created_at|date:"d-m-Y" }}
+    </p>
+
+    <h4>Medicines</h4>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Medicine Name</th>
+            <th>Dosage</th>
+            <th>Frequency</th>
+            <th>Duration</th>
+        </tr>
+
+        {% for item in prescription.items.all %}
+
+        <tr>
+            <td>{{ item.medicine_name }}</td>
+            <td>{{ item.dosage }}</td>
+            <td>{{ item.frequency }}</td>
+            <td>{{ item.duration }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <hr>
+
+    {% empty %}
+
+    <p>No prescriptions available.</p>
+
+    {% endfor %}
+
+</body>
+
+</html>
+```

@@ -99,18 +99,28 @@
 
     {% endfor %}
 
+    <br>
+
     <a href="{% url 'admin_medical_records' %}">
         Manage All Medical Records
     </a>
+
+    <br>
+    <a href="{% url 'admin_prescriptions' %}">
+        Manage All Prescriptions
+    </a>
+    <br>
 
     <a href="{% url 'admin_appointments' %}">
         Manage Appointments
     </a>
 
+    <br>
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
         <button class="logout-btn" type="submit">Logout</button>
     </form>
+    <br>
 
 </body>
 
