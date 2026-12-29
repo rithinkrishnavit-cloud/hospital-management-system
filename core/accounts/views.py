@@ -29,6 +29,11 @@ from django.db.models import Q
 
 from prescriptions.models import Prescription
 
+from django.db.models import Count
+
+# Date value month basis-il group cheyyan use cheyyunnu.
+from django.db.models.functions import TruncMonth
+
 
 # Check user login and role
 def role_required(role):
@@ -159,20 +164,72 @@ def logout_user(request):
 @role_required("ADMIN")
 def admin_dashboard(request):
 
+    # Hospital Overview
     total_patients = Patient.objects.count()
     total_doctors = Doctor.objects.count()
     total_departments = Department.objects.count()
     total_appointments = Appointment.objects.count()
 
-    # Get existing records
+    # Existing Lists
     patients = Patient.objects.select_related("user").all()
+
     doctors = Doctor.objects.select_related("user", "department").all()
+
     departments = Department.objects.all()
 
     medical_records = MedicalRecord.objects.select_related(
         "patient__user", "doctor__user"
     ).order_by("-created_at")[:5]
 
+    # Appointment Status Statistics
+    status_statistics = []
+
+    for status, label in Appointment.Status.choices:
+
+        total = Appointment.objects.filter(status=status).count()
+
+        status_statistics.append(
+            {
+                "status": status,
+                "label": label,
+                "total": total,
+            }
+        )
+
+    # Department-wise Appointment Statistics
+    department_statistics = (
+        Department.objects.values("name")
+        .annotate(appointment_count=Count("doctor__appointments", distinct=True))
+        .order_by("-appointment_count")
+    )
+
+    # Department Chart Data
+    department_chart_data = [
+        {
+            "name": department["name"],
+            "total": department["appointment_count"],
+        }
+        for department in department_statistics
+    ]
+
+    # Monthly Appointment Statistics
+    monthly_statistics = (
+        Appointment.objects.annotate(month=TruncMonth("appointment_date"))
+        .values("month")
+        .annotate(total=Count("id"))
+        .order_by("month")
+    )
+
+    # Monthly Chart Data
+    monthly_chart_data = [
+        {
+            "month": item["month"].strftime("%B %Y"),
+            "total": item["total"],
+        }
+        for item in monthly_statistics
+    ]
+
+    # Context
     context = {
         "total_patients": total_patients,
         "total_doctors": total_doctors,
@@ -182,6 +239,11 @@ def admin_dashboard(request):
         "doctors": doctors,
         "departments": departments,
         "medical_records": medical_records,
+        "status_statistics": status_statistics,
+        "department_statistics": department_statistics,
+        "department_chart_data": department_chart_data,
+        "monthly_statistics": monthly_statistics,
+        "monthly_chart_data": monthly_chart_data,
     }
 
     return render(request, "admin/dashboard.html", context)

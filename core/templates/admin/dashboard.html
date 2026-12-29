@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
+
     <h2>Admin Dashboard</h2>
 
     <p>Welcome, {{ request.user.username }}</p>
@@ -37,18 +39,225 @@
     </div>
 
     <hr>
+
+    <!-- Appointment Status Statistics -->
+
+    <h3>Appointment Status Statistics</h3>
+
+    {% for item in status_statistics %}
+    <p>
+        <strong>{{ item.label }}:</strong>
+        {{ item.total }}
+    </p>
+    {% empty %}
+    <p>No appointment statistics available.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h3>Appointment Status Chart</h3>
+
+    <div style="width: 400px; max-width: 100%;">
+        <canvas id="appointmentStatusChart"></canvas>
+    </div>
+
+    {{ status_statistics|json_script:"status-chart-data" }}
+
+    <script>
+        const statusData = JSON.parse(
+            document.getElementById("status-chart-data").textContent
+        );
+
+        const statusLabels = statusData.map(item => item.label);
+        const statusCounts = statusData.map(item => item.total);
+
+        new Chart(document.getElementById("appointmentStatusChart"), {
+            type: "pie",
+            data: {
+                labels: statusLabels,
+                datasets: [{
+                    data: statusCounts,
+                    backgroundColor: [
+                        "#f1c40f",
+                        "#3498db",
+                        "#2ecc71",
+                        "#e74c3c",
+                        "#95a5a6"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    </script>
+
+
+    <!-- Department-wise Statistics -->
+
+    <h3>Department-wise Appointment Statistics</h3>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Department</th>
+            <th>Total Appointments</th>
+        </tr>
+
+        {% for department in department_statistics %}
+        <tr>
+            <td>{{ department.name }}</td>
+            <td>{{ department.appointment_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No department statistics available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <hr>
+
+    <h3>Department-wise Appointment Chart</h3>
+
+    <div style="width: 600px; max-width: 100%;">
+        <canvas id="departmentChart"></canvas>
+    </div>
+
+    {{ department_chart_data|json_script:"department-chart-data" }}
+
+    <script>
+        const departmentData = JSON.parse(
+            document.getElementById("department-chart-data").textContent
+        );
+
+        const departmentLabels = departmentData.map(item => item.name);
+        const departmentCounts = departmentData.map(item => item.total);
+
+        new Chart(document.getElementById("departmentChart"), {
+            type: "bar",
+            data: {
+                labels: departmentLabels,
+                datasets: [{
+                    label: "Total Appointments",
+                    data: departmentCounts,
+                    backgroundColor: "#3498db"
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Monthly Statistics -->
+
+    <h3>Monthly Appointment Statistics</h3>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Month</th>
+            <th>Total Appointments</th>
+        </tr>
+
+        {% for item in monthly_statistics %}
+        <tr>
+            <td>{{ item.month|date:"F Y" }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No monthly statistics available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <hr>
+
+    <h3>Monthly Appointment Chart</h3>
+
+    <div style="width: 600px; max-width: 100%;">
+        <canvas id="monthlyChart"></canvas>
+    </div>
+
+    {{ monthly_chart_data|json_script:"monthly-chart-data" }}
+
+    <script>
+        const monthlyData = JSON.parse(
+            document.getElementById("monthly-chart-data").textContent
+        );
+
+        const monthlyLabels = monthlyData.map(item => item.month);
+        const monthlyCounts = monthlyData.map(item => item.total);
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "bar",
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: "Monthly Appointments",
+                    data: monthlyCounts,
+                    backgroundColor: "#2ecc71"
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <hr>
+
+
+    <!-- Patients List -->
+
     <h3>Patients List</h3>
+
     {% for patient in patients %}
-    <p>{{ patient.user.first_name }} {{ patient.user.last_name }}</p>
+    <p>
+        {{ patient.user.first_name }}
+        {{ patient.user.last_name }}
+    </p>
     {% empty %}
     <p>No patients found.</p>
     {% endfor %}
 
     <hr>
+
+    <!-- Doctors List -->
+
     <h3>Doctors List</h3>
+
     {% for doctor in doctors %}
     <p>
-        Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+        Dr. {{ doctor.user.first_name }}
+        {{ doctor.user.last_name }}
         - {{ doctor.department.name }}
     </p>
     {% empty %}
@@ -56,7 +265,11 @@
     {% endfor %}
 
     <hr>
+
+    <!-- Departments List -->
+
     <h3>Departments List</h3>
+
     {% for department in departments %}
     <p>{{ department.name }}</p>
     {% empty %}
@@ -64,6 +277,8 @@
     {% endfor %}
 
     <hr>
+
+    <!-- Recent Medical Records -->
 
     <h2>Recent Medical Records</h2>
 
@@ -94,9 +309,7 @@
     <hr>
 
     {% empty %}
-
     <p>No medical records available.</p>
-
     {% endfor %}
 
     <br>
@@ -106,9 +319,11 @@
     </a>
 
     <br>
+
     <a href="{% url 'admin_prescriptions' %}">
         Manage All Prescriptions
     </a>
+
     <br>
 
     <a href="{% url 'admin_appointments' %}">
@@ -116,11 +331,11 @@
     </a>
 
     <br>
+
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
-        <button class="logout-btn" type="submit">Logout</button>
+        <button type="submit">Logout</button>
     </form>
-    <br>
 
 </body>
 
