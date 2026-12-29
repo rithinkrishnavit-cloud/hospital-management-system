@@ -255,3 +255,40 @@ td:nth-child(2) {
     grid-column: 1 / -1;
   }
 }
+
+/* solid cards, same as dashboard */
+:root {
+  --page: #fafaf9;
+  --card: #e4e4e1;
+  --line: #c4c4c0;
+  --muted: #48484c;
+}
+.sidebar {
+  border-right: 1.5px solid #b4b4af;
+}
+.sidebar a {
+  background: #fafaf9;
+}
+.filters,
+table {
+  border: 1.5px solid #b4b4af;
+}
+input {
+  border: 1.5px solid #8f8f8a;
+  background: #fff;
+}
+.clear {
+  border: 1.5px solid #8f8f8a;
+  background: #fff;
+}
+.tag {
+  background: #c5d0fb;
+}
+@media (max-width: 1279px) {
+  table {
+    border: 0;
+  }
+  tr {
+    border: 1.5px solid #b4b4af;
+  }
+}

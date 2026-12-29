@@ -56,15 +56,25 @@
                 {% for record in records %}
                 <tr>
                     <td data-label="ID">#{{ record.id }}</td>
-                    <td data-label="Patient">{{ record.patient.user.first_name }} {{ record.patient.user.last_name }}
+                    <td data-label="Patient">
+                        {{ record.patient.user.get_full_name }}
                     </td>
-                    <td data-label="Doctor">Dr. {{ record.doctor.user.first_name }} {{ record.doctor.user.last_name }}
+                    <td data-label="Doctor">
+                        Dr. {{ record.doctor.user.get_full_name }}
                     </td>
                     <td data-label="Department"><span class="tag">{{ record.doctor.department.name }}</span></td>
-                    <td data-label="Symptoms">{{ record.symptoms }}</td>
-                    <td data-label="Diagnosis">{{ record.diagnosis }}</td>
-                    <td data-label="Treatment">{{ record.treatment }}</td>
-                    <td data-label="Created">{{ record.created_at|date:"d-m-Y" }}</td>
+                    <td data-label="Symptoms">
+                        {{ record.symptoms }}
+                    </td>
+                    <td data-label="Diagnosis">
+                        {{ record.diagnosis }}
+                    </td>
+                    <td data-label="Treatment">
+                        {{ record.treatment }}
+                    </td>
+                    <td data-label="Created">
+                        {{ record.created_at|date:"d-m-Y" }}
+                    </td>
                 </tr>
                 {% empty %}
                 <tr>
