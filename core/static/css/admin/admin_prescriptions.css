@@ -227,3 +227,40 @@ td:first-child {
     text-align: left;
   }
 }
+
+/* solid cards, same as dashboard */
+:root {
+  --page: #fafaf9;
+  --card: #e4e4e1;
+  --line: #c4c4c0;
+  --muted: #48484c;
+}
+.sidebar {
+  border-right: 1.5px solid #b4b4af;
+}
+.sidebar a {
+  background: #fafaf9;
+}
+.card,
+.empty {
+  border: 1.5px solid #b4b4af;
+}
+.people div {
+  background: #fff;
+  border: 1px solid #b4b4af;
+}
+.people div:first-child {
+  background: linear-gradient(135deg, #ffbd8a, #ffa6bd);
+}
+dt {
+  color: #333336;
+}
+.date {
+  border: 1px solid #8fa62c;
+}
+@media (max-width: 600px) {
+  tr {
+    background: #fff;
+    border-color: #b4b4af;
+  }
+}

@@ -34,11 +34,11 @@
                 <dl class="people">
                     <div>
                         <dt>Patient</dt>
-                        <dd>{{ prescription.patient.user.first_name }} {{ prescription.patient.user.last_name }}</dd>
+                        <dd>{{ prescription.patient.user.get_full_name }}</dd>
                     </div>
                     <div>
                         <dt>Doctor</dt>
-                        <dd>Dr. {{ prescription.doctor.user.first_name }} {{ prescription.doctor.user.last_name }}</dd>
+                        <dd>Dr. {{ prescription.doctor.user.get_full_name }}</dd>
                     </div>
                 </dl>
 
@@ -56,10 +56,18 @@
                     <tbody>
                         {% for item in prescription.items.all %}
                         <tr>
-                            <td data-label="Medicine">{{ item.medicine_name }}</td>
-                            <td data-label="Dosage">{{ item.dosage }}</td>
-                            <td data-label="Frequency">{{ item.frequency }}</td>
-                            <td data-label="Duration">{{ item.duration }}</td>
+                            <td data-label="Medicine">
+                                {{ item.medicine_name }}
+                            </td>
+                            <td data-label="Dosage">
+                                {{ item.dosage }}
+                            </td>
+                            <td data-label="Frequency">
+                                {{ item.frequency }}
+                            </td>
+                            <td data-label="Duration">
+                                {{ item.duration }}
+                            </td>
                         </tr>
                         {% empty %}
                         <tr>
