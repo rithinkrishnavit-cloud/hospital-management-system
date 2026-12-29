@@ -1,115 +1,132 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/patients/dashboard.css' %}">
 </head>
 
-<body>
-    <h2>Patient Dashboard</h2>
+<body class="has-sidebar">
 
-    <h1>
-        Welcome, {{ patient.user.first_name }}
-        {{ patient.user.last_name }}
-    </h1>
+    <aside class="sidebar">
+        <span class="brand">Patient Panel</span>
+        <nav>
+            <a href="{% url 'book_appointment' %}">Book Appointment</a>
+            <a href="{% url 'edit_profile' %}">Edit Profile</a>
+            <a href="{% url 'patient_prescriptions' %}">My Prescriptions</a>
+            <a href="{% url 'patient_medical_history' %}">My Medical History</a>
+        </nav>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </aside>
 
-    <!-- Dashboard Overview Cards -->
-    <div class="dashboard-cards">
+    <main>
+        <header class="page-header">
+            <div>
+                <h1>Welcome, {{ patient.user.first_name }} {{ patient.user.last_name }}</h1>
+                <p class="subtitle">Patient Dashboard</p>
+            </div>
+        </header>
 
-        <div class="card">
-            <h3>Total Appointments</h3>
-            <p>{{ total_appointments }}</p>
-        </div>
+        <!-- Dashboard Overview Cards -->
+        <section class="dashboard-cards" aria-label="Patient Overview">
+            <div class="stat">
+                <h3>Total Appointments</h3>
+                <p>{{ total_appointments }}</p>
+            </div>
+            <div class="stat">
+                <h3>Pending Appointments</h3>
+                <p>{{ pending_appointments }}</p>
+            </div>
+            <div class="stat">
+                <h3>Completed Appointments</h3>
+                <p>{{ completed_appointments }}</p>
+            </div>
+            <div class="stat">
+                <h3>Total Prescriptions</h3>
+                <p>0</p>
+            </div>
+        </section>
 
-        <div class="card">
-            <h3>Pending Appointments</h3>
-            <p>{{ pending_appointments }}</p>
-        </div>
+        <!-- Patient Profile -->
+        <section class="card">
+            <h2>My Profile</h2>
+            <dl class="profile-grid">
+                <div class="profile-item">
+                    <dt>Email</dt>
+                    <dd>{{ patient.user.email }}</dd>
+                </div>
+                <div class="profile-item">
+                    <dt>Date of Birth</dt>
+                    <dd>{{ patient.date_of_birth }}</dd>
+                </div>
+                <div class="profile-item">
+                    <dt>Gender</dt>
+                    <dd>{{ patient.gender }}</dd>
+                </div>
+                <div class="profile-item">
+                    <dt>Phone</dt>
+                    <dd>{{ patient.phone }}</dd>
+                </div>
+                <div class="profile-item">
+                    <dt>Address</dt>
+                    <dd>{{ patient.address }}</dd>
+                </div>
+                <div class="profile-item">
+                    <dt>Blood Group</dt>
+                    <dd>{{ patient.blood_group }}</dd>
+                </div>
+            </dl>
+        </section>
 
-        <div class="card">
-            <h3>Completed Appointments</h3>
-            <p>{{ completed_appointments }}</p>
-        </div>
-
-        <div class="card">
-            <h3>Total Prescriptions</h3>
-            <p>0</p>
-        </div>
-
-    </div>
-    <!-- Patient Profile -->
-    <h2>My Profile</h2>
-
-    <p>Email: {{ patient.user.email }}</p>
-    <p>Date of Birth: {{ patient.date_of_birth }}</p>
-    <p>Gender: {{ patient.gender }}</p>
-    <p>Phone: {{ patient.phone }}</p>
-    <p>Address: {{ patient.address }}</p>
-    <p>Blood Group: {{ patient.blood_group }}</p>
-
-    <a href="{% url 'book_appointment' %}">
-        Book Appointment
-    </a>
-
-    <a href="{% url 'edit_profile' %}">
-        Edit Profile
-    </a>
-
-    <!-- My Appointments -->
-    <h2>My Appointments</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Doctor Name</th>
-                <th>Department</th>
-                <th>Appointment Date</th>
-                <th>Appointment Time</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for appointment in appointments %}
-            <tr>
-                <td>
-                    Dr. {{ appointment.doctor.user.first_name }}
-                    {{ appointment.doctor.user.last_name }}
-                </td>
-
-                <td>{{ appointment.doctor.department }}</td>
-
-                <td>{{ appointment.appointment_date }}</td>
-
-                <td>{{ appointment.appointment_time }}</td>
-
-                <td>{{ appointment.status }}</td>
-            </tr>
-
-            {% empty %}
-            <tr>
-                <td colspan="5">No appointments found.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-
-    <a href="{% url 'patient_prescriptions' %}">
-        My Prescriptions
-    </a>
-
-    <a href="{% url 'patient_medical_history' %}">
-        My Medical History
-    </a>
-
-    <!-- Logout -->
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button class="logout-btn" type="submit">Logout</button>
-    </form>
+        <!-- My Appointments -->
+        <section class="section-card">
+            <h2>My Appointments</h2>
+            <div class="table-wrap">
+                <table class="responsive">
+                    <thead>
+                        <tr>
+                            <th>Doctor Name</th>
+                            <th>Department</th>
+                            <th>Appointment Date</th>
+                            <th>Appointment Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td data-label="Doctor">
+                                <strong>
+                                    Dr. {{ appointment.doctor.user.first_name }}
+                                    {{ appointment.doctor.user.last_name }}
+                                </strong>
+                            </td>
+                            <td data-label="Department">
+                                <span class="tag">{{ appointment.doctor.department }}</span>
+                            </td>
+                            <td data-label="Date">{{ appointment.appointment_date }}</td>
+                            <td data-label="Time">{{ appointment.appointment_time }}</td>
+                            <td data-label="Status">
+                                <span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td class="empty-cell" colspan="5">No appointments found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
 </body>
 

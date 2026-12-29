@@ -1,0 +1,42 @@
+/* prescriptions/create_prescription.css : matches admin theme */
+.medicine-item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.medicine-item label {
+  margin-bottom: 4px;
+}
+
+.medicine-item hr {
+  display: none;
+}
+
+.medicine-item .remove-btn,
+.medicine-item button[type="button"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background: var(--danger-bg);
+  border-color: #d98276;
+  color: var(--danger-ink);
+}
+
+@media (hover: hover) {
+  .medicine-item .remove-btn:hover,
+  .medicine-item button[type="button"]:hover {
+    background: #ffa89a;
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}

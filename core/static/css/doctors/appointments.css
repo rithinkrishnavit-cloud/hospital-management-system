@@ -1,0 +1,42 @@
+/* doctors/appointments.css : matches admin_appointments.css */
+td:first-child {
+  font-weight: 700;
+}
+
+td form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+td form select {
+  flex: 1;
+  min-width: 128px;
+  font-weight: 600;
+}
+
+td form button {
+  padding: 0 16px;
+  font-size: 0.85rem;
+}
+
+select:has(option[value="PENDING"][selected]) {
+  background: #fbe58a;
+}
+
+select:has(option[value="CONFIRMED"][selected]) {
+  background: #c5d0fb;
+}
+
+select:has(option[value="COMPLETED"][selected]) {
+  background: #d9f55c;
+}
+
+select:has(option[value="REJECTED"][selected]) {
+  background: #ffc2b8;
+}
+
+select:has(option[value="CANCELLED"][selected]) {
+  background: #c9c9c6;
+}

@@ -1,0 +1,32 @@
+/* departments/department_list.css : matches admin theme */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dept-card {
+  padding: 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.dept-card h3 {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border: 1px solid #8fa62c;
+  border-radius: 999px;
+  background: var(--lime);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dept-card p {
+  margin: 0;
+  color: var(--muted);
+}

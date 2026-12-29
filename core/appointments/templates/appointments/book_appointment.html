@@ -1,58 +1,67 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Appointment</title>
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 </head>
 
 <body>
 
-    <h2>Book Appointment</h2>
+    <main class="page-wrap">
+        <header class="page-header">
+            <div>
+                <h1>Book Appointment</h1>
+                <p class="subtitle">Choose a department, doctor, and preferred time slot</p>
+            </div>
+            <a class="btn btn-secondary" href="{% url 'patient_dashboard' %}">Back to Dashboard</a>
+        </header>
 
-    <form method="POST">
+        <section class="form-card">
+            <form method="POST">
+                {% csrf_token %}
 
-        {% csrf_token %}
+                <div class="form-group">
+                    <label>Select Department</label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        {% for department in departments %}
+                        <option value="{{ department.id }}">
+                            {{ department.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-        <label>Select Department</label>
-        <select name="department" required>
+                <div class="form-group">
+                    <label>Select Doctor</label>
+                    <select name="doctor" required>
+                        <option value="">Select Doctor</option>
+                    </select>
+                </div>
 
-            <option value="">Select Department</option>
+                <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="date" name="appointment_date" required>
+                </div>
 
-            {% for department in departments %}
-            <option value="{{ department.id }}">
-                {{ department.name }}
-            </option>
-            {% endfor %}
+                <div class="form-group">
+                    <label>Appointment Time</label>
+                    <input type="time" name="appointment_time" required>
+                </div>
 
-        </select>
+                <div class="form-group">
+                    <label>Reason for Visit</label>
+                    <textarea name="reason" required></textarea>
+                </div>
 
-        <br><br>
-
-        <label>Select Doctor</label>
-        <select name="doctor" required>
-            <option value="">Select Doctor</option>
-        </select>
-
-        <br><br>
-
-        <label>Appointment Date</label>
-        <input type="date" name="appointment_date" required>
-
-        <br><br>
-
-        <label>Appointment Time</label>
-        <input type="time" name="appointment_time" required>
-
-        <br><br>
-
-        <label>Reason for Visit</label>
-        <textarea name="reason" required></textarea>
-
-        <br><br>
-
-        <button type="submit">Book Appointment</button>
-
-    </form>
+                <button type="submit">Book Appointment</button>
+            </form>
+        </section>
+    </main>
 
     <script>
         const departmentSelect = document.querySelector(
@@ -92,7 +101,6 @@
 
         });
     </script>
-</body>
 
 </body>
 

@@ -1,64 +1,71 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Prescriptions</title>
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/prescriptions/patient_prescriptions.css' %}">
 </head>
 
-<body>
+<body class="has-sidebar">
 
-    <h1>My Prescriptions</h1>
+    <aside class="sidebar">
+        <span class="brand">Patient Panel</span>
+        <nav>
+            <a href="{% url 'patient_dashboard' %}">Back to Dashboard</a>
+        </nav>
+    </aside>
 
-    <a href="{% url 'patient_dashboard' %}">Back to Dashboard</a>
+    <main>
+        <h1>My Prescriptions</h1>
 
-    <hr>
+        <div class="rx-grid">
+            {% for prescription in prescriptions %}
+            <article class="rx-card">
+                <div class="rx-head">
+                    <h3>Prescription #{{ prescription.id }}</h3>
+                    <span class="date-pill">{{ prescription.created_at|date:"d-m-Y" }}</span>
+                </div>
 
-    {% for prescription in prescriptions %}
+                <p class="rx-doctor">
+                    <strong>Doctor:</strong>
+                    Dr. {{ prescription.doctor.user.first_name }}
+                    {{ prescription.doctor.user.last_name }}
+                </p>
 
-    <h3>Prescription #{{ prescription.id }}</h3>
+                <h4>Medicines</h4>
 
-    <p>
-        <strong>Doctor:</strong>
-        Dr. {{ prescription.doctor.user.first_name }}
-        {{ prescription.doctor.user.last_name }}
-    </p>
-
-    <p>
-        <strong>Date:</strong>
-        {{ prescription.created_at|date:"d-m-Y" }}
-    </p>
-
-    <h4>Medicines</h4>
-
-    <table border="1" cellpadding="10">
-
-        <tr>
-            <th>Medicine Name</th>
-            <th>Dosage</th>
-            <th>Frequency</th>
-            <th>Duration</th>
-        </tr>
-
-        {% for item in prescription.items.all %}
-
-        <tr>
-            <td>{{ item.medicine_name }}</td>
-            <td>{{ item.dosage }}</td>
-            <td>{{ item.frequency }}</td>
-            <td>{{ item.duration }}</td>
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    <hr>
-
-    {% empty %}
-
-    <p>No prescriptions available.</p>
-
-    {% endfor %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicine Name</th>
+                                <th>Dosage</th>
+                                <th>Frequency</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in prescription.items.all %}
+                            <tr>
+                                <td>{{ item.medicine_name }}</td>
+                                <td>{{ item.dosage }}</td>
+                                <td>{{ item.frequency }}</td>
+                                <td>{{ item.duration }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty">No prescriptions available.</p>
+            {% endfor %}
+        </div>
+    </main>
 
 </body>
 

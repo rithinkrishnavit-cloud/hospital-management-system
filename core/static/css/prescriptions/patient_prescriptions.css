@@ -1,0 +1,50 @@
+/* prescriptions/patient_prescriptions.css : matches admin_prescriptions.css */
+.rx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.rx-card {
+  padding: 20px;
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.rx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rx-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rx-doctor {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffbd8a, #ffa6bd);
+  font-weight: 600;
+}
+
+.rx-card table {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.rx-card td:first-child {
+  font-weight: 700;
+}

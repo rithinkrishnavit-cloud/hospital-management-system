@@ -1,73 +1,82 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Prescription</title>
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/prescriptions/create_prescription.css' %}">
 </head>
 
-<body>
+<body class="has-sidebar">
 
-    <h1>Create Prescription</h1>
+    <aside class="sidebar">
+        <span class="brand">Doctor Panel</span>
+        <nav>
+            <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>
+        </nav>
+    </aside>
 
-    <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>
+    <main>
+        <h1>Create Prescription</h1>
 
-    <hr>
+        {% for message in messages %}
+        <p class="message">{{ message }}</p>
+        {% endfor %}
 
-    {% for message in messages %}
-    <p>{{ message }}</p>
-    {% endfor %}
+        <section class="form-card">
+            <form method="POST">
+                {% csrf_token %}
 
-    <form method="POST">
-        {% csrf_token %}
-
-        <label>Select Patient:</label>
-
-        <select name="patient" required>
-            <option value="">Select Patient</option>
-
-            {% for patient in patients %}
-            <option value="{{ patient.id }}">
-                {{ patient.user.first_name }}
-                {{ patient.user.last_name }}
-            </option>
-            {% endfor %}
-        </select>
-
-        <hr>
-
-        <h3>Medicine Details</h3>
-
-        <div id="medicine-container">
-
-            <div class="medicine-item">
-
-                <label>Medicine Name:</label>
-                <input type="text" name="medicine_name" required>
-
-                <label>Dosage:</label>
-                <input type="text" name="dosage" required>
-
-                <label>Frequency:</label>
-                <input type="text" name="frequency" required>
-
-                <label>Duration:</label>
-                <input type="text" name="duration" required>
+                <div class="form-group">
+                    <label>Select Patient:</label>
+                    <select name="patient" required>
+                        <option value="">Select Patient</option>
+                        {% for patient in patients %}
+                        <option value="{{ patient.id }}">
+                            {{ patient.user.first_name }}
+                            {{ patient.user.last_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
                 <hr>
 
-            </div>
+                <h3>Medicine Details</h3>
 
-        </div>
+                <div id="medicine-container">
+                    <div class="medicine-item">
+                        <div>
+                            <label>Medicine Name:</label>
+                            <input type="text" name="medicine_name" required>
+                        </div>
+                        <div>
+                            <label>Dosage:</label>
+                            <input type="text" name="dosage" required>
+                        </div>
+                        <div>
+                            <label>Frequency:</label>
+                            <input type="text" name="frequency" required>
+                        </div>
+                        <div>
+                            <label>Duration:</label>
+                            <input type="text" name="duration" required>
+                        </div>
+                    </div>
+                </div>
 
-        <button type="button" onclick="addMedicine()">
-            Add Another Medicine
-        </button>
-
-        <br><br>
-
-        <button type="submit">Save Prescription</button>
-
-    </form>
+                <div class="form-actions">
+                    <button type="button" onclick="addMedicine()">
+                        Add Another Medicine
+                    </button>
+                    <button type="submit">Save Prescription</button>
+                </div>
+            </form>
+        </section>
+    </main>
 
     <script>
         function addMedicine() {
@@ -79,23 +88,25 @@
             medicine.className = "medicine-item";
 
             medicine.innerHTML = `
-                <label>Medicine Name:</label>
-                <input type="text" name="medicine_name" required>
-
-                <label>Dosage:</label>
-                <input type="text" name="dosage" required>
-
-                <label>Frequency:</label>
-                <input type="text" name="frequency" required>
-
-                <label>Duration:</label>
-                <input type="text" name="duration" required>
-
-                <button type="button" onclick="this.parentElement.remove()">
+                <div>
+                    <label>Medicine Name:</label>
+                    <input type="text" name="medicine_name" required>
+                </div>
+                <div>
+                    <label>Dosage:</label>
+                    <input type="text" name="dosage" required>
+                </div>
+                <div>
+                    <label>Frequency:</label>
+                    <input type="text" name="frequency" required>
+                </div>
+                <div>
+                    <label>Duration:</label>
+                    <input type="text" name="duration" required>
+                </div>
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">
                     Remove Medicine
                 </button>
-
-                <hr>
             `;
 
             container.appendChild(medicine);

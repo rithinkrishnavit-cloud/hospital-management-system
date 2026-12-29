@@ -1,72 +1,74 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Medical History</title>
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 </head>
 
-<body>
+<body class="has-sidebar">
 
-    <h1>My Medical History</h1>
+    <aside class="sidebar">
+        <span class="brand">Patient Panel</span>
+        <nav>
+            <a href="{% url 'patient_dashboard' %}">Back to Dashboard</a>
+        </nav>
+    </aside>
 
-    <a href="{% url 'patient_dashboard' %}">Back to Dashboard</a>
+    <main>
+        <h1>My Medical History</h1>
 
-    <hr>
-
-    {% if records %}
-
-    <table border="1" cellpadding="10" cellspacing="0">
-
-        <tr>
-            <th>Doctor</th>
-            <th>Department</th>
-            <th>Symptoms</th>
-            <th>Diagnosis</th>
-            <th>Treatment</th>
-            <th>Medical Report</th>
-            <th>Date</th>
-        </tr>
-
-        {% for record in records %}
-
-        <tr>
-
-            <td>
-                {{ record.doctor.user.first_name }}
-                {{ record.doctor.user.last_name }}
-            </td>
-
-            <td>{{ record.doctor.department.name }}</td>
-
-            <td>{{ record.symptoms }}</td>
-
-            <td>{{ record.diagnosis }}</td>
-
-            <td>{{ record.treatment }}</td>
-
-            <td>
-                {% if record.medical_report %}
-                <a href="{{ record.medical_report.url }}" target="_blank">
-                    View Report
-                </a>
-                {% else %}
-                No Report
-                {% endif %}
-            </td>
-
-            <td>{{ record.created_at|date:"d-m-Y" }}</td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    {% else %}
-
-    <p>No medical history found.</p>
-
-    {% endif %}
+        {% if records %}
+        <div class="table-wrap">
+            <table class="responsive">
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Symptoms</th>
+                        <th>Diagnosis</th>
+                        <th>Treatment</th>
+                        <th>Medical Report</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td data-label="Doctor">
+                            <strong>
+                                {{ record.doctor.user.first_name }}
+                                {{ record.doctor.user.last_name }}
+                            </strong>
+                        </td>
+                        <td data-label="Department">
+                            <span class="tag">{{ record.doctor.department.name }}</span>
+                        </td>
+                        <td data-label="Symptoms">{{ record.symptoms }}</td>
+                        <td data-label="Diagnosis">{{ record.diagnosis }}</td>
+                        <td data-label="Treatment">{{ record.treatment }}</td>
+                        <td data-label="Report">
+                            {% if record.medical_report %}
+                            <a class="tag" href="{{ record.medical_report.url }}" target="_blank">
+                                View Report
+                            </a>
+                            {% else %}
+                            No Report
+                            {% endif %}
+                        </td>
+                        <td data-label="Date">{{ record.created_at|date:"d-m-Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty">No medical history found.</p>
+        {% endif %}
+    </main>
 
 </body>
 

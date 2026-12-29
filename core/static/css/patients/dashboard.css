@@ -1,0 +1,120 @@
+/* patients/dashboard.css : matches the admin dashboard bento theme */
+.stats,
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 760px) {
+  .stats,
+  .dashboard-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 170px;
+  padding: 18px 20px;
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 0 10px 2px rgba(255, 255, 255, 0.65),
+    inset 0 0 34px 6px rgba(255, 255, 255, 0.35),
+    0 10px 24px -16px rgba(0, 0, 0, 0.35);
+}
+
+.stat h3 {
+  order: 2;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.stat p {
+  order: 1;
+  margin: auto 0 0;
+  font-family: "Doto", "Inter Tight", sans-serif;
+  font-size: clamp(2.5rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat:nth-child(1),
+.stat:nth-child(2) {
+  color: #fff;
+  background: linear-gradient(160deg, #2f8a3c, #175222);
+}
+
+.stat:nth-child(1) h3,
+.stat:nth-child(1) p,
+.stat:nth-child(2) h3,
+.stat:nth-child(2) p,
+.stat:nth-child(4) h3,
+.stat:nth-child(4) p {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat:nth-child(3) {
+  color: var(--ink);
+  background: #d9d9d5;
+  border-color: var(--border);
+  box-shadow: inset 0 0 14px 3px rgba(255, 255, 255, 0.75);
+}
+
+.stat:nth-child(4) {
+  color: #fff;
+  background: linear-gradient(160deg, #d92f6b, #9c1546);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.profile-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.profile-item dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.profile-item dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+
+.section-card {
+  margin-top: 18px;
+}
+
+.logout-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font:
+    600 0.9rem "Inter Tight",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}

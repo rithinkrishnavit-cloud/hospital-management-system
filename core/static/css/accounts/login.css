@@ -1,62 +1,144 @@
+/* login.css : matches the admin dashboard theme */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
+
+:root {
+  --page: #fafaf9;
+  --card: #e4e4e1;
+  --ink: #141414;
+  --muted: #48484c;
+  --line: #c4c4c0;
+  --border: #b4b4af;
+  --lime: #d9f55c;
+  --focus: #4a63c9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    500 0.93rem/1.45 "Inter Tight",
+    system-ui,
+    sans-serif;
+}
+
 .login-container {
-  max-width: 420px;
-  margin: 60px auto;
-  padding: 30px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 28px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 28px;
 }
 
 .login-container h2 {
+  margin: 0 0 6px;
   text-align: center;
-  margin-bottom: 10px;
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .login-container p {
+  margin: 0 0 22px;
   text-align: center;
-  color: #666;
+  color: var(--muted);
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
   font-weight: 600;
 }
 
 .form-group input {
   width: 100%;
-  padding: 11px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid #8f8f8a;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font:
+    500 0.93rem "Inter Tight",
+    system-ui,
+    sans-serif;
 }
 
 .login-container button {
   width: 100%;
-  padding: 12px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 5px;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font:
+    600 0.95rem "Inter Tight",
+    system-ui,
+    sans-serif;
   cursor: pointer;
 }
 
-.login-container button:hover {
-  background: #1d4ed8;
+.login-container button:active {
+  transform: scale(0.97);
+}
+
+.form-group input:focus-visible,
+.login-container button:focus-visible,
+.register-link a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .login-container button:hover {
+    background: #333336;
+  }
+  .register-link a:hover {
+    background: var(--lime);
+  }
 }
 
 .message {
-  padding: 10px;
-  margin-bottom: 15px;
-  background: #fee2e2;
-  color: #991b1b;
-  border-radius: 5px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1.5px solid #d98276;
+  border-radius: 16px;
+  background: #ffc2b8;
+  color: #6e170c;
+  font-weight: 500;
 }
 
-.register-link {
-  margin-top: 20px;
+.login-container .register-link {
+  margin: 22px 0 0;
+  font-size: 0.9rem;
+}
+
+.register-link a {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--page);
+  border: 1px solid var(--border);
 }
