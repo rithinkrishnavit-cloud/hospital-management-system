@@ -96,6 +96,19 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  background: var(--white);
+  padding: 4px;
+}
+
 .brand-mark {
   display: inline-flex;
   align-items: center;
