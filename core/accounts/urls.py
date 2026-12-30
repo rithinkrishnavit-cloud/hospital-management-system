@@ -1,5 +1,6 @@
 from django.urls import path
 from accounts.views import (
+    landingpage,
     register_patient,
     login_user,
     logout_user,
@@ -10,6 +11,7 @@ from accounts.views import (
 )
 
 urlpatterns = [
+    path("", landingpage, name="landingpage"),
     path("register/", register_patient, name="register_patient"),
     path("login/", login_user, name="login"),
     path("logout/", logout_user, name="logout"),

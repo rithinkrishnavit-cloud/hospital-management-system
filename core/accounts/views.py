@@ -1,3 +1,4 @@
+from django.core.management import templates
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
@@ -33,6 +34,10 @@ from django.db.models import Count
 
 # Date value month basis-il group cheyyan use cheyyunnu.
 from django.db.models.functions import TruncMonth
+
+
+def landingpage(request):
+    return render(request, "landingpage/landingpage.html")
 
 
 # Check user login and role
