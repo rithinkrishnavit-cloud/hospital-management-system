@@ -37,7 +37,16 @@ from django.db.models.functions import TruncMonth
 
 
 def landingpage(request):
-    return render(request, "landingpage/landingpage.html")
+    departments = Department.objects.all().order_by("name")
+    doctors = Doctor.objects.select_related("user", "department").order_by(
+        "user__first_name", "user__last_name"
+    )
+
+    context = {
+        "departments": departments,
+        "doctors": doctors,
+    }
+    return render(request, "landingpage/landingpage.html", context)
 
 
 # Check user login and role
