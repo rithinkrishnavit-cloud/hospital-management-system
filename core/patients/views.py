@@ -201,16 +201,13 @@ def edit_profile(request):
             patient.blood_group = blood_group
             patient.save()
 
+        date_of_birth = patient.date_of_birth
         profile_data = {
             "first_name": user.first_name,
             "last_name": user.last_name,
             "full_name": f"{user.first_name} {user.last_name}".strip(),
             "email": user.email,
-            "date_of_birth": (
-                patient.date_of_birth.strftime("%Y-%m-%d")
-                if patient.date_of_birth
-                else ""
-            ),
+            "date_of_birth": date_of_birth.strftime("%Y-%m-%d") if date_of_birth else "",
             "gender": patient.gender,
             "phone": patient.phone,
             "address": patient.address,
