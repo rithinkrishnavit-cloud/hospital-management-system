@@ -193,7 +193,7 @@ def logout_user(request):
 
     messages.success(request, "You have been logged out.")
 
-    return redirect("login")
+    return redirect("landingpage")
 
 
 @login_required
