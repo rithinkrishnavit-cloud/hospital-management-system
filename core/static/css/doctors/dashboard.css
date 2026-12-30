@@ -119,6 +119,25 @@
   font-size: 1.15rem;
 }
 
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
 .profile-list {
   display: grid;
   gap: 10px;
