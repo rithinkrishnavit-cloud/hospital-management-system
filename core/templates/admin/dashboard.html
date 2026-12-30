@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+    <title>Admin Dashboard | Everwell Hospital</title>
     <link rel="stylesheet" href="{% static 'css/admin/admin_dashboard.css' %}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -13,7 +13,10 @@
 <body>
 
     <aside class="sidebar">
-        <span class="brand">Admin Panel</span>
+        <span class="brand">
+            <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo">
+            <span>Everwell Admin</span>
+        </span>
         <nav>
             <a href="{% url 'admin_medical_records' %}">Manage All Medical Records</a>
             <a href="{% url 'admin_prescriptions' %}">Manage All Prescriptions</a>
@@ -201,7 +204,7 @@
                 labels: statusData.map(item => item.label),
                 datasets: [{
                     data: statusData.map(item => item.total),
-                    backgroundColor: ["#f1c40f", "#3498db", "#2ecc71", "#e74c3c", "#95a5a6"]
+                    backgroundColor: ["#d97706", "#2B6DD1", "#16a34a", "#dc2626", "#64748b"]
                 }]
             },
             options: {
@@ -222,8 +225,8 @@
                 options: barOptions
             });
         }
-        barChart("departmentChart", "department-chart-data", "name", "Total Appointments", "#7b93e8");
-        barChart("monthlyChart", "monthly-chart-data", "month", "Monthly Appointments", "#ff9457");
+        barChart("departmentChart", "department-chart-data", "name", "Total Appointments", "#1151B7");
+        barChart("monthlyChart", "monthly-chart-data", "month", "Monthly Appointments", "#588BD7");
     </script>
 </body>
 

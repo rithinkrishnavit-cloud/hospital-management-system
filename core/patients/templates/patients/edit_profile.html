@@ -5,14 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Patient Profile</title>
+    <title>Edit Patient Profile | Everwell Hospital</title>
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 </head>
 
 <body class="has-sidebar">
 
     <aside class="sidebar">
-        <span class="brand">Patient Panel</span>
+        <span class="brand">
+            <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo">
+            <span>Everwell Patient</span>
+        </span>
         <nav>
             <a href="{% url 'patient_dashboard' %}">Back to Dashboard</a>
         </nav>

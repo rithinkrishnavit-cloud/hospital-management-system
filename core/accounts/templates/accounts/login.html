@@ -1,12 +1,12 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | HMS</title>
+    <title>Login | Everwell Hospital</title>
 
-    {% load static %}
     <link rel="stylesheet" href="{% static 'css/accounts/login.css' %}">
 </head>
 
@@ -14,12 +14,18 @@
 
     <div class="login-container">
 
+        <a href="{% url 'landingpage' %}" class="auth-brand" aria-label="Everwell Hospital Home">
+            <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo-lg">
+            <span class="auth-brand-name">Everwell Hospital</span>
+            <span class="auth-tagline">Care That Lasts a Lifetime</span>
+        </a>
+
         <h2>Welcome Back</h2>
-        <p>Login to your HMS account</p>
+        <p>Login to your Everwell account</p>
 
         {% if messages %}
         {% for message in messages %}
-        <div class="message">
+        <div class="message {{ message.tags }}" role="alert">
             {{ message }}
         </div>
         {% endfor %}

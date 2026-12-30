@@ -1,22 +1,5 @@
-/* theme.css : shared HMS design system matching the admin CSS theme */
-@import url("https://fonts.googleapis.com/css2?family=Doto:wght@800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
-
-:root {
-  --page: #fafaf9;
-  --card: #e4e4e1;
-  --ink: #141414;
-  --muted: #48484c;
-  --line: #c4c4c0;
-  --border: #b4b4af;
-  --input-border: #8f8f8a;
-  --lime: #d9f55c;
-  --focus: #4a63c9;
-  --tag-bg: #c5d0fb;
-  --msg-bg: #e9f9a8;
-  --danger-bg: #ffc2b8;
-  --danger-ink: #6e170c;
-}
+/* theme.css : Everwell Hospital shared UI theme */
+@import url("./colors.css");
 
 *,
 *::before,
@@ -26,17 +9,17 @@
 
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font:
-    500 0.93rem/1.45 "Inter Tight",
+    500 0.94rem/1.5 "Plus Jakarta Sans",
     system-ui,
     sans-serif;
   overflow-wrap: anywhere;
 }
 
 a {
-  color: var(--ink);
+  color: var(--bright);
 }
 
 a:focus-visible,
@@ -46,11 +29,11 @@ select:focus-visible,
 textarea:focus-visible,
 .btn:focus-visible,
 .scroll:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--bright);
   outline-offset: 2px;
 }
 
-/* Sidebar (top bar on small screens, fixed left sidebar on desktop) */
+/* Sidebar: Deep Royal Blue */
 .sidebar {
   display: flex;
   flex-wrap: wrap;
@@ -58,40 +41,53 @@ textarea:focus-visible,
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: var(--card);
-  border-bottom: 1.5px solid var(--border);
+  background: var(--primary);
+  color: var(--white);
+  border-bottom: 1px solid var(--mist);
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   padding: 0 4px;
-  font-size: 1.15rem;
+  color: var(--white);
+  font-size: 1.12rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  text-decoration: none;
 }
 
 .sidebar nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .sidebar a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: 14px;
-  background: var(--page);
-  color: var(--ink);
+  padding: 0 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
   font-weight: 600;
+  font-size: 0.9rem;
   text-decoration: none;
   border: 1px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.sidebar a.brand {
+  background: transparent;
+  padding: 0 4px;
 }
 
 .sidebar a:active,
 button:active,
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .sidebar form {
@@ -102,35 +98,42 @@ button:active,
   min-height: 44px;
   width: 100%;
   padding: 0 22px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--white);
+  color: var(--primary);
   font:
-    600 0.88rem "Inter Tight",
+    700 0.9rem "Plus Jakarta Sans",
     system-ui,
     sans-serif;
   cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 @media (hover: hover) {
   .sidebar a:hover {
-    background: var(--lime);
+    background: var(--bright);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .sidebar a.brand:hover {
+    background: transparent;
+    border-color: transparent;
   }
   .sidebar button:hover {
-    background: #333336;
+    background: var(--ice);
+    color: var(--primary);
   }
 }
 
 /* Main layout */
 main {
-  padding: clamp(14px, 2.5vw, 30px);
+  padding: clamp(16px, 2.6vw, 32px);
 }
 
 .page-wrap {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: clamp(16px, 2.5vw, 32px);
+  padding: clamp(18px, 2.8vw, 36px);
 }
 
 .page-header {
@@ -139,15 +142,16 @@ main {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 h1 {
   margin: 0 0 16px;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  color: var(--primary);
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 .page-header h1 {
@@ -156,43 +160,46 @@ h1 {
 
 h2 {
   margin: 0 0 14px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 h3 {
   margin: 0 0 8px;
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 600;
 }
 
 h4 {
   margin: 14px 0 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 hr {
   border: 0;
-  border-top: 1.5px solid var(--line);
+  border-top: 1px solid var(--mist);
   margin: 20px 0;
 }
 
 .subtitle {
   margin: 4px 0 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 /* Cards */
 .card {
   min-width: 0;
-  padding: 20px 22px;
-  border: 1.5px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  padding: 22px;
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .card + .card {
@@ -217,45 +224,48 @@ button[type="button"] {
   padding: 0 20px;
   border-radius: 999px;
   font:
-    600 0.9rem "Inter Tight",
+    600 0.9rem "Plus Jakarta Sans",
     system-ui,
     sans-serif;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .btn-primary,
 button[type="submit"] {
-  border: 0;
-  background: var(--ink);
-  color: #fff;
+  border: 1px solid var(--bright);
+  background: var(--bright);
+  color: var(--white);
 }
 
 .btn-secondary,
 button[type="button"] {
-  border: 1.5px solid var(--input-border);
-  background: #fff;
-  color: var(--ink);
+  border: 1px solid var(--mist);
+  background: var(--white);
+  color: var(--primary);
 }
 
 .btn-lime {
-  border: 1px solid #8fa62c;
-  background: var(--lime);
-  color: var(--ink);
+  border: 1px solid var(--soft);
+  background: var(--ice);
+  color: var(--primary);
 }
 
 @media (hover: hover) {
   .btn-primary:hover,
   button[type="submit"]:hover {
-    background: #333336;
+    background: var(--primary);
+    border-color: var(--primary);
   }
   .btn-secondary:hover,
   button[type="button"]:hover {
-    background: var(--lime);
-    border-color: var(--ink);
+    background: var(--surface-alt);
+    border-color: var(--bright);
+    color: var(--primary);
   }
   .btn-lime:hover {
-    background: #ccf03c;
+    background: var(--mist);
   }
 }
 
@@ -264,26 +274,27 @@ button[type="button"] {
 .messages p {
   margin: 0 0 14px;
   padding: 12px 18px;
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  background: var(--msg-bg);
-  color: var(--ink);
+  border: 1px solid var(--success-border);
+  border-radius: 14px;
+  background: var(--success-bg);
+  color: var(--success-ink);
   font-weight: 500;
 }
 
 .message-error {
-  background: var(--danger-bg);
-  color: var(--danger-ink);
-  border-color: #d98276;
+  background: var(--error-bg);
+  color: var(--error-ink);
+  border-color: var(--error-border);
 }
 
 /* Forms */
 .form-card {
   max-width: 680px;
-  padding: 24px;
-  border: 1.5px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  padding: 26px;
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .form-group {
@@ -293,8 +304,8 @@ button[type="button"] {
 label {
   display: block;
   margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--text);
+  font-size: 0.86rem;
   font-weight: 600;
 }
 
@@ -310,26 +321,24 @@ textarea {
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1.5px solid var(--input-border);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
+  padding: 0 14px;
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
   font:
-    500 0.93rem "Inter Tight",
+    500 0.93rem "Plus Jakarta Sans",
     system-ui,
     sans-serif;
 }
 
 input[type="file"] {
-  padding: 8px 14px;
-  border-radius: 16px;
+  padding: 8px 12px;
 }
 
 textarea {
-  min-height: 104px;
-  padding: 12px 16px;
-  border-radius: 18px;
+  min-height: 108px;
+  padding: 12px 14px;
   resize: vertical;
 }
 
@@ -343,31 +352,31 @@ table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  padding: 8px 16px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  padding: 8px 16px 12px;
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 th,
 td {
   padding: 13px 10px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--row-divider);
   text-align: left;
   vertical-align: middle;
   overflow-wrap: anywhere;
 }
 
 th {
-  color: var(--muted);
+  color: var(--primary);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
+tbody tr:last-child td,
 tr:last-child td {
   border-bottom: 0;
 }
@@ -375,11 +384,11 @@ tr:last-child td {
 .empty {
   margin: 0;
   padding: 40px 20px;
-  border: 1.5px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  border: 1px dashed var(--mist);
+  border-radius: 18px;
+  background: var(--white);
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 /* Tags & status pills */
@@ -387,19 +396,21 @@ tr:last-child td {
   display: inline-block;
   padding: 3px 12px;
   border-radius: 999px;
-  background: var(--tag-bg);
-  color: var(--ink);
-  font-size: 0.82rem;
+  background: var(--surface-alt);
+  color: var(--primary);
+  border: 1px solid var(--ice);
+  font-size: 0.8rem;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .date-pill {
   display: inline-block;
   padding: 4px 12px;
-  border: 1px solid #8fa62c;
+  border: 1px solid var(--ice);
   border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--surface-alt);
+  color: var(--primary);
   font-size: 0.82rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -409,41 +420,46 @@ tr:last-child td {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border: 1px solid rgba(20, 20, 20, 0.14);
-  background: #e4e4e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-ink);
 }
 
 .status-PENDING {
-  background: #fbe58a;
+  background: var(--status-pending-bg);
+  color: var(--status-pending-ink);
 }
 
 .status-CONFIRMED {
-  background: #c5d0fb;
+  background: var(--status-confirmed-bg);
+  color: var(--status-confirmed-ink);
 }
 
 .status-COMPLETED {
-  background: #d9f55c;
+  background: var(--status-completed-bg);
+  color: var(--status-completed-ink);
 }
 
 .status-REJECTED {
-  background: #ffc2b8;
+  background: var(--status-rejected-bg);
+  color: var(--status-rejected-ink);
 }
 
 .status-CANCELLED {
-  background: #c9c9c6;
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-ink);
 }
 
 /* Desktop fixed sidebar */
 @media (min-width: 1024px) {
   body.has-sidebar {
-    padding-left: 236px;
+    padding-left: 248px;
   }
   .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 236px;
+    width: 248px;
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
@@ -451,11 +467,11 @@ tr:last-child td {
     gap: 20px;
     padding: 24px 14px;
     border-bottom: 0;
-    border-right: 1.5px solid var(--border);
+    border-right: 1px solid var(--primary);
     overflow-y: auto;
   }
   .brand {
-    padding: 0 8px;
+    padding: 0 6px;
   }
   .sidebar nav {
     flex-direction: column;
@@ -465,7 +481,7 @@ tr:last-child td {
   }
 }
 
-/* Responsive stacked table cards below 1024px */
+/* Responsive stacked table cards below 900px */
 @media (max-width: 900px) {
   table.responsive thead {
     display: none;
@@ -475,6 +491,7 @@ tr:last-child td {
     padding: 0;
     border: 0;
     background: none;
+    box-shadow: none;
   }
   table.responsive tbody {
     display: grid;
@@ -484,31 +501,32 @@ tr:last-child td {
   table.responsive tr {
     display: block;
     padding: 8px 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 22px;
-    background: var(--card);
+    border: 1px solid var(--mist);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
   }
   table.responsive td {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 118px minmax(0, 1fr);
     gap: 10px;
     padding: 9px 0;
   }
   table.responsive tbody tr:last-child td {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--row-divider);
   }
   table.responsive tbody tr td:last-child {
     border-bottom: 0;
   }
   table.responsive td[data-label]::before {
     content: attr(data-label);
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 0.78rem;
     font-weight: 600;
   }
   table.responsive td.empty-cell {
     display: block;
     text-align: center;
-    color: var(--muted);
+    color: var(--text-muted);
   }
 }

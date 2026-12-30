@@ -1,22 +1,23 @@
-/* doctors/doctors_list.css : matches admin theme */
+/* doctors/doctors_list.css : Everwell Hospital theme */
 .doctors-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .doctor-card {
   padding: 22px;
-  border: 1.5px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .doctor-card h3 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
+  color: var(--primary);
   font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .doctor-meta {
@@ -26,19 +27,20 @@
 }
 
 .doctor-meta div {
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: #fff;
+  padding: 9px 12px;
+  border: 1px solid var(--row-divider);
+  border-radius: 12px;
+  background: var(--bg);
 }
 
 .doctor-meta dt {
   font-size: 0.76rem;
-  color: var(--muted);
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .doctor-meta dd {
   margin: 2px 0 0;
+  color: var(--text);
   font-weight: 600;
 }

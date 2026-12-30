@@ -5,14 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Medical Records</title>
+    <title>My Medical Records | Everwell Hospital</title>
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 </head>
 
 <body class="has-sidebar">
 
     <aside class="sidebar">
-        <span class="brand">Doctor Panel</span>
+        <span class="brand">
+            <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo">
+            <span>Everwell Doctor</span>
+        </span>
         <nav>
             <a href="{% url 'add_medical_record' %}">Add Medical Record</a>
             <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>

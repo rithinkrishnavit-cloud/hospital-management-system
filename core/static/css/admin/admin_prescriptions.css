@@ -1,14 +1,6 @@
-/* admin_prescriptions.css : matches the admin dashboard theme */
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
+/* admin_prescriptions.css : Everwell Hospital theme */
+@import url("../colors.css");
 
-:root {
-  --page: #f3f3f1;
-  --card: #fff;
-  --ink: #141414;
-  --muted: #66666a;
-  --line: #ececea;
-  --lime: #d9f55c;
-}
 *,
 *::before,
 *::after {
@@ -17,15 +9,14 @@
 
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font:
-    500 0.93rem/1.45 "Inter Tight",
+    500 0.93rem/1.45 "Plus Jakarta Sans",
     system-ui,
     sans-serif;
 }
 
-/* Sidebar: a top bar on small screens */
 .sidebar {
   display: flex;
   flex-wrap: wrap;
@@ -33,45 +24,52 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: var(--card);
+  background: var(--primary);
+  color: var(--white);
+  border-bottom: 1px solid var(--mist);
 }
+
 .brand {
-  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
   font-weight: 700;
+  color: var(--white);
 }
+
 .sidebar a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
-  border-radius: 14px;
-  background: var(--page);
-  color: var(--ink);
+  padding: 0 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
   font-weight: 600;
   text-decoration: none;
 }
+
 .sidebar a:focus-visible {
-  outline: 3px solid #4a63c9;
+  outline: 3px solid var(--bright);
   outline-offset: 2px;
 }
-.sidebar a:active {
-  transform: scale(0.97);
-}
+
 @media (hover: hover) {
-  .sidebar a:hover {
-    background: var(--lime);
-  }
+  .sidebar a:hover { background: var(--bright); }
 }
 
 main {
-  padding: clamp(14px, 2.5vw, 30px);
+  padding: clamp(16px, 2.5vw, 30px);
 }
+
 h1 {
   margin: 0 0 20px;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  color: var(--primary);
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 .grid {
@@ -80,20 +78,24 @@ h1 {
   gap: 16px;
   align-items: start;
 }
+
 .card,
 .empty {
   min-width: 0;
   margin: 0;
-  padding: 20px;
-  border-radius: 22px;
-  background: var(--card);
+  padding: 22px;
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
   overflow-wrap: anywhere;
 }
+
 .empty {
   grid-column: 1 / -1;
   padding: 44px 20px;
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .card-head {
@@ -103,16 +105,20 @@ h1 {
   justify-content: space-between;
   gap: 8px;
 }
+
 h2 {
   margin: 0;
+  color: var(--primary);
   font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
 }
+
 .date {
   padding: 4px 12px;
+  border: 1px solid var(--ice);
   border-radius: 999px;
-  background: var(--lime);
+  background: var(--surface-alt);
+  color: var(--primary);
   font-size: 0.82rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -124,88 +130,88 @@ h2 {
   gap: 10px;
   margin: 16px 0;
 }
+
 .people div {
   padding: 12px 14px;
-  border-radius: 16px;
-  background: var(--page);
+  border: 1px solid var(--ice);
+  border-radius: 14px;
+  background: var(--bg);
 }
+
 .people div:first-child {
-  background: linear-gradient(135deg, #ffd0ac, #ffc0d0);
+  background: var(--surface-alt);
+  border-color: var(--mist);
 }
+
 dt {
   font-size: 0.78rem;
-  color: #4a4a4e;
+  color: var(--text-muted);
+  font-weight: 600;
 }
+
 dd {
   margin: 2px 0 0;
+  color: var(--text);
   font-weight: 700;
 }
 
 h3 {
-  margin: 0 0 4px;
-  font-size: 1rem;
-  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--primary);
+  font-size: 0.98rem;
+  font-weight: 700;
 }
+
 table {
   width: 100%;
   border-collapse: collapse;
 }
+
 th,
 td {
-  padding: 11px 6px;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--row-divider);
   text-align: left;
   vertical-align: top;
 }
+
 th {
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-td:first-child {
-  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+
 @media (min-width: 1024px) {
-  body {
-    padding-left: 236px;
-  }
+  body { padding-left: 244px; }
   .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 236px;
+    width: 244px;
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 28px;
-    padding: 26px 14px;
-    border-right: 1px solid var(--line);
+    gap: 24px;
+    padding: 24px 14px;
+    border-bottom: 0;
+    border-right: 1px solid var(--primary);
   }
-  .brand {
-    padding: 0 8px;
-  }
+  .brand { padding: 0 6px; }
 }
 
-/* Phones: medicine rows stack with labels */
 @media (max-width: 600px) {
-  thead {
-    display: none;
-  }
-  table,
-  tbody,
-  tr,
-  td {
-    display: block;
-  }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; }
   tr {
     margin-top: 10px;
     padding: 6px 14px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
+    border: 1px solid var(--mist);
+    border-radius: 14px;
+    background: var(--bg);
   }
   td {
     display: flex;
@@ -214,53 +220,12 @@ td:first-child {
     padding: 8px 0;
     text-align: right;
   }
-  tbody tr:last-child td {
-    border-bottom: 1px solid var(--line);
-  }
-  tbody tr td:last-child {
-    border-bottom: 0;
-  }
+  tbody tr:last-child td { border-bottom: 1px solid var(--row-divider); }
+  tbody tr td:last-child { border-bottom: 0; }
   td[data-label]::before {
     content: attr(data-label);
-    color: var(--muted);
-    font-weight: 500;
+    color: var(--text-muted);
+    font-weight: 600;
     text-align: left;
-  }
-}
-
-/* solid cards, same as dashboard */
-:root {
-  --page: #fafaf9;
-  --card: #e4e4e1;
-  --line: #c4c4c0;
-  --muted: #48484c;
-}
-.sidebar {
-  border-right: 1.5px solid #b4b4af;
-}
-.sidebar a {
-  background: #fafaf9;
-}
-.card,
-.empty {
-  border: 1.5px solid #b4b4af;
-}
-.people div {
-  background: #fff;
-  border: 1px solid #b4b4af;
-}
-.people div:first-child {
-  background: linear-gradient(135deg, #ffbd8a, #ffa6bd);
-}
-dt {
-  color: #333336;
-}
-.date {
-  border: 1px solid #8fa62c;
-}
-@media (max-width: 600px) {
-  tr {
-    background: #fff;
-    border-color: #b4b4af;
   }
 }

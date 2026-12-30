@@ -1,14 +1,6 @@
-/* admin_appointments.css : matches the admin dashboard theme */
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
+/* admin_appointments.css : Everwell Hospital theme */
+@import url("../colors.css");
 
-:root {
-  --page: #f3f3f1;
-  --card: #fff;
-  --ink: #141414;
-  --muted: #66666a;
-  --line: #ececea;
-  --lime: #d9f55c;
-}
 *,
 *::before,
 *::after {
@@ -17,15 +9,14 @@
 
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font:
-    500 0.93rem/1.45 "Inter Tight",
+    500 0.93rem/1.45 "Plus Jakarta Sans",
     system-ui,
     sans-serif;
 }
 
-/* Sidebar: a top bar on small screens */
 .sidebar {
   display: flex;
   flex-wrap: wrap;
@@ -33,117 +24,217 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 18px;
-  background: var(--card);
+  background: var(--primary);
+  color: var(--white);
+  border-bottom: 1px solid var(--mist);
 }
+
 .brand {
-  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
   font-weight: 700;
+  color: var(--white);
 }
+
 .sidebar a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 18px;
-  border-radius: 14px;
-  background: var(--page);
-  color: var(--ink);
+  padding: 0 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
   font-weight: 600;
   text-decoration: none;
+  transition: background 0.18s ease;
 }
-.sidebar a:focus-visible {
-  outline: 3px solid #4a63c9;
+
+.sidebar a:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--bright);
   outline-offset: 2px;
 }
-.sidebar a:active {
-  transform: scale(0.97);
+
+.sidebar a:active,
+button:active {
+  transform: scale(0.98);
 }
+
 @media (hover: hover) {
   .sidebar a:hover {
-    background: var(--lime);
+    background: var(--bright);
+  }
+  button:hover {
+    background: var(--primary);
   }
 }
 
 main {
-  padding: clamp(14px, 2.5vw, 30px);
+  padding: clamp(16px, 2.5vw, 30px);
 }
+
 h1 {
   margin: 0 0 20px;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--primary);
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.message {
+  margin: 0 0 16px;
+  padding: 12px 18px;
+  border: 1px solid var(--success-border);
+  border-radius: 14px;
+  background: var(--success-bg);
+  color: var(--success-ink);
   font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
 }
 
 table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  padding: 8px 14px 14px;
-  border-radius: 22px;
-  background: var(--card);
+  padding: 8px 14px 12px;
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
+
 th,
 td {
-  padding: 13px 7px;
-  border-bottom: 1px solid var(--line);
+  padding: 13px 8px;
+  border-bottom: 1px solid var(--row-divider);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   overflow-wrap: anywhere;
 }
+
 th {
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 500;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
+
 tbody tr:last-child td {
   border-bottom: 0;
 }
-td:nth-child(2) {
+
+td:first-child {
   font-weight: 700;
 }
+
 .tag {
   display: inline-block;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: #dde4fd;
-  font-size: 0.82rem;
+  background: var(--surface-alt);
+  color: var(--primary);
+  border: 1px solid var(--ice);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
+
 .empty {
-  padding: 40px 10px;
+  padding: 44px 20px;
+  border: 1px dashed var(--mist);
+  border-radius: 18px;
+  background: var(--white);
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
+}
+
+td form {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+select,
+button {
+  min-height: 42px;
+  border-radius: 999px;
+  font:
+    600 0.85rem "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+select {
+  flex: 1;
+  min-width: 126px;
+  padding: 0 12px;
+  border: 1px solid var(--mist);
+  background: var(--white);
+  color: var(--text);
+}
+
+button {
+  padding: 0 18px;
+  border: 0;
+  background: var(--bright);
+  color: var(--white);
+}
+
+select:has(option[value="PENDING"][selected]) {
+  background: var(--status-pending-bg);
+  color: var(--status-pending-ink);
+}
+select:has(option[value="CONFIRMED"][selected]) {
+  background: var(--status-confirmed-bg);
+  color: var(--status-confirmed-ink);
+}
+select:has(option[value="COMPLETED"][selected]) {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-ink);
+}
+select:has(option[value="REJECTED"][selected]) {
+  background: var(--status-rejected-bg);
+  color: var(--status-rejected-ink);
+}
+select:has(option[value="CANCELLED"][selected]) {
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-ink);
 }
 
 @media (min-width: 1024px) {
   body {
-    padding-left: 236px;
+    padding-left: 244px;
   }
   .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 236px;
+    width: 244px;
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 28px;
-    padding: 26px 14px;
-    border-right: 1px solid var(--line);
+    gap: 24px;
+    padding: 24px 14px;
+    border-bottom: 0;
+    border-right: 1px solid var(--primary);
   }
   .brand {
-    padding: 0 8px;
+    padding: 0 6px;
   }
 }
 
-/* Below 1280px each record becomes a card */
 @media (max-width: 1279px) {
-  thead {
-    display: none;
-  }
+  thead { display: none; }
   table {
     display: block;
     padding: 0;
+    border: 0;
     background: none;
+    box-shadow: none;
   }
   tbody {
     display: grid;
@@ -153,132 +244,26 @@ td:nth-child(2) {
   tr {
     display: block;
     padding: 8px 16px;
-    border-radius: 22px;
-    background: var(--card);
+    border: 1px solid var(--mist);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
   }
   td {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 98px minmax(0, 1fr);
     gap: 10px;
     padding: 9px 0;
   }
-  tbody tr:last-child td {
-    border-bottom: 1px solid var(--line);
-  }
-  tbody tr td:last-child {
-    border-bottom: 0;
-  }
+  tbody tr:last-child td { border-bottom: 1px solid var(--row-divider); }
+  tbody tr td:last-child { border-bottom: 0; }
   td[data-label]::before {
     content: attr(data-label);
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: 600;
   }
-  td.empty {
-    display: block;
-  }
-  tr:has(.empty) {
-    grid-column: 1 / -1;
-  }
-}
-
-/* solid cards, same as dashboard */
-:root {
-  --page: #fafaf9;
-  --card: #e4e4e1;
-  --line: #c4c4c0;
-  --muted: #48484c;
-}
-.sidebar {
-  border-right: 1.5px solid #b4b4af;
-}
-.sidebar a {
-  background: #fafaf9;
-}
-table,
-.empty,
-.message {
-  border: 1.5px solid #b4b4af;
-}
-.message {
-  padding: 12px 18px;
-  border-radius: 16px;
-  background: #e9f9a8;
-}
-.empty {
-  padding: 44px 20px;
-  border-radius: 22px;
-  background: var(--card);
-}
-td {
-  vertical-align: middle;
-}
-td:first-child {
-  font-weight: 700;
-}
-td:nth-child(2) {
-  font-weight: 500;
-}
-td form {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-}
-select,
-button {
-  min-height: 44px;
-  border-radius: 999px;
-  font:
-    600 0.85rem "Inter Tight",
-    system-ui,
-    sans-serif;
-  cursor: pointer;
-}
-select {
-  flex: 1;
-  min-width: 122px;
-  padding: 0 12px;
-  border: 1.5px solid #8f8f8a;
-  background: #fff;
-  color: var(--ink);
-}
-button {
-  padding: 0 16px;
-  border: 0;
-  background: var(--ink);
-  color: #fff;
-}
-select:has(option[value="PENDING"][selected]) {
-  background: #fbe58a;
-}
-select:has(option[value="CONFIRMED"][selected]) {
-  background: #c5d0fb;
-}
-select:has(option[value="COMPLETED"][selected]) {
-  background: #d9f55c;
-}
-select:has(option[value="REJECTED"][selected]) {
-  background: #ffc2b8;
-}
-select:has(option[value="CANCELLED"][selected]) {
-  background: #c9c9c6;
-}
-select:focus-visible,
-button:focus-visible {
-  outline: 3px solid #4a63c9;
-  outline-offset: 2px;
-}
-button:active {
-  transform: scale(0.97);
-}
-@media (max-width: 1279px) {
-  table {
-    border: 0;
-  }
-  tr {
-    border: 1.5px solid #b4b4af;
-  }
-  td[data-label="Status"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  td[data-label="Status"] { grid-template-columns: minmax(0, 1fr); }
+  td.empty { display: block; }
+  tr:has(.empty) { grid-column: 1 / -1; }
 }

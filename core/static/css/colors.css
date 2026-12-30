@@ -1,0 +1,80 @@
+/* colors.css : Official Everwell Hospital reusable color system */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Official Everwell Brand Colors */
+  --primary: #1151B7;        /* Deep Royal Blue: primary nav, sidebars, headings */
+  --bright: #2B6DD1;         /* Bright Blue: primary buttons, links, hover */
+  --soft: #588BD7;           /* Soft Blue: icons, secondary elements */
+  --ice: #C6CFE2;            /* Ice Blue: alternate sections, subtle accents */
+  --mist: #AFBFDF;           /* Mist Blue: subtle borders and dividers */
+  --white: #FFFFFF;          /* White: cards, tables, form containers */
+  --bg: #F5F7FC;             /* Page Background */
+  --text: #1E293B;           /* Dark Text */
+
+  /* Supporting neutral & surface tokens */
+  --text-muted: #52627A;
+  --surface-alt: #EDF2FA;
+  --row-divider: #DCE4F2;
+  --shadow-sm: 0 4px 16px rgba(17, 81, 183, 0.06);
+  --shadow-md: 0 12px 28px rgba(17, 81, 183, 0.12);
+
+  /* Semantic Status Colors (distinguishable & accessible) */
+  --status-pending-bg: #FEF3C7;
+  --status-pending-ink: #92400E;
+  --status-confirmed-bg: #DBEAFE;
+  --status-confirmed-ink: #1E40AF;
+  --status-completed-bg: #DCFCE7;
+  --status-completed-ink: #166534;
+  --status-rejected-bg: #FEE2E2;
+  --status-rejected-ink: #991B1B;
+  --status-cancelled-bg: #E2E8F0;
+  --status-cancelled-ink: #334155;
+
+  /* Feedback Banners */
+  --success-bg: #DCFCE7;
+  --success-border: #86EFAC;
+  --success-ink: #166534;
+  --warning-bg: #FEF3C7;
+  --warning-border: #FCD34D;
+  --warning-ink: #92400E;
+  --error-bg: #FEE2E2;
+  --error-border: #FCA5A5;
+  --error-ink: #991B1B;
+
+  /* Compatibility aliases used across existing stylesheets */
+  --page: var(--bg);
+  --card: var(--white);
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--row-divider);
+  --border: var(--mist);
+  --input-border: var(--mist);
+  --focus: var(--bright);
+  --tag-bg: var(--surface-alt);
+  --msg-bg: var(--success-bg);
+  --danger-bg: var(--error-bg);
+  --danger-ink: var(--error-ink);
+  --lime: var(--ice);
+}
+
+/* Shared Everwell Logo utility */
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: var(--white);
+  padding: 3px;
+}
+
+.brand-logo-lg {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--white);
+  padding: 5px;
+  box-shadow: var(--shadow-sm);
+}

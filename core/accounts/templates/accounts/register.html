@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Registration | HMS</title>
+    <title>Patient Registration | Everwell Hospital</title>
 
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/accounts/register.css' %}">
@@ -14,8 +14,14 @@
 
     <div class="register-container">
 
+        <a href="{% url 'landingpage' %}" class="auth-brand" aria-label="Everwell Hospital Home">
+            <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo-lg">
+            <span class="auth-brand-name">Everwell Hospital</span>
+            <span class="auth-tagline">Care That Lasts a Lifetime</span>
+        </a>
+
         <h2>Patient Registration</h2>
-        <p>Create your HMS account</p>
+        <p>Create your Everwell account</p>
 
         {% if messages %}
         {% for message in messages %}

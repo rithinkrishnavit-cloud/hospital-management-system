@@ -1,13 +1,13 @@
-/* prescriptions/create_prescription.css : matches admin theme */
+/* prescriptions/create_prescription.css : Everwell Hospital theme */
 .medicine-item {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
   margin-bottom: 14px;
   padding: 16px;
-  border: 1.5px solid var(--border);
-  border-radius: 18px;
-  background: #fff;
+  border: 1px solid var(--mist);
+  border-radius: 14px;
+  background: var(--bg);
 }
 
 .medicine-item label {
@@ -22,15 +22,16 @@
 .medicine-item button[type="button"] {
   grid-column: 1 / -1;
   justify-self: start;
-  background: var(--danger-bg);
-  border-color: #d98276;
-  color: var(--danger-ink);
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-ink);
 }
 
 @media (hover: hover) {
   .medicine-item .remove-btn:hover,
   .medicine-item button[type="button"]:hover {
-    background: #ffa89a;
+    background: #fecaca;
+    border-color: var(--error-ink);
   }
 }
 

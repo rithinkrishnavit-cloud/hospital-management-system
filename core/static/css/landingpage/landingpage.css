@@ -1,20 +1,17 @@
-/* landingpage.css : Modern Blue & White Healthcare Theme */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+/* landingpage.css : Everwell Hospital Public Landing Page */
+@import url("../colors.css");
 
 :root {
-  --blue-900: #0b2545;
-  --blue-800: #133b6e;
-  --blue-700: #0a58ca;
-  --blue-600: #0d6efd;
-  --blue-500: #2b7fff;
-  --blue-100: #e7f1ff;
-  --blue-50: #f4f8ff;
-  --white: #ffffff;
-  --ink: #10243d;
-  --muted: #526680;
-  --line: #d6e4f5;
-  --shadow-sm: 0 6px 20px rgba(11, 37, 69, 0.06);
-  --shadow-md: 0 14px 36px rgba(11, 37, 69, 0.12);
+  --blue-900: var(--primary);
+  --blue-800: var(--primary);
+  --blue-700: var(--primary);
+  --blue-600: var(--bright);
+  --blue-500: var(--soft);
+  --blue-100: var(--ice);
+  --blue-50: var(--bg);
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--mist);
   --radius-lg: 20px;
   --radius-md: 14px;
 }
@@ -258,9 +255,9 @@ button:focus-visible {
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(11, 37, 69, 0.92) 0%,
-    rgba(19, 59, 110, 0.78) 48%,
-    rgba(13, 110, 253, 0.28) 100%
+    rgba(17, 81, 183, 0.9) 0%,
+    rgba(43, 109, 209, 0.72) 52%,
+    rgba(88, 139, 215, 0.28) 100%
   );
 }
 

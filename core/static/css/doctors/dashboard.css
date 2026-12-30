@@ -1,4 +1,4 @@
-/* doctors/dashboard.css : matches the admin dashboard bento theme */
+/* doctors/dashboard.css : Everwell Hospital Doctor Dashboard */
 .dashboard-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -43,80 +43,79 @@
 }
 
 .stat {
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
-  gap: 6px;
-  min-height: 165px;
-  padding: 18px 20px;
-  border-radius: 30px;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  box-shadow:
-    inset 0 0 10px 2px rgba(255, 255, 255, 0.65),
-    inset 0 0 34px 6px rgba(255, 255, 255, 0.35),
-    0 10px 24px -16px rgba(0, 0, 0, 0.35);
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 138px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--mist);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .stat h3 {
   order: 2;
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .stat p {
   order: 1;
-  margin: auto 0 0;
-  font-family: "Doto", "Inter Tight", sans-serif;
-  font-size: clamp(2.5rem, 4.2vw, 3.4rem);
+  margin: 0;
+  color: var(--primary);
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.stat:nth-child(1),
-.stat:nth-child(2) {
-  color: #fff;
-  background: linear-gradient(160deg, #2f8a3c, #175222);
+.stat:nth-child(1) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.stat:nth-child(1) h3,
+.stat:nth-child(1) p {
+  color: var(--white);
 }
 
-.stat:nth-child(1) h3,
-.stat:nth-child(1) p,
+.stat:nth-child(2) {
+  background: var(--bright);
+  border-color: var(--bright);
+}
 .stat:nth-child(2) h3,
-.stat:nth-child(2) p,
-.stat:nth-child(4) h3,
-.stat:nth-child(4) p {
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+.stat:nth-child(2) p {
+  color: var(--white);
 }
 
 .stat:nth-child(3) {
-  color: var(--ink);
-  background: #d9d9d5;
-  border-color: var(--border);
-  box-shadow: inset 0 0 14px 3px rgba(255, 255, 255, 0.75);
+  background: var(--surface-alt);
+  border-color: var(--mist);
 }
 
 .stat:nth-child(4) {
-  color: #fff;
-  background: linear-gradient(160deg, #d92f6b, #9c1546);
+  background: var(--white);
+  border-left: 4px solid var(--soft);
 }
 
 /* Visually separate top-right profile panel */
 .profile-panel {
-  background: #fff;
-  border: 1.5px solid var(--border);
-  border-radius: 26px;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: 18px;
   padding: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .profile-panel h2 {
   margin: 0 0 14px;
   padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--line);
-  font-size: 1.15rem;
+  border-bottom: 1px solid var(--row-divider);
+  font-size: 1.12rem;
 }
 
 .profile-heading {
@@ -129,12 +128,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--border);
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ice);
   border-radius: 50%;
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--surface-alt);
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -146,19 +145,20 @@
 
 .profile-item {
   padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--page);
+  border: 1px solid var(--row-divider);
+  border-radius: 12px;
+  background: var(--bg);
 }
 
 .profile-item dt {
   font-size: 0.76rem;
-  color: var(--muted);
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .profile-item dd {
   margin: 3px 0 0;
+  color: var(--text);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -176,10 +176,7 @@
   }
 }
 
-.section-card {
-  margin-top: 0;
-}
-
+.section-card,
 .section-card + .section-card {
   margin-top: 0;
 }
@@ -208,6 +205,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
 
 .inner-table th {
@@ -217,23 +215,16 @@
 .empty-inline {
   margin: 0;
   padding: 28px 16px;
-  border: 1px dashed var(--border);
-  border-radius: 16px;
-  background: var(--page);
+  border: 1px dashed var(--mist);
+  border-radius: 14px;
+  background: var(--bg);
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .logout-btn {
   min-height: 44px;
   padding: 0 22px;
-  border: 0;
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font:
-    600 0.9rem "Inter Tight",
-    system-ui,
-    sans-serif;
   cursor: pointer;
 }

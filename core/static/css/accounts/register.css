@@ -1,16 +1,5 @@
-/* register.css : matches the admin dashboard theme */
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
-
-:root {
-  --page: #fafaf9;
-  --card: #e4e4e1;
-  --ink: #141414;
-  --muted: #48484c;
-  --line: #c4c4c0;
-  --border: #b4b4af;
-  --lime: #d9f55c;
-  --focus: #4a63c9;
-}
+/* register.css : Everwell Hospital theme */
+@import url("../colors.css");
 
 *,
 *::before,
@@ -24,10 +13,10 @@ body {
   display: grid;
   place-items: center;
   padding: 24px 20px;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font:
-    500 0.93rem/1.45 "Inter Tight",
+    500 0.94rem/1.45 "Plus Jakarta Sans",
     system-ui,
     sans-serif;
 }
@@ -35,24 +24,48 @@ body {
 .register-container {
   width: 100%;
   max-width: 460px;
-  padding: 32px 28px;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 28px;
+  padding: 36px 30px;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.auth-brand-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.auth-tagline {
+  font-size: 0.78rem;
+  color: var(--soft);
+  font-weight: 600;
 }
 
 .register-container h2 {
   margin: 0 0 6px;
   text-align: center;
-  font-size: 1.85rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  color: var(--primary);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .register-container p {
   margin: 0 0 22px;
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .form-group {
@@ -62,7 +75,7 @@ body {
 .form-group label {
   display: block;
   margin-bottom: 6px;
-  color: var(--muted);
+  color: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -70,13 +83,13 @@ body {
 .form-group input {
   width: 100%;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1.5px solid #8f8f8a;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
+  padding: 0 14px;
+  border: 1px solid var(--mist);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
   font:
-    500 0.93rem "Inter Tight",
+    500 0.93rem "Plus Jakarta Sans",
     system-ui,
     sans-serif;
 }
@@ -86,44 +99,46 @@ body {
   min-height: 46px;
   margin-top: 6px;
   padding: 0 22px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--bright);
+  color: var(--white);
   border: 0;
   border-radius: 999px;
   font:
-    600 0.95rem "Inter Tight",
+    600 0.95rem "Plus Jakarta Sans",
     system-ui,
     sans-serif;
   cursor: pointer;
+  transition: background 0.18s ease;
 }
 
 .register-container button:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .form-group input:focus-visible,
 .register-container button:focus-visible,
 .login-link a:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--bright);
   outline-offset: 2px;
 }
 
 @media (hover: hover) {
   .register-container button:hover {
-    background: #333336;
+    background: var(--primary);
   }
   .login-link a:hover {
-    background: var(--lime);
+    color: var(--primary);
+    text-decoration: underline;
   }
 }
 
 .message {
   padding: 12px 16px;
   margin-bottom: 16px;
-  border: 1.5px solid #d98276;
-  border-radius: 16px;
-  background: #ffc2b8;
-  color: #6e170c;
+  border: 1px solid var(--error-border);
+  border-radius: 12px;
+  background: var(--error-bg);
+  color: var(--error-ink);
   font-weight: 500;
 }
 
@@ -133,12 +148,7 @@ body {
 }
 
 .login-link a {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 8px;
-  color: var(--ink);
+  color: var(--bright);
   font-weight: 700;
   text-decoration: none;
-  background: var(--page);
-  border: 1px solid var(--border);
 }

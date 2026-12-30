@@ -1,16 +1,17 @@
-/* prescriptions/patient_prescriptions.css : matches admin_prescriptions.css */
+/* prescriptions/patient_prescriptions.css : Everwell Hospital theme */
 .rx-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
-  gap: 16px;
+  gap: 18px;
   align-items: start;
 }
 
 .rx-card {
-  padding: 20px;
-  border: 1.5px solid var(--border);
-  border-radius: 22px;
-  background: var(--card);
+  padding: 22px;
+  border: 1px solid var(--mist);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 
 .rx-head {
@@ -24,17 +25,18 @@
 
 .rx-head h3 {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  color: var(--primary);
+  font-size: 1.18rem;
+  font-weight: 700;
 }
 
 .rx-doctor {
   margin: 0 0 14px;
   padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: linear-gradient(135deg, #ffbd8a, #ffa6bd);
+  border: 1px solid var(--ice);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -43,6 +45,7 @@
   padding: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
 
 .rx-card td:first-child {
