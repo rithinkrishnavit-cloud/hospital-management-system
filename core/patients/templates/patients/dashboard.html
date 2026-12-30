@@ -58,7 +58,7 @@
                 </button>
 
                 <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
-                    <a href="{% url 'edit_profile' %}" class="dropdown-item" role="menuitem">
+                    <a href="{% url 'edit_profile' %}" class="dropdown-item" id="openProfileModal" data-open-profile-modal role="menuitem">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="8" r="4"></circle>
                             <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>
@@ -94,7 +94,7 @@
                         Everwell Patient Portal
                     </span>
 
-                    <h1>Welcome, {{ patient.user.first_name }} {{ patient.user.last_name }}</h1>
+                    <h1>Welcome, <span id="patientFullName">{{ patient.user.first_name }} {{ patient.user.last_name }}</span></h1>
 
                     <p class="hero-text">
                         Your health is our highest priority. Manage appointments, review prescriptions,
@@ -414,9 +414,176 @@
     <footer class="portal-footer">
         <div class="portal-container footer-row">
             <span>&copy; 2026 Everwell Hospital. Care That Lasts a Lifetime.</span>
-            <a href="{% url 'edit_profile' %}">Edit Profile</a>
+            <a href="{% url 'edit_profile' %}" data-open-profile-modal>Edit Profile</a>
         </div>
     </footer>
+
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+    <div
+        class="modal-overlay"
+        id="profileModalOverlay"
+        role="presentation"
+        aria-hidden="true"
+        hidden
+    >
+        <div
+            class="profile-modal"
+            id="profileModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profileModalTitle"
+            aria-describedby="profileModalSubtitle"
+        >
+            <div class="profile-modal-header">
+                <div>
+                    <h2 id="profileModalTitle">Edit Profile</h2>
+                    <p id="profileModalSubtitle">Update your personal and medical contact details.</p>
+                </div>
+                <button
+                    type="button"
+                    class="modal-close-btn"
+                    id="closeProfileModal"
+                    aria-label="Close Edit Profile modal"
+                >
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form
+                id="editProfileForm"
+                class="profile-modal-form"
+                method="POST"
+                action="{% url 'edit_profile' %}"
+                novalidate
+            >
+                {% csrf_token %}
+
+                <div class="profile-modal-body">
+                    <div
+                        class="modal-alert"
+                        id="profileModalAlert"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <div class="modal-form-grid">
+                        <div class="modal-field">
+                            <label for="profileFirstName">First Name <span class="required-mark">*</span></label>
+                            <input
+                                type="text"
+                                id="profileFirstName"
+                                name="first_name"
+                                value="{{ patient.user.first_name }}"
+                                maxlength="150"
+                                autocomplete="given-name"
+                                required
+                            >
+                            <span class="field-error" data-error-for="first_name" hidden></span>
+                        </div>
+
+                        <div class="modal-field">
+                            <label for="profileLastName">Last Name <span class="required-mark">*</span></label>
+                            <input
+                                type="text"
+                                id="profileLastName"
+                                name="last_name"
+                                value="{{ patient.user.last_name }}"
+                                maxlength="150"
+                                autocomplete="family-name"
+                                required
+                            >
+                            <span class="field-error" data-error-for="last_name" hidden></span>
+                        </div>
+
+                        <div class="modal-field modal-field-full">
+                            <label for="profileEmail">Email <span class="required-mark">*</span></label>
+                            <input
+                                type="email"
+                                id="profileEmail"
+                                name="email"
+                                value="{{ patient.user.email }}"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="field-error" data-error-for="email" hidden></span>
+                        </div>
+
+                        <div class="modal-field">
+                            <label for="profileDob">Date of Birth</label>
+                            <input
+                                type="date"
+                                id="profileDob"
+                                name="date_of_birth"
+                                value="{{ patient.date_of_birth|date:'Y-m-d' }}"
+                            >
+                            <span class="field-error" data-error-for="date_of_birth" hidden></span>
+                        </div>
+
+                        <div class="modal-field">
+                            <label for="profileGender">Gender</label>
+                            <select id="profileGender" name="gender">
+                                <option value="">Select Gender</option>
+                                {% for value, label in gender_choices %}
+                                <option value="{{ value }}" {% if patient.gender == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="field-error" data-error-for="gender" hidden></span>
+                        </div>
+
+                        <div class="modal-field">
+                            <label for="profilePhone">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="profilePhone"
+                                name="phone"
+                                value="{{ patient.phone }}"
+                                maxlength="15"
+                                placeholder="e.g. +91 9876543210"
+                                autocomplete="tel"
+                            >
+                            <span class="field-error" data-error-for="phone" hidden></span>
+                        </div>
+
+                        <div class="modal-field">
+                            <label for="profileBloodGroup">Blood Group</label>
+                            <select id="profileBloodGroup" name="blood_group">
+                                <option value="">Select Blood Group</option>
+                                {% for value, label in blood_group_choices %}
+                                <option value="{{ value }}" {% if patient.blood_group == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="field-error" data-error-for="blood_group" hidden></span>
+                        </div>
+
+                        <div class="modal-field modal-field-full">
+                            <label for="profileAddress">Address</label>
+                            <textarea
+                                id="profileAddress"
+                                name="address"
+                                rows="3"
+                                placeholder="Enter your residential address"
+                                autocomplete="street-address"
+                            >{{ patient.address }}</textarea>
+                            <span class="field-error" data-error-for="address" hidden></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-modal-footer">
+                    <button type="button" class="modal-btn modal-btn-cancel" id="cancelProfileModal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="modal-btn modal-btn-save" id="saveProfileBtn">
+                        <span class="btn-label">Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script>
         // Profile dropdown
@@ -434,6 +601,248 @@
             const isOpen = !profileDropdown.hidden;
             profileDropdown.hidden = isOpen;
             profileTrigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+
+        // Edit Profile Modal
+        const modalOverlay = document.getElementById("profileModalOverlay");
+        const closeModalBtn = document.getElementById("closeProfileModal");
+        const cancelModalBtn = document.getElementById("cancelProfileModal");
+        const editProfileForm = document.getElementById("editProfileForm");
+        const modalAlert = document.getElementById("profileModalAlert");
+        const saveProfileBtn = document.getElementById("saveProfileBtn");
+        const saveBtnLabel = saveProfileBtn.querySelector(".btn-label");
+        const patientFullNameEl = document.getElementById("patientFullName");
+        const openModalTriggers = document.querySelectorAll("[data-open-profile-modal]");
+
+        let lastFocusedElement = null;
+        let savedProfileSnapshot = {
+            first_name: editProfileForm.elements.first_name.value,
+            last_name: editProfileForm.elements.last_name.value,
+            email: editProfileForm.elements.email.value,
+            date_of_birth: editProfileForm.elements.date_of_birth.value,
+            gender: editProfileForm.elements.gender.value,
+            phone: editProfileForm.elements.phone.value,
+            address: editProfileForm.elements.address.value,
+            blood_group: editProfileForm.elements.blood_group.value,
+        };
+
+        function clearModalFeedback() {
+            modalAlert.hidden = true;
+            modalAlert.textContent = "";
+            modalAlert.classList.remove("is-success", "is-error");
+
+            editProfileForm.querySelectorAll(".field-error").forEach(function (el) {
+                el.textContent = "";
+                el.hidden = true;
+            });
+            editProfileForm.querySelectorAll(".has-error").forEach(function (el) {
+                el.classList.remove("has-error");
+                el.removeAttribute("aria-invalid");
+            });
+        }
+
+        function showModalAlert(type, message) {
+            modalAlert.textContent = message;
+            modalAlert.classList.remove("is-success", "is-error");
+            modalAlert.classList.add(type === "success" ? "is-success" : "is-error");
+            modalAlert.hidden = false;
+        }
+
+        function showFieldErrors(errors) {
+            let firstInvalidField = null;
+            Object.keys(errors).forEach(function (fieldName) {
+                const errorEl = editProfileForm.querySelector('[data-error-for="' + fieldName + '"]');
+                const inputEl = editProfileForm.elements[fieldName];
+                if (errorEl) {
+                    errorEl.textContent = errors[fieldName];
+                    errorEl.hidden = false;
+                }
+                if (inputEl) {
+                    inputEl.classList.add("has-error");
+                    inputEl.setAttribute("aria-invalid", "true");
+                    if (!firstInvalidField) {
+                        firstInvalidField = inputEl;
+                    }
+                }
+            });
+            if (firstInvalidField) {
+                firstInvalidField.focus();
+            }
+        }
+
+        function applyProfileSnapshot(snapshot) {
+            Object.keys(snapshot).forEach(function (fieldName) {
+                if (editProfileForm.elements[fieldName]) {
+                    editProfileForm.elements[fieldName].value = snapshot[fieldName] || "";
+                }
+            });
+        }
+
+        function openProfileModal(event) {
+            if (event) {
+                event.preventDefault();
+            }
+            lastFocusedElement = document.activeElement;
+            closeProfileMenu();
+            clearModalFeedback();
+            applyProfileSnapshot(savedProfileSnapshot);
+
+            modalOverlay.hidden = false;
+            modalOverlay.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-open");
+
+            requestAnimationFrame(function () {
+                modalOverlay.classList.add("is-visible");
+                editProfileForm.elements.first_name.focus();
+            });
+        }
+
+        function closeProfileModal() {
+            if (modalOverlay.hidden) {
+                return;
+            }
+            modalOverlay.classList.remove("is-visible");
+            modalOverlay.hidden = true;
+            modalOverlay.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-open");
+            clearModalFeedback();
+            applyProfileSnapshot(savedProfileSnapshot);
+
+            if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+                lastFocusedElement.focus();
+            }
+        }
+
+        openModalTriggers.forEach(function (trigger) {
+            trigger.addEventListener("click", openProfileModal);
+        });
+
+        closeModalBtn.addEventListener("click", closeProfileModal);
+        cancelModalBtn.addEventListener("click", closeProfileModal);
+
+        modalOverlay.addEventListener("click", function (event) {
+            if (event.target === modalOverlay) {
+                closeProfileModal();
+            }
+        });
+
+        // Clear a field's inline error as the user edits it
+        editProfileForm.addEventListener("input", function (event) {
+            const field = event.target;
+            if (!field.name) {
+                return;
+            }
+            field.classList.remove("has-error");
+            field.removeAttribute("aria-invalid");
+            const errorEl = editProfileForm.querySelector('[data-error-for="' + field.name + '"]');
+            if (errorEl) {
+                errorEl.textContent = "";
+                errorEl.hidden = true;
+            }
+        });
+
+        function validateClientSide() {
+            const errors = {};
+            const firstName = editProfileForm.elements.first_name.value.trim();
+            const lastName = editProfileForm.elements.last_name.value.trim();
+            const email = editProfileForm.elements.email.value.trim();
+            const dob = editProfileForm.elements.date_of_birth.value.trim();
+            const phone = editProfileForm.elements.phone.value.trim();
+
+            if (!firstName) {
+                errors.first_name = "First name is required.";
+            }
+            if (!lastName) {
+                errors.last_name = "Last name is required.";
+            }
+            if (!email) {
+                errors.email = "Email address is required.";
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.email = "Enter a valid email address.";
+            }
+            if (dob) {
+                const today = new Date().toISOString().split("T")[0];
+                if (dob > today) {
+                    errors.date_of_birth = "Date of birth cannot be in the future.";
+                }
+            }
+            if (phone) {
+                const digits = phone.replace(/\D/g, "");
+                if (phone.length > 15) {
+                    errors.phone = "Phone number must be 15 characters or fewer.";
+                } else if (!/^[0-9+\-\s()]+$/.test(phone) || digits.length < 7) {
+                    errors.phone = "Enter a valid phone number.";
+                }
+            }
+            return errors;
+        }
+
+        function setSavingState(isSaving) {
+            saveProfileBtn.disabled = isSaving;
+            cancelModalBtn.disabled = isSaving;
+            saveBtnLabel.textContent = isSaving ? "Saving..." : "Save Changes";
+        }
+
+        editProfileForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            clearModalFeedback();
+
+            const clientErrors = validateClientSide();
+            if (Object.keys(clientErrors).length > 0) {
+                showModalAlert("error", "Please fix the highlighted fields below.");
+                showFieldErrors(clientErrors);
+                return;
+            }
+
+            const formData = new FormData(editProfileForm);
+            const csrfToken = formData.get("csrfmiddlewaretoken");
+
+            setSavingState(true);
+
+            try {
+                const response = await fetch(editProfileForm.action, {
+                    method: "POST",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-CSRFToken": csrfToken,
+                    },
+                    body: formData,
+                    credentials: "same-origin",
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    showModalAlert("error", data.error || "Could not update your profile. Please try again.");
+                    if (data.errors) {
+                        showFieldErrors(data.errors);
+                    }
+                    return;
+                }
+
+                // Update saved snapshot & dashboard display immediately
+                savedProfileSnapshot = {
+                    first_name: data.profile.first_name,
+                    last_name: data.profile.last_name,
+                    email: data.profile.email,
+                    date_of_birth: data.profile.date_of_birth,
+                    gender: data.profile.gender,
+                    phone: data.profile.phone,
+                    address: data.profile.address,
+                    blood_group: data.profile.blood_group,
+                };
+                applyProfileSnapshot(savedProfileSnapshot);
+
+                if (patientFullNameEl) {
+                    patientFullNameEl.textContent = data.profile.full_name;
+                }
+
+                showModalAlert("success", data.message || "Your profile has been updated successfully.");
+            } catch (error) {
+                showModalAlert("error", "Network error while saving your profile. Please try again.");
+            } finally {
+                setSavingState(false);
+            }
         });
 
         // Mobile navbar toggle
@@ -461,6 +870,10 @@
 
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape") {
+                if (!modalOverlay.hidden) {
+                    closeProfileModal();
+                    return;
+                }
                 closeProfileMenu();
                 if (portalNav && navToggle) {
                     portalNav.classList.remove("open");
