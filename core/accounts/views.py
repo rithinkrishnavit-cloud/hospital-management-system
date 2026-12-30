@@ -10,7 +10,7 @@ from accounts.models import User
 from typing import cast
 
 from functools import wraps
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden, JsonResponse
 
 from patients.models import Patient
 
@@ -76,6 +76,7 @@ def role_required(role):
 def register_patient(request):
 
     if request.method == "POST":
+        is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
         # Get data from HTML form
         first_name = request.POST.get("first_name", "").strip()
@@ -92,27 +93,38 @@ def register_patient(request):
             or not password
             or not confirm_password
         ):
-            messages.error(request, "Please fill all fields.")
+            error_msg = "Please fill all fields."
+            if is_ajax:
+                return JsonResponse({"success": False, "error": error_msg}, status=400)
+            messages.error(request, error_msg)
             return render(request, "accounts/register.html")
 
         # Check email format
         try:
             validate_email(email)
         except ValidationError:
-            messages.error(request, "Enter a valid email address.")
+            error_msg = "Enter a valid email address."
+            if is_ajax:
+                return JsonResponse({"success": False, "error": error_msg}, status=400)
+            messages.error(request, error_msg)
             return render(request, "accounts/register.html")
 
         # Check duplicate email
         if User.objects.filter(email__iexact=email).exists():
-            messages.error(request, "Email already exists.")
+            error_msg = "Email already exists."
+            if is_ajax:
+                return JsonResponse({"success": False, "error": error_msg}, status=400)
+            messages.error(request, error_msg)
             return render(request, "accounts/register.html")
 
         # Check password match
         if password != confirm_password:
-            messages.error(request, "Passwords do not match.")
+            error_msg = "Passwords do not match."
+            if is_ajax:
+                return JsonResponse({"success": False, "error": error_msg}, status=400)
+            messages.error(request, error_msg)
             return render(request, "accounts/register.html")
 
-        # Create patient account
         # Create patient account
         user = User.objects.create_user(
             username=email,
@@ -126,7 +138,10 @@ def register_patient(request):
         # Create patient profile
         Patient.objects.create(user=user)
 
-        messages.success(request, "Registration successful! Please log in.")
+        success_msg = "Registration successful! Please log in."
+        if is_ajax:
+            return JsonResponse({"success": True, "message": success_msg})
+        messages.success(request, success_msg)
         return redirect("login")
 
     return render(request, "accounts/register.html")
@@ -136,6 +151,7 @@ def register_patient(request):
 def login_user(request):
 
     if request.method == "POST":
+        is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
         email = request.POST.get("email", "").strip()
         password = request.POST.get("password", "")
@@ -149,16 +165,22 @@ def login_user(request):
             login(request, user)
 
             if user.role == "ADMIN":
-                return redirect("admin_dashboard")
-
+                redirect_url = "admin_dashboard"
             elif user.role == User.Role.DOCTOR:
-                return redirect("doctor_dashboard")
-
+                redirect_url = "doctor_dashboard"
             else:
-                return redirect("patient_dashboard")
+                redirect_url = "patient_dashboard"
+
+            if is_ajax:
+                from django.urls import reverse
+                return JsonResponse({"success": True, "redirect_url": reverse(redirect_url)})
+            return redirect(redirect_url)
 
         else:
-            messages.error(request, "Invalid email or password.")
+            error_msg = "Invalid email or password."
+            if is_ajax:
+                return JsonResponse({"success": False, "error": error_msg}, status=400)
+            messages.error(request, error_msg)
 
     return render(request, "accounts/login.html")
 

@@ -140,6 +140,25 @@ body {
   background: var(--error-bg);
   color: var(--error-ink);
   font-weight: 500;
+  text-align: center;
+}
+
+.message.success {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.message.warning {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+
+.message.error {
+  border-color: var(--error-border);
+  background: var(--error-bg);
+  color: var(--error-ink);
 }
 
 .register-container .login-link {

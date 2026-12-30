@@ -43,8 +43,8 @@
                 </ul>
 
                 <div class="nav-actions">
-                    <a href="{% url 'login' %}" class="btn btn-outline btn-sm">Login</a>
-                    <a href="{% url 'register_patient' %}" class="btn btn-primary btn-sm">Register</a>
+                    <button type="button" class="btn btn-outline btn-sm" data-open-modal="loginModal">Login</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-open-modal="registerModal">Register</button>
                 </div>
             </nav>
         </div>
@@ -70,7 +70,7 @@
                         {% if request.user.is_authenticated and request.user.role == "PATIENT" %}
                         <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book Appointment</a>
                         {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-primary">Book Appointment</a>
+                        <button type="button" class="btn btn-primary" data-open-modal="loginModal">Book Appointment</button>
                         {% endif %}
                         <a href="#doctors" class="btn btn-ghost-white">Explore Doctors</a>
                     </div>
@@ -369,8 +369,8 @@
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#doctors">Doctors</a></li>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="{% url 'login' %}">Login</a></li>
-                        <li><a href="{% url 'register_patient' %}">Register</a></li>
+                        <li><a href="{% url 'login' %}" data-open-modal="loginModal">Login</a></li>
+                        <li><a href="{% url 'register_patient' %}" data-open-modal="registerModal">Register</a></li>
                     </ul>
                 </div>
 
@@ -399,6 +399,101 @@
             </div>
         </div>
     </footer>
+
+    <!-- ================= LOGIN MODAL ================= -->
+    <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" data-close-modal aria-label="Close login dialog">&times;</button>
+
+            <div class="modal-brand">
+                <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo-lg">
+                <span class="modal-brand-name">Everwell Hospital</span>
+                <span class="modal-tagline">Care That Lasts a Lifetime</span>
+            </div>
+
+            <h2 id="loginModalTitle">Welcome Back</h2>
+            <p class="modal-subtitle">Login to your Everwell account</p>
+
+            <div class="modal-alert" id="loginAlert" role="alert" hidden></div>
+
+            <form method="POST" action="{% url 'login' %}" id="loginModalForm" class="modal-form">
+                {% csrf_token %}
+
+                <div class="modal-field">
+                    <label for="modal_login_email">Email Address</label>
+                    <input type="email" id="modal_login_email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="modal_login_password">Password</label>
+                    <input type="password" id="modal_login_password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary modal-submit">Login</button>
+            </form>
+
+            <p class="modal-switch">
+                Don't have an account?
+                <button type="button" class="link-btn" data-switch-modal="registerModal">Register here</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= REGISTER MODAL ================= -->
+    <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" data-close-modal aria-label="Close register dialog">&times;</button>
+
+            <div class="modal-brand">
+                <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo-lg">
+                <span class="modal-brand-name">Everwell Hospital</span>
+                <span class="modal-tagline">Care That Lasts a Lifetime</span>
+            </div>
+
+            <h2 id="registerModalTitle">Patient Registration</h2>
+            <p class="modal-subtitle">Create your Everwell account</p>
+
+            <div class="modal-alert" id="registerAlert" role="alert" hidden></div>
+
+            <form method="POST" action="{% url 'register_patient' %}" id="registerModalForm" class="modal-form">
+                {% csrf_token %}
+
+                <div class="modal-row">
+                    <div class="modal-field">
+                        <label for="modal_first_name">First Name</label>
+                        <input type="text" id="modal_first_name" name="first_name" required>
+                    </div>
+
+                    <div class="modal-field">
+                        <label for="modal_last_name">Last Name</label>
+                        <input type="text" id="modal_last_name" name="last_name" required>
+                    </div>
+                </div>
+
+                <div class="modal-field">
+                    <label for="modal_register_email">Email Address</label>
+                    <input type="email" id="modal_register_email" name="email" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="modal_register_password">Password</label>
+                    <input type="password" id="modal_register_password" name="password" required>
+                </div>
+
+                <div class="modal-field">
+                    <label for="modal_confirm_password">Confirm Password</label>
+                    <input type="password" id="modal_confirm_password" name="confirm_password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary modal-submit">Create Account</button>
+            </form>
+
+            <p class="modal-switch">
+                Already have an account?
+                <button type="button" class="link-btn" data-switch-modal="loginModal">Login here</button>
+            </p>
+        </div>
+    </div>
 
     <script src="{% static 'js/landingpage/landingpage.js' %}"></script>
 </body>
