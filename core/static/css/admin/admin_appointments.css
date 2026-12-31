@@ -1,5 +1,6 @@
 /* admin_appointments.css : Everwell Hospital theme */
 @import url("../colors.css");
+@import url("./admin_sidebar.css");
 
 *,
 *::before,
@@ -17,57 +18,18 @@ body {
     sans-serif;
 }
 
-.sidebar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  background: var(--primary);
-  color: var(--white);
-  border-bottom: 1px solid var(--mist);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.sidebar a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--white);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.18s ease;
-}
-
-.sidebar a:focus-visible,
 select:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--bright);
   outline-offset: 2px;
 }
 
-.sidebar a:active,
 button:active {
   transform: scale(0.98);
 }
 
 @media (hover: hover) {
-  .sidebar a:hover {
-    background: var(--bright);
-  }
-  button:hover {
+  main button:hover {
     background: var(--primary);
   }
 }
@@ -157,8 +119,8 @@ td form {
   margin: 0;
 }
 
-select,
-button {
+main select,
+main button {
   min-height: 42px;
   border-radius: 999px;
   font:
@@ -168,7 +130,7 @@ button {
   cursor: pointer;
 }
 
-select {
+main select {
   flex: 1;
   min-width: 126px;
   padding: 0 12px;
@@ -177,7 +139,7 @@ select {
   color: var(--text);
 }
 
-button {
+main button {
   padding: 0 18px;
   border: 0;
   background: var(--bright);
@@ -205,27 +167,7 @@ select:has(option[value="CANCELLED"][selected]) {
   color: var(--status-cancelled-ink);
 }
 
-@media (min-width: 1024px) {
-  body {
-    padding-left: 244px;
-  }
-  .sidebar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: 244px;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 24px;
-    padding: 24px 14px;
-    border-bottom: 0;
-    border-right: 1px solid var(--primary);
-  }
-  .brand {
-    padding: 0 6px;
-  }
-}
+/* Desktop sidebar layout handled in admin_sidebar.css */
 
 @media (max-width: 1279px) {
   thead { display: none; }

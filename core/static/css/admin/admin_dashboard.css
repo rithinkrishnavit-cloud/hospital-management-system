@@ -1,5 +1,6 @@
 /* admin_dashboard.css : Everwell Hospital Admin Dashboard Theme */
 @import url("../colors.css");
+@import url("./admin_sidebar.css");
 
 *,
 *::before,
@@ -18,70 +19,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Sidebar: Deep Royal Blue */
-.sidebar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 16px;
-  background: var(--primary);
-  color: var(--white);
-  border-bottom: 1px solid var(--mist);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 4px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--white);
-  text-decoration: none;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--white);
-  font-weight: 600;
-  font-size: 0.88rem;
-  text-decoration: none;
-  transition: background 0.18s ease;
-}
-
-.sidebar form {
-  margin: 0;
-}
-
-.sidebar button {
-  min-height: 44px;
-  width: 100%;
-  padding: 0 22px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--primary);
-  font:
-    700 0.88rem "Plus Jakarta Sans",
-    system-ui,
-    sans-serif;
-  cursor: pointer;
-  transition: background 0.18s ease;
-}
-
 a:focus-visible,
 button:focus-visible,
 .scroll:focus-visible {
@@ -92,15 +29,6 @@ button:focus-visible,
 a:active,
 button:active {
   transform: scale(0.98);
-}
-
-@media (hover: hover) {
-  nav a:hover {
-    background: var(--bright);
-  }
-  .sidebar button:hover {
-    background: var(--ice);
-  }
 }
 
 /* Main */
@@ -318,29 +246,6 @@ tr:last-child td {
 }
 
 @media (min-width: 1100px) {
-  body {
-    padding-left: 244px;
-  }
-  .sidebar {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: 244px;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 20px;
-    padding: 24px 14px;
-    border-bottom: 0;
-    border-right: 1px solid var(--primary);
-    overflow-y: auto;
-  }
-  nav {
-    flex-direction: column;
-  }
-  .sidebar form {
-    margin-top: auto;
-  }
   .w3 { grid-column: span 3; }
   .w4 { grid-column: span 4; }
   .w5 { grid-column: span 5; }
