@@ -770,23 +770,77 @@ button:focus-visible {
 
 /* ================= FOOTER ================= */
 .portal-footer {
+  margin-top: 12px;
   border-top: 1px solid var(--row-divider);
-  background: var(--white);
-  padding: 20px 0;
-  color: var(--text-muted);
+  background: var(--primary);
+  color: rgba(255, 255, 255, 0.86);
+  padding: clamp(32px, 4vw, 48px) 0 22px;
   font-size: 0.88rem;
+}
+
+.portal-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer-brand {
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  margin: 0;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+.portal-footer h4 {
+  margin: 0 0 12px;
+  color: var(--white);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.footer-links,
+.footer-info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+  transition: color 0.16s ease;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-info-list li {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
 }
 
 .footer-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-}
-
-.footer-row a {
-  color: var(--bright);
-  font-weight: 600;
+  padding-top: 18px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.84rem;
 }
 
 /* ================= RESPONSIVE ================= */
@@ -830,10 +884,15 @@ button:focus-visible {
   .quick-actions {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .portal-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 680px) {
-  .stats-grid {
+  .stats-grid,
+  .portal-footer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1168,6 +1227,193 @@ body.modal-open {
   }
 
   .modal-btn {
+    width: 100%;
+  }
+}
+
+/* ================= SINGLE-PAGE SECTIONS & BOOKING FORM ================= */
+.portal-anchor-section {
+  scroll-margin-top: 88px;
+}
+
+.portal-section + .portal-section {
+  padding-top: 8px;
+}
+
+.inline-alert {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.inline-alert[hidden] {
+  display: none;
+}
+
+.inline-alert.is-success {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-ink);
+}
+
+.inline-alert.is-error {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-ink);
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.booking-field-full {
+  grid-column: 1 / -1;
+}
+
+.booking-field label {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.booking-field select,
+.booking-field input,
+.booking-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1.5px solid var(--mist);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
+  font:
+    500 0.92rem/1.4 "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.booking-field select:disabled {
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.booking-field textarea {
+  min-height: 92px;
+  padding: 11px 13px;
+  resize: vertical;
+}
+
+.booking-field select:focus,
+.booking-field input:focus,
+.booking-field textarea:focus {
+  outline: none;
+  border-color: var(--bright);
+  box-shadow: 0 0 0 3px rgba(43, 109, 209, 0.16);
+}
+
+.booking-field select.has-error,
+.booking-field input.has-error,
+.booking-field textarea.has-error {
+  border-color: var(--error-border);
+  box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.08);
+}
+
+.booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.booking-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 1.5px solid var(--bright);
+  border-radius: 10px;
+  background: var(--bright);
+  color: var(--white);
+  font:
+    700 0.92rem "Plus Jakarta Sans",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.booking-submit-btn:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.booking-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rx-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.rx-med-table th,
+.rx-med-table td {
+  padding: 10px 8px;
+}
+
+.record-dept {
+  margin-top: 4px;
+}
+
+.report-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ice);
+  background: var(--surface-alt);
+  color: var(--bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.report-link:hover {
+  background: var(--bright);
+  border-color: var(--bright);
+  color: var(--white);
+}
+
+.muted-text {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 680px) {
+  .booking-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .booking-submit-btn {
     width: 100%;
   }
 }

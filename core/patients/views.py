@@ -7,10 +7,12 @@ from django.core.validators import validate_email
 from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
+from django.utils import timezone
 
 from accounts.views import role_required
 from .models import Patient
 from appointments.models import Appointment
+from departments.models import Department
 from prescriptions.models import Prescription
 from medical_records.models import MedicalRecord
 
@@ -38,31 +40,27 @@ def patient_dashboard(request):
 
     medical_records = (
         MedicalRecord.objects.filter(patient=patient)
-        .select_related("doctor__user")
+        .select_related("doctor__user", "doctor__department")
         .order_by("-created_at")
     )
+
+    departments = Department.objects.all().order_by("name")
 
     total_appointments = appointments.count()
     pending_appointments = appointments.filter(status="PENDING").count()
     completed_appointments = appointments.filter(status="COMPLETED").count()
     total_prescriptions = prescriptions.count()
 
-    show_all_appointments = request.GET.get("view") == "all_appointments"
-    recent_appointments = appointments if show_all_appointments else appointments[:5]
-
-    recent_prescriptions = prescriptions[:5]
-    recent_medical_records = medical_records[:5]
-
     return render(
         request,
         "patients/dashboard.html",
         {
             "patient": patient,
-            "appointments": recent_appointments,
-            "recent_appointments": recent_appointments,
-            "show_all_appointments": show_all_appointments,
-            "recent_prescriptions": recent_prescriptions,
-            "recent_medical_records": recent_medical_records,
+            "appointments": appointments,
+            "prescriptions": prescriptions,
+            "medical_records": medical_records,
+            "departments": departments,
+            "today_iso": timezone.localdate().strftime("%Y-%m-%d"),
             "total_appointments": total_appointments,
             "pending_appointments": pending_appointments,
             "completed_appointments": completed_appointments,

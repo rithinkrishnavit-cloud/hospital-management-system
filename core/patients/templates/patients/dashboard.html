@@ -15,7 +15,7 @@
     <!-- ================= STICKY TOP NAVBAR ================= -->
     <header class="portal-header" id="portalHeader">
         <div class="portal-container portal-navbar">
-            <a href="{% url 'patient_dashboard' %}" class="portal-brand" aria-label="Everwell Hospital Patient Portal">
+            <a href="#dashboard" class="portal-brand" aria-label="Everwell Hospital Patient Portal">
                 <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo">
                 <span>Everwell</span>
             </a>
@@ -34,11 +34,11 @@
             </button>
 
             <nav class="portal-nav" id="portalNav" aria-label="Patient Navigation">
-                <a href="{% url 'patient_dashboard' %}" class="active">Dashboard</a>
-                <a href="{% url 'book_appointment' %}">Book Appointment</a>
-                <a href="{% url 'patient_dashboard' %}?view=all_appointments#appointments">My Appointments</a>
-                <a href="{% url 'patient_prescriptions' %}">My Prescriptions</a>
-                <a href="{% url 'patient_medical_history' %}">Medical History</a>
+                <a href="#dashboard" class="active" data-nav-section="dashboard">Dashboard</a>
+                <a href="#book-appointment" data-nav-section="book-appointment">Book Appointment</a>
+                <a href="#appointments" data-nav-section="appointments">My Appointments</a>
+                <a href="#prescriptions" data-nav-section="prescriptions">My Prescriptions</a>
+                <a href="#medical-history" data-nav-section="medical-history">Medical History</a>
             </nav>
 
             <!-- Profile Icon Dropdown (Top-Right) -->
@@ -82,7 +82,8 @@
     </header>
 
     <main>
-        <!-- ================= WELCOME HERO SECTION ================= -->
+        <!-- ================= 1. DASHBOARD (HERO & STATS) ================= -->
+        <div id="dashboard" class="portal-anchor-section">
         <section class="hero-band">
             <div class="portal-container hero-split">
                 <div class="hero-copy">
@@ -102,7 +103,7 @@
                     </p>
 
                     <div class="hero-cta-group">
-                        <a href="{% url 'book_appointment' %}" class="cta-btn">
+                        <a href="#book-appointment" class="cta-btn">
                             <span>Book Appointment</span>
                             <span class="cta-arrow" aria-hidden="true">&rarr;</span>
                         </a>
@@ -165,7 +166,7 @@
                             </svg>
                         </div>
                         <div class="stat-meta">
-                            <span class="stat-value">{{ total_appointments }}</span>
+                            <span class="stat-value" id="totalAppointmentsStat">{{ total_appointments }}</span>
                             <h3>Total Appointments</h3>
                         </div>
                     </article>
@@ -178,7 +179,7 @@
                             </svg>
                         </div>
                         <div class="stat-meta">
-                            <span class="stat-value">{{ pending_appointments }}</span>
+                            <span class="stat-value" id="pendingAppointmentsStat">{{ pending_appointments }}</span>
                             <h3>Pending Appointments</h3>
                         </div>
                     </article>
@@ -210,9 +211,9 @@
                     </article>
                 </div>
 
-                <!-- 3-Column Quick Actions (inspired by reference) -->
+                <!-- 3-Column Quick Actions -->
                 <div class="quick-actions">
-                    <a href="{% url 'book_appointment' %}" class="quick-card">
+                    <a href="#book-appointment" class="quick-card">
                         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="18" rx="3"></rect>
                             <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"></path>
@@ -222,7 +223,7 @@
                         <span class="quick-link">Book Now &rarr;</span>
                     </a>
 
-                    <a href="{% url 'patient_prescriptions' %}" class="quick-card">
+                    <a href="#prescriptions" class="quick-card">
                         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                             <path d="M14 2v6h6M8 13h8M8 17h5"></path>
@@ -232,7 +233,7 @@
                         <span class="quick-link">View Prescriptions &rarr;</span>
                     </a>
 
-                    <a href="{% url 'patient_medical_history' %}" class="quick-card">
+                    <a href="#medical-history" class="quick-card">
                         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
                         </svg>
@@ -243,25 +244,117 @@
                 </div>
             </div>
         </section>
+        </div>
 
-        <!-- ================= RECENT APPOINTMENTS ================= -->
-        <section class="portal-section portal-section-flush" id="appointments">
+        <!-- ================= 2. BOOK APPOINTMENT SECTION ================= -->
+        <section class="portal-section portal-anchor-section" id="book-appointment">
+            <div class="portal-container">
+                <div class="panel-card booking-panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Book an Appointment</h2>
+                            <p class="panel-subtitle">Choose a department, doctor, and preferred time slot without leaving your dashboard</p>
+                        </div>
+                        <a class="panel-link" href="#appointments">My Appointments &rarr;</a>
+                    </div>
+
+                    <div
+                        class="inline-alert"
+                        id="bookingAlert"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <form
+                        id="bookAppointmentForm"
+                        class="booking-form"
+                        method="POST"
+                        action="{% url 'book_appointment' %}"
+                        data-doctors-url="{% url 'get_doctors' %}"
+                        novalidate
+                    >
+                        {% csrf_token %}
+
+                        <div class="booking-form-grid">
+                            <div class="booking-field">
+                                <label for="bookingDepartment">Department <span class="required-mark">*</span></label>
+                                <select id="bookingDepartment" name="department" required>
+                                    <option value="">Select Department</option>
+                                    {% for department in departments %}
+                                    <option value="{{ department.id }}">{{ department.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <span class="field-error" data-booking-error-for="department" hidden></span>
+                            </div>
+
+                            <div class="booking-field">
+                                <label for="bookingDoctor">Doctor <span class="required-mark">*</span></label>
+                                <select id="bookingDoctor" name="doctor" required disabled>
+                                    <option value="">Select Department First</option>
+                                </select>
+                                <span class="field-error" data-booking-error-for="doctor" hidden></span>
+                            </div>
+
+                            <div class="booking-field">
+                                <label for="bookingDate">Appointment Date <span class="required-mark">*</span></label>
+                                <input
+                                    type="date"
+                                    id="bookingDate"
+                                    name="appointment_date"
+                                    min="{{ today_iso }}"
+                                    required
+                                >
+                                <span class="field-error" data-booking-error-for="appointment_date" hidden></span>
+                            </div>
+
+                            <div class="booking-field">
+                                <label for="bookingTime">Appointment Time <span class="required-mark">*</span></label>
+                                <input
+                                    type="time"
+                                    id="bookingTime"
+                                    name="appointment_time"
+                                    required
+                                >
+                                <span class="field-error" data-booking-error-for="appointment_time" hidden></span>
+                            </div>
+
+                            <div class="booking-field booking-field-full">
+                                <label for="bookingReason">Reason for Visit <span class="required-mark">*</span></label>
+                                <textarea
+                                    id="bookingReason"
+                                    name="reason"
+                                    rows="3"
+                                    placeholder="Briefly describe your symptoms or reason for consultation"
+                                    required
+                                ></textarea>
+                                <span class="field-error" data-booking-error-for="reason" hidden></span>
+                            </div>
+                        </div>
+
+                        <div class="booking-actions">
+                            <button type="submit" class="booking-submit-btn" id="bookingSubmitBtn">
+                                <span class="btn-label">Book Appointment</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. MY APPOINTMENTS SECTION ================= -->
+        <section class="portal-section portal-anchor-section" id="appointments">
             <div class="portal-container">
                 <div class="panel-card">
                     <div class="panel-head">
                         <div>
-                            <h2>{% if show_all_appointments %}All Appointments{% else %}Recent Appointments{% endif %}</h2>
-                            <p class="panel-subtitle">Your latest scheduled visits and consultation statuses</p>
+                            <h2>My Appointments</h2>
+                            <p class="panel-subtitle">All scheduled visits and consultation statuses for your account</p>
                         </div>
-                        {% if show_all_appointments %}
-                        <a class="panel-link" href="{% url 'patient_dashboard' %}#appointments">Show Latest 5</a>
-                        {% else %}
-                        <a class="panel-link" href="?view=all_appointments#appointments">View All Appointments &rarr;</a>
-                        {% endif %}
+                        <a class="panel-link" href="#book-appointment">+ Book New</a>
                     </div>
 
-                    {% if recent_appointments %}
-                    <div class="table-wrap">
+                    <div class="table-wrap" id="appointmentsTableWrap" {% if not appointments %}hidden{% endif %}>
                         <table class="portal-table responsive">
                             <thead>
                                 <tr>
@@ -272,8 +365,8 @@
                                     <th>Status</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                {% for appointment in recent_appointments %}
+                            <tbody id="appointmentsTableBody">
+                                {% for appointment in appointments %}
                                 <tr>
                                     <td data-label="Doctor Name">
                                         <strong>
@@ -294,36 +387,33 @@
                             </tbody>
                         </table>
                     </div>
-                    {% else %}
-                    <div class="empty-box">
+
+                    <div class="empty-box" id="appointmentsEmptyBox" {% if appointments %}hidden{% endif %}>
                         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="4" width="18" height="18" rx="3"></rect>
                             <path d="M16 2v4M8 2v4M3 10h18"></path>
                         </svg>
                         <p>No appointments scheduled yet.</p>
-                        <a href="{% url 'book_appointment' %}" class="panel-link">Book your first appointment &rarr;</a>
+                        <a href="#book-appointment" class="panel-link">Book your first appointment &rarr;</a>
                     </div>
-                    {% endif %}
                 </div>
             </div>
         </section>
 
-        <!-- ================= PRESCRIPTIONS & MEDICAL RECORDS ================= -->
-        <section class="portal-section">
-            <div class="portal-container two-col-grid">
-                <!-- Recent Prescriptions -->
+        <!-- ================= 4. MY PRESCRIPTIONS SECTION ================= -->
+        <section class="portal-section portal-anchor-section" id="prescriptions">
+            <div class="portal-container">
                 <div class="panel-card">
                     <div class="panel-head">
                         <div>
-                            <h2>Recent Prescriptions</h2>
-                            <p class="panel-subtitle">Latest medications prescribed by your doctors</p>
+                            <h2>My Prescriptions</h2>
+                            <p class="panel-subtitle">All medications, dosages, frequencies, and durations prescribed by your doctors</p>
                         </div>
-                        <a class="panel-link" href="{% url 'patient_prescriptions' %}">View All Prescriptions &rarr;</a>
                     </div>
 
-                    {% if recent_prescriptions %}
-                    <div class="rx-stack">
-                        {% for prescription in recent_prescriptions %}
+                    {% if prescriptions %}
+                    <div class="rx-grid">
+                        {% for prescription in prescriptions %}
                         <article class="rx-item">
                             <div class="rx-item-head">
                                 <strong>
@@ -334,14 +424,28 @@
                             </div>
 
                             {% if prescription.items.all %}
-                            <ul class="med-list">
-                                {% for item in prescription.items.all %}
-                                <li>
-                                    <span class="med-name">{{ item.medicine_name }}</span>
-                                    <span class="med-meta">{{ item.dosage }} &middot; {{ item.frequency }} &middot; {{ item.duration }}</span>
-                                </li>
-                                {% endfor %}
-                            </ul>
+                            <div class="table-wrap">
+                                <table class="portal-table responsive rx-med-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Medicine Name</th>
+                                            <th>Dosage</th>
+                                            <th>Frequency</th>
+                                            <th>Duration</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in prescription.items.all %}
+                                        <tr>
+                                            <td data-label="Medicine Name"><span class="med-name">{{ item.medicine_name }}</span></td>
+                                            <td data-label="Dosage">{{ item.dosage }}</td>
+                                            <td data-label="Frequency">{{ item.frequency }}</td>
+                                            <td data-label="Duration">{{ item.duration }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
                             {% else %}
                             <p class="rx-empty-med">No medicine details attached.</p>
                             {% endif %}
@@ -358,38 +462,58 @@
                     </div>
                     {% endif %}
                 </div>
+            </div>
+        </section>
 
-                <!-- Recent Medical Records -->
+        <!-- ================= 5. MEDICAL HISTORY SECTION ================= -->
+        <section class="portal-section portal-anchor-section" id="medical-history">
+            <div class="portal-container">
                 <div class="panel-card">
                     <div class="panel-head">
                         <div>
-                            <h2>Recent Medical Records</h2>
-                            <p class="panel-subtitle">Summary of your latest diagnoses and visits</p>
+                            <h2>Medical History</h2>
+                            <p class="panel-subtitle">Complete record of your consultations, symptoms, diagnoses, treatments, and reports</p>
                         </div>
-                        <a class="panel-link" href="{% url 'patient_medical_history' %}">View All Medical Records &rarr;</a>
                     </div>
 
-                    {% if recent_medical_records %}
+                    {% if medical_records %}
                     <div class="table-wrap">
                         <table class="portal-table responsive">
                             <thead>
                                 <tr>
                                     <th>Doctor Name</th>
+                                    <th>Symptoms</th>
                                     <th>Diagnosis</th>
-                                    <th>Record Date</th>
+                                    <th>Treatment</th>
+                                    <th>Medical Report</th>
+                                    <th>Date</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                {% for record in recent_medical_records %}
+                                {% for record in medical_records %}
                                 <tr>
                                     <td data-label="Doctor Name">
                                         <strong>
                                             Dr. {{ record.doctor.user.first_name }}
                                             {{ record.doctor.user.last_name }}
                                         </strong>
+                                        <div class="record-dept">
+                                            <span class="dept-tag">{{ record.doctor.department.name }}</span>
+                                        </div>
                                     </td>
+                                    <td data-label="Symptoms">{{ record.symptoms }}</td>
                                     <td data-label="Diagnosis">{{ record.diagnosis }}</td>
-                                    <td data-label="Record Date">
+                                    <td data-label="Treatment">{{ record.treatment }}</td>
+                                    <td data-label="Medical Report">
+                                        {% if record.medical_report %}
+                                        <a class="report-link" href="{{ record.medical_report.url }}" target="_blank" rel="noopener">
+                                            View Report
+                                        </a>
+                                        {% else %}
+                                        <span class="muted-text">No Report</span>
+                                        {% endif %}
+                                    </td>
+                                    <td data-label="Date">
                                         <span class="date-chip">{{ record.created_at|date:"d-m-Y" }}</span>
                                     </td>
                                 </tr>
@@ -403,7 +527,7 @@
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                             <path d="M14 2v6h6M8 13h8M8 17h5"></path>
                         </svg>
-                        <p>No medical records yet. Your consultation history will appear here after your visit.</p>
+                        <p>No medical history found. Your consultation records will appear here after your visit.</p>
                     </div>
                     {% endif %}
                 </div>
@@ -411,10 +535,56 @@
         </section>
     </main>
 
+    <!-- ================= FOOTER ================= -->
     <footer class="portal-footer">
-        <div class="portal-container footer-row">
-            <span>&copy; 2026 Everwell Hospital. Care That Lasts a Lifetime.</span>
-            <a href="{% url 'edit_profile' %}" data-open-profile-modal>Edit Profile</a>
+        <div class="portal-container">
+            <div class="portal-footer-grid">
+                <div class="footer-about">
+                    <a href="#dashboard" class="portal-brand footer-brand" aria-label="Everwell Hospital Patient Portal">
+                        <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo">
+                        <span>Everwell</span>
+                    </a>
+                    <p class="footer-desc">
+                        Quality healthcare for everyone. Book appointments, review prescriptions,
+                        and access your medical history securely in one connected patient portal.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Patient Portal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#book-appointment">Book Appointment</a></li>
+                        <li><a href="#appointments">My Appointments</a></li>
+                        <li><a href="#prescriptions">My Prescriptions</a></li>
+                        <li><a href="#medical-history">Medical History</a></li>
+                        <li><a href="{% url 'edit_profile' %}" data-open-profile-modal>Edit Profile</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Visiting Hours</h4>
+                    <ul class="footer-info-list">
+                        <li>Mon – Sat: 8:00 AM – 8:00 PM</li>
+                        <li>Sunday: 9:00 AM – 2:00 PM</li>
+                        <li>Emergency Care: 24/7 Available</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-info-list">
+                        <li>123 Healthcare Avenue, Kochi, Kerala 682001</li>
+                        <li>Phone: +91 484 123 4567</li>
+                        <li>Email: care@hmshospital.example</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-row">
+                <span>&copy; 2026 Everwell Hospital. All rights reserved.</span>
+                <span>Care That Lasts a Lifetime</span>
+            </div>
         </div>
     </footer>
 
@@ -845,10 +1015,312 @@
             }
         });
 
-        // Mobile navbar toggle
+        // ================= BOOK APPOINTMENT (DEPARTMENT FILTER + AJAX) =================
+        const bookingForm = document.getElementById("bookAppointmentForm");
+        const bookingDepartment = document.getElementById("bookingDepartment");
+        const bookingDoctor = document.getElementById("bookingDoctor");
+        const bookingAlert = document.getElementById("bookingAlert");
+        const bookingSubmitBtn = document.getElementById("bookingSubmitBtn");
+        const bookingSubmitLabel = bookingSubmitBtn ? bookingSubmitBtn.querySelector(".btn-label") : null;
+        const appointmentsTableWrap = document.getElementById("appointmentsTableWrap");
+        const appointmentsTableBody = document.getElementById("appointmentsTableBody");
+        const appointmentsEmptyBox = document.getElementById("appointmentsEmptyBox");
+        const totalAppointmentsStat = document.getElementById("totalAppointmentsStat");
+        const pendingAppointmentsStat = document.getElementById("pendingAppointmentsStat");
+
+        function clearBookingFeedback() {
+            if (!bookingForm) return;
+            bookingAlert.hidden = true;
+            bookingAlert.textContent = "";
+            bookingAlert.classList.remove("is-success", "is-error");
+
+            bookingForm.querySelectorAll("[data-booking-error-for]").forEach(function (el) {
+                el.textContent = "";
+                el.hidden = true;
+            });
+            bookingForm.querySelectorAll(".has-error").forEach(function (el) {
+                el.classList.remove("has-error");
+                el.removeAttribute("aria-invalid");
+            });
+        }
+
+        function showBookingAlert(type, message) {
+            bookingAlert.textContent = message;
+            bookingAlert.classList.remove("is-success", "is-error");
+            bookingAlert.classList.add(type === "success" ? "is-success" : "is-error");
+            bookingAlert.hidden = false;
+        }
+
+        function showBookingFieldErrors(errors) {
+            let firstInvalid = null;
+            Object.keys(errors).forEach(function (fieldName) {
+                const errorEl = bookingForm.querySelector('[data-booking-error-for="' + fieldName + '"]');
+                const inputEl = bookingForm.elements[fieldName];
+                if (errorEl) {
+                    errorEl.textContent = errors[fieldName];
+                    errorEl.hidden = false;
+                }
+                if (inputEl) {
+                    inputEl.classList.add("has-error");
+                    inputEl.setAttribute("aria-invalid", "true");
+                    if (!firstInvalid) {
+                        firstInvalid = inputEl;
+                    }
+                }
+            });
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+        }
+
+        if (bookingDepartment && bookingDoctor && bookingForm) {
+            bookingDepartment.addEventListener("change", async function () {
+                const departmentId = this.value;
+                bookingDoctor.innerHTML = "";
+
+                if (!departmentId) {
+                    const defaultOpt = document.createElement("option");
+                    defaultOpt.value = "";
+                    defaultOpt.textContent = "Select Department First";
+                    bookingDoctor.appendChild(defaultOpt);
+                    bookingDoctor.disabled = true;
+                    return;
+                }
+
+                const loadingOpt = document.createElement("option");
+                loadingOpt.value = "";
+                loadingOpt.textContent = "Loading doctors...";
+                bookingDoctor.appendChild(loadingOpt);
+                bookingDoctor.disabled = true;
+
+                try {
+                    const doctorsUrl = bookingForm.dataset.doctorsUrl;
+                    const response = await fetch(doctorsUrl + "?department_id=" + encodeURIComponent(departmentId), {
+                        credentials: "same-origin",
+                    });
+                    const data = await response.json();
+
+                    bookingDoctor.innerHTML = "";
+                    const placeholder = document.createElement("option");
+                    placeholder.value = "";
+                    placeholder.textContent = data.doctors && data.doctors.length ? "Select Doctor" : "No doctors in this department";
+                    bookingDoctor.appendChild(placeholder);
+
+                    if (data.doctors && data.doctors.length) {
+                        data.doctors.forEach(function (doctor) {
+                            const option = document.createElement("option");
+                            option.value = doctor.id;
+                            option.textContent = "Dr. " + doctor.name;
+                            bookingDoctor.appendChild(option);
+                        });
+                        bookingDoctor.disabled = false;
+                    }
+                } catch (error) {
+                    bookingDoctor.innerHTML = "";
+                    const errOpt = document.createElement("option");
+                    errOpt.value = "";
+                    errOpt.textContent = "Failed to load doctors";
+                    bookingDoctor.appendChild(errOpt);
+                }
+            });
+
+            bookingForm.addEventListener("input", function (event) {
+                const field = event.target;
+                if (!field.name) return;
+                field.classList.remove("has-error");
+                field.removeAttribute("aria-invalid");
+                const errorEl = bookingForm.querySelector('[data-booking-error-for="' + field.name + '"]');
+                if (errorEl) {
+                    errorEl.textContent = "";
+                    errorEl.hidden = true;
+                }
+            });
+
+            bookingForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                clearBookingFeedback();
+
+                const errors = {};
+                const departmentVal = bookingForm.elements.department.value.trim();
+                const doctorVal = bookingForm.elements.doctor.value.trim();
+                const dateVal = bookingForm.elements.appointment_date.value.trim();
+                const timeVal = bookingForm.elements.appointment_time.value.trim();
+                const reasonVal = bookingForm.elements.reason.value.trim();
+
+                if (!departmentVal) errors.department = "Please select a department.";
+                if (!doctorVal) errors.doctor = "Please select a doctor.";
+                if (!dateVal) {
+                    errors.appointment_date = "Please choose an appointment date.";
+                } else {
+                    const today = new Date().toISOString().split("T")[0];
+                    if (dateVal < today) {
+                        errors.appointment_date = "Please select today or a future date.";
+                    }
+                }
+                if (!timeVal) errors.appointment_time = "Please choose an appointment time.";
+                if (!reasonVal) errors.reason = "Please enter a reason for your visit.";
+
+                if (Object.keys(errors).length > 0) {
+                    showBookingAlert("error", "Please fill all required fields.");
+                    showBookingFieldErrors(errors);
+                    return;
+                }
+
+                const formData = new FormData(bookingForm);
+                const csrfToken = formData.get("csrfmiddlewaretoken");
+
+                bookingSubmitBtn.disabled = true;
+                if (bookingSubmitLabel) {
+                    bookingSubmitLabel.textContent = "Booking...";
+                }
+
+                try {
+                    const response = await fetch(bookingForm.action, {
+                        method: "POST",
+                        headers: {
+                            "X-Requested-With": "XMLHttpRequest",
+                            "X-CSRFToken": csrfToken,
+                        },
+                        body: formData,
+                        credentials: "same-origin",
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        showBookingAlert("error", data.error || "Could not book appointment. Please try again.");
+                        if (data.errors) {
+                            showBookingFieldErrors(data.errors);
+                        }
+                        return;
+                    }
+
+                    showBookingAlert("success", data.message || "Appointment booked successfully!");
+                    bookingForm.reset();
+                    bookingDoctor.innerHTML = '<option value="">Select Department First</option>';
+                    bookingDoctor.disabled = true;
+
+                    if (data.appointment && appointmentsTableBody) {
+                        const row = document.createElement("tr");
+
+                        const doctorCell = document.createElement("td");
+                        doctorCell.setAttribute("data-label", "Doctor Name");
+                        const strongName = document.createElement("strong");
+                        strongName.textContent = data.appointment.doctor_name;
+                        doctorCell.appendChild(strongName);
+
+                        const deptCell = document.createElement("td");
+                        deptCell.setAttribute("data-label", "Department");
+                        const deptSpan = document.createElement("span");
+                        deptSpan.className = "dept-tag";
+                        deptSpan.textContent = data.appointment.department;
+                        deptCell.appendChild(deptSpan);
+
+                        const dateCell = document.createElement("td");
+                        dateCell.setAttribute("data-label", "Date");
+                        dateCell.textContent = data.appointment.appointment_date;
+
+                        const timeCell = document.createElement("td");
+                        timeCell.setAttribute("data-label", "Time");
+                        timeCell.textContent = data.appointment.appointment_time;
+
+                        const statusCell = document.createElement("td");
+                        statusCell.setAttribute("data-label", "Status");
+                        const statusSpan = document.createElement("span");
+                        statusSpan.className = "status-badge status-" + data.appointment.status;
+                        statusSpan.textContent = data.appointment.status_display;
+                        statusCell.appendChild(statusSpan);
+
+                        row.appendChild(doctorCell);
+                        row.appendChild(deptCell);
+                        row.appendChild(dateCell);
+                        row.appendChild(timeCell);
+                        row.appendChild(statusCell);
+
+                        appointmentsTableBody.prepend(row);
+                        if (appointmentsTableWrap) appointmentsTableWrap.hidden = false;
+                        if (appointmentsEmptyBox) appointmentsEmptyBox.hidden = true;
+                    }
+
+                    if (totalAppointmentsStat) {
+                        totalAppointmentsStat.textContent = String((parseInt(totalAppointmentsStat.textContent, 10) || 0) + 1);
+                    }
+                    if (pendingAppointmentsStat) {
+                        pendingAppointmentsStat.textContent = String((parseInt(pendingAppointmentsStat.textContent, 10) || 0) + 1);
+                    }
+                } catch (error) {
+                    showBookingAlert("error", "Network error while booking appointment. Please try again.");
+                } finally {
+                    bookingSubmitBtn.disabled = false;
+                    if (bookingSubmitLabel) {
+                        bookingSubmitLabel.textContent = "Book Appointment";
+                    }
+                }
+            });
+        }
+
+        // ================= SMOOTH SCROLL & ACTIVE NAV HIGHLIGHTING =================
         const portalHeader = document.getElementById("portalHeader");
         const navToggle = document.getElementById("navToggle");
         const portalNav = document.getElementById("portalNav");
+        const navLinks = Array.from(document.querySelectorAll('.portal-nav a[data-nav-section]'));
+        const anchorSections = Array.from(document.querySelectorAll(".portal-anchor-section"));
+
+        function setActiveNavLink(sectionId) {
+            navLinks.forEach(function (link) {
+                const isMatch = link.dataset.navSection === sectionId;
+                link.classList.toggle("active", isMatch);
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener("click", function (event) {
+                const targetId = this.getAttribute("href").slice(1);
+                const targetEl = targetId ? document.getElementById(targetId) : null;
+                if (!targetEl) return;
+
+                event.preventDefault();
+                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (this.dataset.navSection) {
+                    setActiveNavLink(this.dataset.navSection);
+                }
+
+                if (portalNav && navToggle) {
+                    portalNav.classList.remove("open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                }
+            });
+        });
+
+        function updateActiveSectionOnScroll() {
+            const scrollPos = window.scrollY + 130;
+            let currentId = anchorSections.length ? anchorSections[0].id : "dashboard";
+            anchorSections.forEach(function (section) {
+                if (section.offsetTop <= scrollPos) {
+                    currentId = section.id;
+                }
+            });
+            setActiveNavLink(currentId);
+        }
+
+        if ("IntersectionObserver" in window && anchorSections.length) {
+            const observer = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            setActiveNavLink(entry.target.id);
+                        }
+                    });
+                },
+                {
+                    rootMargin: "-25% 0px -60% 0px",
+                    threshold: 0,
+                }
+            );
+            anchorSections.forEach(function (section) {
+                observer.observe(section);
+            });
+        }
 
         if (navToggle && portalNav) {
             navToggle.addEventListener("click", function (event) {
@@ -886,6 +1358,9 @@
         window.addEventListener("scroll", function () {
             if (portalHeader) {
                 portalHeader.classList.toggle("scrolled", window.scrollY > 8);
+            }
+            if (!("IntersectionObserver" in window)) {
+                updateActiveSectionOnScroll();
             }
         });
     </script>
