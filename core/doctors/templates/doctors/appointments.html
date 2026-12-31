@@ -7,20 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Appointments | Everwell Hospital</title>
     <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/doctors/doctor_sidebar.css' %}?v=1">
     <link rel="stylesheet" href="{% static 'css/doctors/appointments.css' %}">
 </head>
 
 <body class="has-sidebar">
 
-    <aside class="sidebar">
-        <span class="brand">
-            <img src="{% static 'images/everwell_logo.png' %}" alt="Everwell Logo" class="brand-logo">
-            <span>Everwell Doctor</span>
-        </span>
-        <nav>
-            <a href="{% url 'doctor_dashboard' %}">Back to Dashboard</a>
-        </nav>
-    </aside>
+    {% include "doctors/_sidebar.html" with active_page="appointments" %}
 
     <main>
         <h1>My Appointments</h1>

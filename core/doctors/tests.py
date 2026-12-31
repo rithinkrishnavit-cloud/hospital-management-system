@@ -169,3 +169,57 @@ class AdminDoctorManagementTests(TestCase):
         self.assertEqual(deleted.status_code, 200)
         self.assertFalse(Doctor.objects.filter(id=self.doctor.id).exists())
         self.assertFalse(User.objects.filter(id=self.doc_user.id).exists())
+
+
+class DoctorPortalSidebarTests(TestCase):
+    def setUp(self):
+        self.department = Department.objects.create(name="Cardiology")
+        self.doc_user = User.objects.create_user(
+            username="doc@everwell.com",
+            email="doc@everwell.com",
+            password="Password123!",
+            first_name="Alice",
+            last_name="Smith",
+            role=User.Role.DOCTOR,
+        )
+        self.doctor = Doctor.objects.create(
+            user=self.doc_user,
+            department=self.department,
+            qualification="MBBS, MD",
+            specialization="Cardiology",
+            experience=10,
+        )
+
+    def test_doctor_pages_render_fixed_sidebar_and_dashboard_stats(self):
+        self.client.force_login(self.doc_user)
+
+        pages = [
+            "doctor_dashboard",
+            "doctor_appointments",
+            "doctor_medical_records",
+            "add_medical_record",
+            "create_prescription",
+        ]
+
+        for url_name in pages:
+            resp = self.client.get(reverse(url_name))
+            self.assertEqual(resp.status_code, 200)
+            self.assertContains(resp, "Everwell Doctor")
+            self.assertContains(resp, "Dashboard")
+            self.assertContains(resp, "My Appointments")
+            self.assertContains(resp, "My Medical Records")
+            self.assertContains(resp, "Add Medical Record")
+            self.assertContains(resp, "Create Prescription")
+            self.assertContains(resp, "Logout")
+            self.assertContains(resp, "/doctor/appointments/")
+            self.assertContains(resp, "/medical-records/doctor-records/")
+            self.assertContains(resp, "/medical-records/add/")
+            self.assertContains(resp, "/prescriptions/create/")
+            self.assertContains(resp, 'aria-current="page"')
+
+        dash = self.client.get(reverse("doctor_dashboard"))
+        self.assertContains(dash, "Total Appointments")
+        self.assertContains(dash, "Pending Appointments")
+        self.assertContains(dash, "Completed Appointments")
+        self.assertContains(dash, "Total Patients")
+        self.assertContains(dash, 'id="doctorProfileDropdown"')

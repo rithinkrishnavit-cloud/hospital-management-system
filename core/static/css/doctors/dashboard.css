@@ -1,41 +1,113 @@
 /* doctors/dashboard.css : Everwell Hospital Doctor Dashboard */
-.dashboard-top {
+
+.doctor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Top-Right Profile Icon & Dropdown */
+.doctor-profile-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.doctor-profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--mist);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.doctor-profile-trigger:hover {
+  background: var(--surface-alt);
+  border-color: var(--bright);
+}
+
+.doctor-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 120;
+  width: min(300px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid var(--mist);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.doctor-profile-dropdown[hidden] {
+  display: none;
+}
+
+.profile-dropdown-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--row-divider);
+}
+
+.profile-dropdown-head strong {
+  color: var(--primary);
+  font-size: 0.96rem;
+}
+
+.profile-dropdown-head span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-dropdown-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin: 0;
 }
 
-.dashboard-main-top {
-  min-width: 0;
+.profile-dropdown-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
 }
 
+.profile-dropdown-list dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.profile-dropdown-list dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Dashboard Overview Stat Cards */
 .stats,
 .dashboard-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  margin-bottom: 20px;
 }
 
-@media (min-width: 720px) {
-  .stats,
-  .dashboard-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1180px) {
-  .dashboard-top {
-    grid-template-columns: minmax(0, 1fr) 310px;
-  }
-  .stats,
-  .dashboard-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1420px) {
+@media (min-width: 900px) {
   .stats,
   .dashboard-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -102,67 +174,6 @@
   border-left: 4px solid var(--soft);
 }
 
-/* Visually separate top-right profile panel */
-.profile-panel {
-  background: var(--white);
-  border: 1px solid var(--mist);
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: var(--shadow-sm);
-}
-
-.profile-panel h2 {
-  margin: 0 0 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--row-divider);
-  font-size: 1.12rem;
-}
-
-.profile-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.profile-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--ice);
-  border-radius: 50%;
-  background: var(--surface-alt);
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-.profile-list {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-}
-
-.profile-item {
-  padding: 10px 12px;
-  border: 1px solid var(--row-divider);
-  border-radius: 12px;
-  background: var(--bg);
-}
-
-.profile-item dt {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.profile-item dd {
-  margin: 3px 0 0;
-  color: var(--text);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
 /* Recent Appointments & Recent Medical Records */
 .dashboard-sections {
   display: grid;
@@ -220,11 +231,4 @@
   background: var(--bg);
   text-align: center;
   color: var(--text-muted);
-}
-
-.logout-btn {
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 999px;
-  cursor: pointer;
 }
