@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Everwell Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/admin/admin_sidebar.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/admin/admin_users.css' %}?v=1">
+</head>
+
+<body>
+
+    {% include "admin/_sidebar.html" with active_page="users" %}
+
+    <main>
+        <header class="page-header">
+            <div>
+                <h1>Manage Users</h1>
+                <p class="subtitle">View, search, filter, update, and manage user account status</p>
+            </div>
+            <div class="total-badge" aria-label="Total Users">
+                <span class="total-label">Total Users</span>
+                <strong class="total-value">{{ total_users }}</strong>
+            </div>
+        </header>
+
+        {% if messages %}
+        <div class="messages-stack">
+            {% for message in messages %}
+            <p class="message{% if message.tags == 'error' %} message-error{% endif %}" role="status">
+                {{ message }}
+            </p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form class="filters" method="GET" action="{% url 'admin_users' %}">
+            <label class="search">
+                Search Users
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search by first name, last name or email..."
+                    value="{{ search_query|default_if_none:'' }}"
+                >
+            </label>
+
+            <label class="role-select">
+                Role
+                <select name="role">
+                    <option value="">All Roles</option>
+                    {% for value, label in role_choices %}
+                    <option value="{{ value }}" {% if role_filter == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Filter</button>
+            {% if search_query or role_filter %}
+            <a class="clear" href="{% url 'admin_users' %}">Clear</a>
+            {% endif %}
+        </form>
+
+        <section class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">First Name</th>
+                        <th scope="col">Last Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Account Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td data-label="ID">#{{ u.id }}</td>
+                        <td data-label="First Name">{{ u.first_name|default:"—" }}</td>
+                        <td data-label="Last Name">{{ u.last_name|default:"—" }}</td>
+                        <td data-label="Email">{{ u.email|default:u.username }}</td>
+                        <td data-label="Role">
+                            <span class="role-badge role-{{ u.role }}">{{ u.get_role_display }}</span>
+                        </td>
+                        <td data-label="Account Status">
+                            {% if u.is_active %}
+                            <span class="status-badge status-active">Active</span>
+                            {% else %}
+                            <span class="status-badge status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="Actions">
+                            <div class="action-group">
+                                <a href="{% url 'admin_user_detail' u.id %}" class="btn-action btn-view">View</a>
+                                <a href="{% url 'admin_edit_user' u.id %}" class="btn-action btn-edit">Edit</a>
+                                {% if u.id != request.user.id %}
+                                <form
+                                    method="POST"
+                                    action="{% url 'admin_toggle_user_status' u.id %}"
+                                    class="inline-form"
+                                    onsubmit="return confirm('{% if u.is_active %}Deactivate{% else %}Activate{% endif %} account for {{ u.email|default:u.username|escapejs }}?');"
+                                >
+                                    {% csrf_token %}
+                                    {% if u.is_active %}
+                                    <button type="submit" class="btn-action btn-deactivate">Deactivate</button>
+                                    {% else %}
+                                    <button type="submit" class="btn-action btn-activate">Activate</button>
+                                    {% endif %}
+                                </form>
+                                {% else %}
+                                <span class="self-tag">You</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td class="empty" colspan="7">No users matched your search or filter.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details | Everwell Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/admin/admin_sidebar.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/admin/admin_users.css' %}?v=1">
+</head>
+
+<body>
+
+    {% include "admin/_sidebar.html" with active_page="users" %}
+
+    <main>
+        <header class="page-header">
+            <div>
+                <h1>User Details</h1>
+                <p class="subtitle">Account overview for {{ target_user.get_full_name|default:target_user.username }}</p>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'admin_users' %}" class="btn btn-secondary">Back to Users</a>
+                <a href="{% url 'admin_edit_user' target_user.id %}" class="btn btn-primary">Edit User</a>
+            </div>
+        </header>
+
+        <section class="detail-card">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <span class="detail-label">User ID</span>
+                    <strong class="detail-value">#{{ target_user.id }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Role</span>
+                    <span class="role-badge role-{{ target_user.role }}">{{ target_user.get_role_display }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">First Name</span>
+                    <strong class="detail-value">{{ target_user.first_name|default:"—" }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Last Name</span>
+                    <strong class="detail-value">{{ target_user.last_name|default:"—" }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Email</span>
+                    <strong class="detail-value">{{ target_user.email|default:"—" }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Account Status</span>
+                    {% if target_user.is_active %}
+                    <span class="status-badge status-active">Active</span>
+                    {% else %}
+                    <span class="status-badge status-inactive">Inactive</span>
+                    {% endif %}
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Date Joined</span>
+                    <strong class="detail-value">{{ target_user.date_joined|date:"d-m-Y H:i" }}</strong>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Last Login</span>
+                    <strong class="detail-value">
+                        {% if target_user.last_login %}
+                        {{ target_user.last_login|date:"d-m-Y H:i" }}
+                        {% else %}
+                        Never
+                        {% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            {% if target_user.id != request.user.id %}
+            <div class="detail-actions">
+                <form
+                    method="POST"
+                    action="{% url 'admin_toggle_user_status' target_user.id %}"
+                    onsubmit="return confirm('{% if target_user.is_active %}Deactivate{% else %}Activate{% endif %} this user account?');"
+                >
+                    {% csrf_token %}
+                    {% if target_user.is_active %}
+                    <button type="submit" class="btn-action btn-deactivate">Deactivate Account</button>
+                    {% else %}
+                    <button type="submit" class="btn-action btn-activate">Activate Account</button>
+                    {% endif %}
+                </form>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+</body>
+
+</html>

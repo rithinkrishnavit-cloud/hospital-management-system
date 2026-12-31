@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if is_edit %}Edit Doctor{% else %}Add New Doctor{% endif %} | Everwell Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/admin/admin_sidebar.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/admin/admin_doctors.css' %}?v=1">
+</head>
+
+<body>
+
+    {% include "admin/_sidebar.html" with active_page="doctors" %}
+
+    <main>
+        <header class="page-header">
+            <div>
+                <h1>{% if is_edit %}Edit Doctor{% else %}Add New Doctor{% endif %}</h1>
+                <p class="subtitle">
+                    {% if is_edit %}
+                    Update account and clinical profile details for Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+                    {% else %}
+                    Create a Doctor user account and link their hospital profile
+                    {% endif %}
+                </p>
+            </div>
+            <a href="{% url 'admin_doctors' %}" class="btn btn-secondary">Back to Doctors</a>
+        </header>
+
+        {% if messages %}
+        <div class="messages-stack">
+            {% for message in messages %}
+            <p class="message{% if message.tags == 'error' %} message-error{% endif %}" role="alert">
+                {{ message }}
+            </p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="form-card">
+            <form method="POST">
+                {% csrf_token %}
+
+                <h2 class="form-section-title">
+                    {% if is_edit %}Account Information{% else %}Step 1: Account Information (Role: Doctor){% endif %}
+                </h2>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="first_name"
+                            value="{{ first_name|default_if_none:'' }}"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="last_name"
+                            value="{{ last_name|default_if_none:'' }}"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="doctorEmail">Email <span class="required">*</span></label>
+                        <input
+                            type="email"
+                            id="doctorEmail"
+                            name="email"
+                            value="{{ email|default_if_none:'' }}"
+                            required
+                        >
+                    </div>
+
+                    {% if not is_edit %}
+                    <div class="form-group">
+                        <label for="doctorPassword">Password <span class="required">*</span></label>
+                        <input
+                            type="password"
+                            id="doctorPassword"
+                            name="password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorConfirmPassword">Confirm Password <span class="required">*</span></label>
+                        <input
+                            type="password"
+                            id="doctorConfirmPassword"
+                            name="confirm_password"
+                            required
+                        >
+                    </div>
+                    {% endif %}
+                </div>
+
+                <h2 class="form-section-title form-section-spaced">
+                    {% if is_edit %}Doctor Profile{% else %}Step 2: Doctor Profile{% endif %}
+                </h2>
+
+                <div class="form-grid">
+                    <div class="form-group form-group-full">
+                        <label for="doctorDepartment">Department <span class="required">*</span></label>
+                        <select id="doctorDepartment" name="department" required>
+                            <option value="">Select Department</option>
+                            {% for department in departments %}
+                            <option value="{{ department.id }}" {% if department_id == department.id|stringformat:"s" %}selected{% endif %}>
+                                {{ department.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorQualification">Qualification <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="doctorQualification"
+                            name="qualification"
+                            value="{{ qualification|default_if_none:'' }}"
+                            placeholder="e.g. MBBS, MD"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorSpecialization">Specialization <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="doctorSpecialization"
+                            name="specialization"
+                            value="{{ specialization|default_if_none:'' }}"
+                            placeholder="e.g. Interventional Cardiology"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="doctorExperience">Experience (Years) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            id="doctorExperience"
+                            name="experience"
+                            value="{{ experience|default_if_none:'' }}"
+                            min="0"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'admin_doctors' %}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        {% if is_edit %}Save Changes{% else %}Save Doctor{% endif %}
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+
+</html>
