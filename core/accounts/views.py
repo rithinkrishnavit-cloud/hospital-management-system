@@ -425,7 +425,7 @@ def admin_user_detail(request, user_id):
     return render(request, "admin/user_detail.html", context)
 
 
-# Admin: Edit user details (first_name, last_name, email, role, is_active)
+# Admin: Edit user details (first_name, last_name, email, role)
 @login_required
 @role_required("ADMIN")
 def admin_edit_user(request, user_id):
@@ -438,19 +438,14 @@ def admin_edit_user(request, user_id):
     last_name = target_user.last_name
     email = target_user.email
     role = target_user.role
-    is_active = target_user.is_active
 
     if request.method == "POST":
         first_name = request.POST.get("first_name", "").strip()
         last_name = request.POST.get("last_name", "").strip()
         email = request.POST.get("email", "").strip()
         role = request.POST.get("role", "").strip()
-        is_active = request.POST.get("is_active") == "on"
 
-        # Prevent logged-in admin from deactivating their own account
-        if target_user.id == request.user.id and not is_active:
-            messages.error(request, "You cannot deactivate your own admin account.")
-        elif not first_name or not last_name or not email:
+        if not first_name or not last_name or not email:
             messages.error(request, "First name, last name, and email are required.")
         elif role not in User.Role.values:
             messages.error(request, "Please select a valid role.")
@@ -473,7 +468,6 @@ def admin_edit_user(request, user_id):
                 target_user.last_name = last_name
                 target_user.email = email
                 target_user.role = role
-                target_user.is_active = is_active
 
                 if sync_username and not User.objects.filter(username__iexact=email).exclude(id=target_user.id).exists():
                     target_user.username = email
@@ -488,35 +482,10 @@ def admin_edit_user(request, user_id):
         "last_name": last_name,
         "email": email,
         "role": role,
-        "is_active": is_active,
         "role_choices": User.Role.choices,
     }
 
     return render(request, "admin/user_form.html", context)
 
 
-# Admin: Activate or deactivate a user account
-@login_required
-@role_required("ADMIN")
-def admin_toggle_user_status(request, user_id):
 
-    from django.shortcuts import get_object_or_404
-
-    target_user = get_object_or_404(User, id=user_id)
-
-    if request.method == "POST":
-        if target_user.id == request.user.id:
-            messages.error(request, "You cannot deactivate your own admin account.")
-        else:
-            target_user.is_active = not target_user.is_active
-            target_user.save(update_fields=["is_active"])
-            if target_user.is_active:
-                messages.success(
-                    request, f"Account for '{target_user.email}' has been activated."
-                )
-            else:
-                messages.success(
-                    request, f"Account for '{target_user.email}' has been deactivated."
-                )
-
-    return redirect("admin_users")

@@ -276,16 +276,6 @@ tbody tr:last-child td {
   color: var(--bright);
 }
 
-.status-active {
-  background: var(--status-completed-bg);
-  color: var(--status-completed-ink);
-}
-
-.status-inactive {
-  background: var(--status-rejected-bg);
-  color: var(--status-rejected-ink);
-}
-
 .action-group {
   display: flex;
   flex-wrap: wrap;
@@ -334,26 +324,6 @@ tbody tr:last-child td {
   background: var(--bright);
   border-color: var(--bright);
   color: var(--white);
-}
-
-.btn-deactivate {
-  border: 1px solid var(--error-border);
-  background: var(--error-bg);
-  color: var(--error-ink);
-}
-
-.btn-deactivate:hover {
-  background: #fecaca;
-}
-
-.btn-activate {
-  border: 1px solid var(--success-border);
-  background: var(--success-bg);
-  color: var(--success-ink);
-}
-
-.btn-activate:hover {
-  background: #bbf7d0;
 }
 
 .self-tag {

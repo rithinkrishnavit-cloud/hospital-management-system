@@ -11,7 +11,6 @@ from accounts.views import (
     admin_users,
     admin_user_detail,
     admin_edit_user,
-    admin_toggle_user_status,
 )
 from departments.views import (
     admin_departments,
@@ -36,11 +35,6 @@ urlpatterns = [
     path("admin/users/", admin_users, name="admin_users"),
     path("admin/users/<int:user_id>/", admin_user_detail, name="admin_user_detail"),
     path("admin/users/<int:user_id>/edit/", admin_edit_user, name="admin_edit_user"),
-    path(
-        "admin/users/<int:user_id>/toggle-status/",
-        admin_toggle_user_status,
-        name="admin_toggle_user_status",
-    ),
     path("admin/doctors/", admin_doctors, name="admin_doctors"),
     path("admin/doctors/add/", admin_add_doctor, name="admin_add_doctor"),
     path("admin/doctors/<int:doctor_id>/", admin_doctor_detail, name="admin_doctor_detail"),

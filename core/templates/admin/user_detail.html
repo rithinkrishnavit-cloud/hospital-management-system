@@ -49,14 +49,6 @@
                     <strong class="detail-value">{{ target_user.email|default:"—" }}</strong>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-label">Account Status</span>
-                    {% if target_user.is_active %}
-                    <span class="status-badge status-active">Active</span>
-                    {% else %}
-                    <span class="status-badge status-inactive">Inactive</span>
-                    {% endif %}
-                </div>
-                <div class="detail-item">
                     <span class="detail-label">Date Joined</span>
                     <strong class="detail-value">{{ target_user.date_joined|date:"d-m-Y H:i" }}</strong>
                 </div>
@@ -71,23 +63,6 @@
                     </strong>
                 </div>
             </div>
-
-            {% if target_user.id != request.user.id %}
-            <div class="detail-actions">
-                <form
-                    method="POST"
-                    action="{% url 'admin_toggle_user_status' target_user.id %}"
-                    onsubmit="return confirm('{% if target_user.is_active %}Deactivate{% else %}Activate{% endif %} this user account?');"
-                >
-                    {% csrf_token %}
-                    {% if target_user.is_active %}
-                    <button type="submit" class="btn-action btn-deactivate">Deactivate Account</button>
-                    {% else %}
-                    <button type="submit" class="btn-action btn-activate">Activate Account</button>
-                    {% endif %}
-                </form>
-            </div>
-            {% endif %}
         </section>
     </main>
 
