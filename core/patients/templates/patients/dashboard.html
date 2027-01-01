@@ -41,18 +41,12 @@
                 <a href="#medical-history" data-nav-section="medical-history">Medical History</a>
             </nav>
 
-            <a
-                href="{% url 'ai_chat' %}"
-                class="ai-assistant-link"
-                aria-label="Everwell AI Assistant"
-                data-tooltip="Everwell AI Assistant"
-                title="Everwell AI Assistant"
-            >
+            <button type="button" class="ai-assistant-toggle" id="aiAssistantToggle" aria-label="Chat with Everwell AI" aria-controls="aiAssistantPanel" aria-expanded="false" data-tooltip="Chat with Everwell AI">
                 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
                     <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"></path>
                 </svg>
-            </a>
+            </button>
 
             <!-- Profile Icon Dropdown (Top-Right) -->
             <div class="profile-menu" id="profileMenu">
@@ -1374,6 +1368,159 @@
             }
             if (!("IntersectionObserver" in window)) {
                 updateActiveSectionOnScroll();
+            }
+        });
+    </script>
+
+    <section class="ai-chat-panel" id="aiAssistantPanel" role="dialog" aria-labelledby="aiAssistantTitle" aria-hidden="true">
+        <header class="ai-chat-header">
+            <div class="ai-chat-brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+                    <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"></path>
+                </svg>
+            </div>
+            <div class="ai-chat-heading">
+                <h2 id="aiAssistantTitle">Everwell AI Assistant</h2>
+                <p>Your personal healthcare assistant</p>
+            </div>
+            <button type="button" class="ai-chat-close" id="aiAssistantClose" aria-label="Close chat">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="m18 6-12 12M6 6l12 12"></path>
+                </svg>
+            </button>
+        </header>
+
+        <div class="ai-chat-messages" id="aiChatMessages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="ai-chat-message assistant">
+                <span class="ai-chat-avatar" aria-hidden="true">AI</span>
+                <p class="ai-chat-bubble">Hello! Welcome to Everwell Hospital. How can I help you today?</p>
+            </div>
+        </div>
+
+        <div class="ai-chat-suggestions" aria-label="Suggested questions">
+            <button type="button" data-ai-suggestion="How can I book an appointment?">How can I book an appointment?</button>
+            <button type="button" data-ai-suggestion="What is a healthy diet?">What is a healthy diet?</button>
+            <button type="button" data-ai-suggestion="How can I maintain good health?">How can I maintain good health?</button>
+        </div>
+
+        <form class="ai-chat-form" id="aiChatForm" action="{% url 'ai_chat' %}" method="post">
+            {% csrf_token %}
+            <label class="sr-only" for="aiChatInput">Your message</label>
+            <textarea id="aiChatInput" name="message" rows="1" placeholder="Type your message..." required></textarea>
+            <button type="submit" id="aiChatSend" aria-label="Send message">
+                <span>Send</span>
+            </button>
+        </form>
+        <p class="ai-chat-disclaimer">AI responses are for general information only and are not a substitute for professional medical advice.</p>
+    </section>
+
+    <script>
+        const aiAssistantToggle = document.getElementById("aiAssistantToggle");
+        const aiAssistantPanel = document.getElementById("aiAssistantPanel");
+        const aiAssistantClose = document.getElementById("aiAssistantClose");
+        const aiChatForm = document.getElementById("aiChatForm");
+        const aiChatInput = document.getElementById("aiChatInput");
+        const aiChatMessages = document.getElementById("aiChatMessages");
+        const aiChatSend = document.getElementById("aiChatSend");
+
+        function setAiChatOpen(isOpen) {
+            aiAssistantPanel.classList.toggle("is-open", isOpen);
+            aiAssistantPanel.setAttribute("aria-hidden", String(!isOpen));
+            aiAssistantToggle.setAttribute("aria-expanded", String(isOpen));
+
+            if (isOpen) {
+                aiChatInput.focus();
+            } else {
+                aiAssistantToggle.focus();
+            }
+        }
+
+        function addAiChatMessage(message, sender, isError) {
+            const messageRow = document.createElement("div");
+            messageRow.className = "ai-chat-message " + sender + (isError ? " is-error" : "");
+
+            const avatar = document.createElement("span");
+            avatar.className = "ai-chat-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            avatar.textContent = sender === "user" ? "You" : "AI";
+
+            const bubble = document.createElement("p");
+            bubble.className = "ai-chat-bubble";
+            bubble.textContent = message;
+
+            messageRow.append(avatar, bubble);
+            aiChatMessages.appendChild(messageRow);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        }
+
+        aiAssistantToggle.addEventListener("click", function () {
+            setAiChatOpen(true);
+        });
+
+        aiAssistantClose.addEventListener("click", function () {
+            setAiChatOpen(false);
+        });
+
+        document.querySelectorAll("[data-ai-suggestion]").forEach(function (suggestion) {
+            suggestion.addEventListener("click", function () {
+                aiChatInput.value = suggestion.dataset.aiSuggestion;
+                aiChatForm.requestSubmit();
+            });
+        });
+
+        aiChatInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                aiChatForm.requestSubmit();
+            }
+        });
+
+        aiAssistantPanel.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                setAiChatOpen(false);
+            }
+        });
+
+        aiChatForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const message = aiChatInput.value.trim();
+
+            if (!message || aiChatSend.disabled) {
+                return;
+            }
+
+            addAiChatMessage(message, "user", false);
+            aiChatInput.value = "";
+            aiChatSend.disabled = true;
+            aiChatSend.textContent = "Sending...";
+
+            const formData = new FormData(aiChatForm);
+            formData.set("message", message);
+
+            try {
+                const response = await fetch(aiChatForm.action, {
+                    method: "POST",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-CSRFToken": formData.get("csrfmiddlewaretoken"),
+                    },
+                    body: formData,
+                    credentials: "same-origin",
+                });
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Unable to send your message. Please try again.");
+                }
+
+                addAiChatMessage(data.response, "assistant", false);
+            } catch (error) {
+                addAiChatMessage(error.message || "Unable to send your message. Please try again.", "assistant", true);
+            } finally {
+                aiChatSend.disabled = false;
+                aiChatSend.textContent = "Send";
+                aiChatInput.focus();
             }
         });
     </script>

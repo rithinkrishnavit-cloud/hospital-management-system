@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect
 from django.http import JsonResponse
 from accounts.views import role_required
 from patients.models import Patient
@@ -41,4 +41,4 @@ def chat(request):
 
         return JsonResponse({"response": ai_response, "chat_id": chat_session.pk})
 
-    return render(request, "ai_assistant/chat.html")
+    return redirect("patient_dashboard")
