@@ -39,6 +39,6 @@ def chat(request):
             chat=chat_session, role="ASSISTANT", message=ai_response
         )
 
-        return JsonResponse({"response": ai_response, "chat_id": chat_session.id})
+        return JsonResponse({"response": ai_response, "chat_id": chat_session.pk})
 
     return render(request, "ai_assistant/chat.html")
