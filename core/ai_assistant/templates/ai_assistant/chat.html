@@ -1,0 +1,232 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everwell AI Assistant</title>
+
+    <link rel="stylesheet" href="{% static 'css/ai_assistant/chat.css' %}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>✚ Everwell</h2>
+                <p>Patient Portal</p>
+            </div>
+
+            <nav>
+                <a href="/patients/dashboard/">Dashboard</a>
+                <a href="/appointments/book/">Appointments</a>
+                <a href="/medical-records/patient-history/">Medical Records</a>
+                <a href="/ai-assistant/" class="active">AI Assistant</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="/logout/">Logout</a>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h2>AI Assistant</h2>
+                    <p>Your personal healthcare assistant</p>
+                </div>
+
+                <div class="user-info">
+                    Welcome, {{ request.user.first_name }}
+                </div>
+            </header>
+
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+
+                <div>
+                    <span>EVERWELL AI HEALTHCARE</span>
+
+                    <h1>Your Health, Our Priority</h1>
+
+                    <p>
+                        Ask me general healthcare questions.
+                        I'm here to help you.
+                    </p>
+                </div>
+
+                <div class="banner-icon">✚</div>
+
+            </section>
+
+
+            <!-- Chat Section -->
+            <section class="chat-container">
+
+                <div class="chat-heading">
+                    <div>
+                        <h2>Chat with Everwell AI</h2>
+                        <p>Ask your healthcare questions below.</p>
+                    </div>
+                </div>
+
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message assistant">
+                        <div class="avatar">AI</div>
+
+                        <div class="message-content">
+                            Hello! Welcome to Everwell Hospital.
+                            How can I help you today?
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Suggested Questions -->
+                <div class="suggestions">
+
+                    <button type="button" onclick="sendSuggestion('How can I book an appointment?')">
+                        How can I book an appointment?
+                    </button>
+
+                    <button type="button" onclick="sendSuggestion('What is a healthy diet?')">
+                        What is a healthy diet?
+                    </button>
+
+                    <button type="button" onclick="sendSuggestion('How can I maintain good health?')">
+                        How can I maintain good health?
+                    </button>
+
+                </div>
+
+
+                <!-- Message Input -->
+                <form id="chatForm" class="chat-input">
+
+                    {% csrf_token %}
+
+                    <input type="text" id="messageInput" name="message" placeholder="Type your message here..."
+                        autocomplete="off" required>
+
+                    <button type="submit" id="sendButton">
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    AI responses are for general information only.
+                    They are not a substitute for professional medical advice.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        const chatForm = document.getElementById("chatForm");
+        const messageInput = document.getElementById("messageInput");
+        const chatMessages = document.getElementById("chatMessages");
+        const sendButton = document.getElementById("sendButton");
+
+
+        function addMessage(message, sender) {
+
+            const messageDiv = document.createElement("div");
+            messageDiv.className = "message " + sender;
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
+            avatar.textContent = sender === "user" ? "You" : "AI";
+
+            const content = document.createElement("div");
+            content.className = "message-content";
+
+            // Display message safely as text
+            content.textContent = message;
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+
+            chatMessages.appendChild(messageDiv);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+
+        function sendSuggestion(message) {
+            messageInput.value = message;
+            chatForm.requestSubmit();
+        }
+
+
+        chatForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const message = messageInput.value.trim();
+
+            if (!message) {
+                return;
+            }
+
+            addMessage(message, "user");
+
+            messageInput.value = "";
+            sendButton.disabled = true;
+            sendButton.textContent = "Sending...";
+
+            try {
+
+                const formData = new FormData(chatForm);
+                formData.set("message", message);
+
+                const response = await fetch(window.location.pathname, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Something went wrong.");
+                }
+
+                addMessage(data.response, "assistant");
+
+            } catch (error) {
+
+                addMessage(error.message, "assistant");
+
+            } finally {
+
+                sendButton.disabled = false;
+                sendButton.textContent = "Send";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

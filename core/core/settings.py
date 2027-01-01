@@ -1,7 +1,13 @@
 from pathlib import Path
 
+import os
+from dotenv import load_dotenv
+
 # Base directory of the project
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 # Secret key for cryptographic signing (keep secret in production!)
 SECRET_KEY = "django-insecure-c_zegrldoivtgy&y59ht$5b@2$!(%h@w%qa*ys79z)%)=8xc_z"
@@ -28,6 +34,7 @@ INSTALLED_APPS = [
     "medical_records",
     "prescriptions",
     "reports",
+    "ai_assistant",
 ]
 
 # Custom user model
