@@ -113,6 +113,8 @@ class SinglePagePatientDashboardTests(TestCase):
         self.assertContains(response, 'id="prescriptions"')
         self.assertContains(response, 'id="medical-history"')
         self.assertContains(response, 'id="profileModalOverlay"')
+        self.assertContains(response, f'href="{reverse("ai_chat")}"')
+        self.assertContains(response, 'data-tooltip="Everwell AI Assistant"')
         self.assertContains(response, "Atorvastatin")
         self.assertContains(response, "Borderline hypertension")
         self.assertNotContains(response, "Secret diagnosis")

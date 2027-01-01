@@ -1,13 +1,13 @@
 from django.shortcuts import render
-from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
+from accounts.views import role_required
 from patients.models import Patient
 from .models import ChatSession, ChatMessage
 from google import genai
 from django.conf import settings
 
 
-@login_required
+@role_required("PATIENT")
 def chat(request):
 
     patient = Patient.objects.get(user=request.user)

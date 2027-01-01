@@ -98,6 +98,52 @@ button:focus-visible {
   color: var(--primary);
 }
 
+.ai-assistant-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1151B7;
+  color: #FFFFFF;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ai-assistant-link:hover {
+  background: #2B6DD1;
+  box-shadow: 0 5px 14px rgba(17, 81, 183, 0.25);
+  transform: translateY(-2px);
+}
+
+.ai-assistant-link::after {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 110;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #1151B7;
+  color: #FFFFFF;
+  content: attr(data-tooltip);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-3px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ai-assistant-link:hover::after,
+.ai-assistant-link:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .nav-toggle {
   display: none;
   align-items: center;
@@ -933,6 +979,34 @@ button:focus-visible {
     color: var(--text-muted);
     font-size: 0.78rem;
     font-weight: 600;
+  }
+}
+
+@media (max-width: 480px) {
+  .portal-navbar {
+    gap: 8px;
+  }
+
+  .portal-brand {
+    gap: 6px;
+    font-size: 1rem;
+  }
+
+  .portal-navbar .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-toggle,
+  .profile-trigger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ai-assistant-link {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
   }
 }
 
