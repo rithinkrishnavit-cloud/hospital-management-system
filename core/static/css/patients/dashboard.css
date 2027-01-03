@@ -1495,14 +1495,18 @@ body.modal-open {
 
 .ai-chat-panel {
   position: fixed;
-  right: 24px;
-  bottom: 98px;
+  right: 25px;
+  bottom: 25px;
   z-index: 240;
   display: flex;
   flex-direction: column;
-  width: min(390px, calc(100vw - 32px));
-  height: min(610px, calc(100vh - 128px));
-  height: min(610px, calc(100dvh - 128px));
+  width: 600px;
+  min-width: 400px;
+  max-width: 90vw;
+  height: 750px;
+  min-height: 550px;
+  max-height: 85vh;
+  max-height: 85dvh;
   overflow: hidden;
   border: 1px solid var(--row-divider);
   border-radius: 20px;
@@ -1526,8 +1530,9 @@ body.modal-open {
 .ai-chat-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 17px 18px;
+  flex: 0 0 auto;
+  gap: 14px;
+  padding: 22px 24px;
   background: linear-gradient(120deg, #1151B7, #2B6DD1);
   color: #FFFFFF;
 }
@@ -1536,9 +1541,9 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
@@ -1551,7 +1556,7 @@ body.modal-open {
 
 .ai-chat-heading h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.15rem;
   font-weight: 800;
   line-height: 1.35;
 }
@@ -1559,7 +1564,7 @@ body.modal-open {
 .ai-chat-heading p {
   margin: 2px 0 0;
   color: rgba(255, 255, 255, 0.86);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
 }
 
 .ai-chat-close {
@@ -1584,21 +1589,22 @@ body.modal-open {
 
 .ai-chat-messages {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 14px;
-  min-height: 100px;
-  padding: 18px 16px;
+  gap: 16px;
+  min-height: 0;
+  padding: 24px;
   overflow-y: auto;
   background: #F7F9FD;
   scroll-behavior: smooth;
+  overscroll-behavior: contain;
 }
 
 .ai-chat-message {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  max-width: 94%;
+  gap: 10px;
+  max-width: 98%;
 }
 
 .ai-chat-message.user {
@@ -1610,9 +1616,9 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #E5EDFA;
   color: #1151B7;
@@ -1627,13 +1633,14 @@ body.modal-open {
 
 .ai-chat-bubble {
   margin: 0;
-  padding: 10px 12px;
+  max-width: min(520px, calc(100% - 42px));
+  padding: 13px 16px;
   border: 1px solid #E1E8F3;
   border-radius: 14px 14px 14px 4px;
   background: #FFFFFF;
   color: var(--text);
-  font-size: 0.87rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
@@ -1652,20 +1659,21 @@ body.modal-open {
 
 .ai-chat-suggestions {
   display: grid;
-  gap: 7px;
-  padding: 10px 16px 12px;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 14px 24px;
   border-top: 1px solid #E8EDF5;
   background: #FFFFFF;
 }
 
 .ai-chat-suggestions button {
-  padding: 7px 10px;
+  padding: 9px 12px;
   border: 1px solid #D8E3F4;
   border-radius: 10px;
   background: #FFFFFF;
   color: #1151B7;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   line-height: 1.35;
   text-align: left;
   cursor: pointer;
@@ -1680,9 +1688,10 @@ body.modal-open {
 .ai-chat-form {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  flex: 0 0 auto;
+  gap: 10px;
   margin: 0;
-  padding: 12px 16px 8px;
+  padding: 16px 24px 10px;
   border-top: 1px solid #E8EDF5;
   background: #FFFFFF;
 }
@@ -1690,9 +1699,9 @@ body.modal-open {
 .ai-chat-form textarea {
   flex: 1;
   min-width: 0;
-  max-height: 90px;
-  min-height: 42px;
-  padding: 10px 12px;
+  max-height: 120px;
+  min-height: 52px;
+  padding: 13px 14px;
   resize: vertical;
   border: 1px solid #D5DEEC;
   border-radius: 12px;
@@ -1708,8 +1717,8 @@ body.modal-open {
 }
 
 .ai-chat-form button {
-  min-height: 42px;
-  padding: 0 15px;
+  min-height: 52px;
+  padding: 0 20px;
   border: 0;
   border-radius: 12px;
   background: #1151B7;
@@ -1731,8 +1740,9 @@ body.modal-open {
 }
 
 .ai-chat-disclaimer {
+  flex: 0 0 auto;
   margin: 0;
-  padding: 0 16px 12px;
+  padding: 0 24px 16px;
   background: #FFFFFF;
   color: var(--text-muted);
   font-size: 0.68rem;
@@ -1752,6 +1762,14 @@ body.modal-open {
   border: 0;
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .ai-chat-panel {
+    width: 80vw;
+    height: 80vh;
+    height: 80dvh;
+  }
+}
+
 @media (max-width: 600px) {
   .ai-assistant-toggle {
     right: 16px;
@@ -1762,11 +1780,36 @@ body.modal-open {
 
   .ai-chat-panel {
     right: 12px;
-    bottom: 84px;
+    bottom: 12px;
     width: calc(100vw - 24px);
-    height: min(570px, calc(100vh - 104px));
-    height: min(570px, calc(100dvh - 104px));
+    min-width: 0;
+    max-width: none;
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    min-height: 0;
+    max-height: none;
     border-radius: 18px;
+  }
+
+  .ai-chat-header {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .ai-chat-messages {
+    padding: 16px;
+  }
+
+  .ai-chat-suggestions {
+    padding: 10px 16px;
+  }
+
+  .ai-chat-form {
+    padding: 12px 16px 8px;
+  }
+
+  .ai-chat-disclaimer {
+    padding: 0 16px 12px;
   }
 }
 
